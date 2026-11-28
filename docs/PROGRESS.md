@@ -411,3 +411,40 @@ for f in src/engine/rank.py src/engine/investigate.py src/engine/fault_type.py s
          src/engine/onset.py src/engine/features.py src/scoring.py src/evidence.py src/candidates.py; do
   git show HEAD:$f | sha256sum; done                    # compare with eval/FROZEN_NOTLUPUS.md
 ```
+
+## Clean run from scratch after the UI changes (done)
+Fresh clone of `5d49fec` (scratchpad `fresh3`), new venv: `python tasks.py setup` → Python 3.11.18, exit 0;
+`test` → **101 passed**; `eval` (dev, cold — no feature cache) and `run_all.py --split re3` (cold) → summaries
+**identical** to the committed ones (dev 90.0 %, RE3 83.3 % all-services top-1). The holdout was re-run on the
+final code earlier in this session (cached features) with identical per-case results; a cold 239-case holdout
+run was skipped on this 7.7 GB machine (≈ 30 min of trace processing, risk of the OS memory guard).
+`python tasks.py demo` → Simple view by default; Overview shows "9 of 10" vs "5 of 10" and cards
+"113 of 136", "39% → 4%", "83%" (= eval files); all 5 prepared incidents render cold (root cause, High
+confidence, 4 chart lines, 2–4 clues), no "undefined/NaN/null", 0 console messages.
+
+# FINAL SUMMARY (tag `v-final`)
+
+**Final numbers** (engine frozen at `1c245aa`, unchanged since; every number from `eval/results/*.json`):
+| top-1, all services (no prior) | obvious (max CPU) | N-Sigma* | BARO* | first rule | **Not Lupus** |
+|---|---|---|---|---|---|
+| RE2 holdout, 239 unseen | 48.1 | 82.0 | 31.8 | 79.5 | **90.4** (top-3 94.1) |
+| RE3, 90 never seen, other fault family | 60.0 | 67.8 | 15.6 | 44.4 | **83.3** (top-3 100) |
+\* metric-only, our reimplementation, verified against RCAEval code. Restricted prior (holdout): 93.7 %.
+Anti-bias (holdout): kept the obvious suspect 103× → 103 correct; rejected it 136× → true cause found 113×.
+Robustness (holdout): symmetric corruption 90.0–91.6 %; start time ±4 min 88.7 %; fake clue blamed
+4.2 % (mild) / 23.0 % (severe; accuracy 73.2 %). Fault type: auxiliary only, 67–69 %.
+
+**Run the demo:** `python tasks.py setup` → `python tasks.py demo` → http://127.0.0.1:8000 (Simple view;
+no dataset needed for the 5 prepared incidents). Script: `docs/DEMO_CHECKLIST.md`, `docs/PITCH.md`.
+Write-up for judges: `docs/DEVPOST.md`.
+
+**Risks:** (1) severe fake clue still fools it 23 % of the time — say it before being asked;
+(2) lead with all-services numbers (restricted prior is label-derived and breaks on RE3: 21/90);
+(3) fault type is auxiliary — never present it as a result; (4) BARO/N-Sigma are metric-only
+reimplementations, not the paper's numbers; (5) Sock Shop has no traces → no call map there;
+(6) presenting laptop: rehearse `setup` + `demo` on it; close other apps (memory).
+
+**Plan B:** API down or no dataset → the UI switches to saved results automatically ("saved results" tag),
+the 5 prepared incidents + Overview still work. UI does not start → screenshots in `docs/img/` in the order
+`simple-overview` → `simple-investigation` → `simple-compare` (+ Expert `dashboard`, `investigation`,
+`herring` for questions). No laptop at all → PITCH slides 1–4 carry the argument.
