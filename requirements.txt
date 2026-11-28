@@ -10,3 +10,4 @@ fastapi
 uvicorn
 httpx
 huggingface_hub
+pytest-cov

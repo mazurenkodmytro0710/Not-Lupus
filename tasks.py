@@ -34,15 +34,26 @@ def py(*args: str) -> None:
     run(PY if PY.exists() else sys.executable, *args)
 
 
+def _uv() -> list[str] | None:
+    """uv on PATH, or uv installed as a module of the current interpreter (`pip install uv`)."""
+    exe = shutil.which("uv")
+    if exe:
+        return [exe]
+    probe = subprocess.run([sys.executable, "-m", "uv", "--version"], capture_output=True)
+    return [sys.executable, "-m", "uv"] if probe.returncode == 0 else None
+
+
 def setup() -> None:
-    uv = shutil.which("uv")
+    uv = _uv()
     if not PY.exists():
         if uv:
-            run(uv, "venv", "--python", "3.11", VENV)
+            run(*uv, "venv", "--python", "3.11", VENV)
         else:
+            print("uv not found: creating the venv with the current Python "
+                  f"{sys.version.split()[0]} (3.11 recommended: `pip install uv` first)", flush=True)
             run(sys.executable, "-m", "venv", VENV)
     if uv:
-        run(uv, "pip", "install", "--python", PY, "-r", "requirements.txt")
+        run(*uv, "pip", "install", "--python", PY, "-r", "requirements.txt")
     else:
         run(PY, "-m", "pip", "install", "-r", "requirements.txt")
     run(NPM, "ci", cwd=WEB)
