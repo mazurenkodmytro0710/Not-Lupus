@@ -6,6 +6,8 @@ does not support. TelIT Hackathon 2026, Challenge #2 "Dr. House". Data: RCAEval 
 
 > *The obvious suspect is not always the culprit. Investigate. Prove. Diagnose.*
 
+![Investigation workspace](docs/img/investigation.jpeg)
+
 ## Results (from `eval/results/*.json`, produced by `eval/run_all.py`)
 
 Holdout = 239 RE2 cases never used for tuning, evaluated **once** after the engine was frozen
