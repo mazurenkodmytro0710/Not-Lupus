@@ -16,24 +16,37 @@ Holdout = 239 RE2 cases never used for tuning, evaluated **once** after the engi
 | candidates | method | top-1 | top-3 | MRR |
 |---|---|---|---|---|
 | all services (no prior) | naive: highest mean CPU | 48.1 % | 74.9 % | 0.636 |
-| all services (no prior) | N-Sigma (RCAEval suite, reimplemented) | 74.5 % | 90.8 % | 0.834 |
-| all services (no prior) | BARO RobustScorer (reimplemented) | 23.0 % | 84.1 % | 0.531 |
+| all services (no prior) | N-Sigma (metric-only) | 82.0 % | 92.9 % | 0.882 |
+| all services (no prior) | BARO (metric-only) | 31.8 % | 91.2 % | 0.616 |
 | all services (no prior) | evidence rule from `main` | 79.5 % | 92.5 % | 0.858 |
 | all services (no prior) | **Not Lupus** | **90.4 %** | **94.1 %** | **0.931** |
 | restricted (15 known RC services) | naive: highest mean CPU | 55.2 % | 87.0 % | 0.725 |
-| restricted (15 known RC services) | N-Sigma (reimplemented) | 90.8 % | 99.2 % | 0.948 |
-| restricted (15 known RC services) | BARO RobustScorer (reimplemented) | 82.0 % | 98.7 % | 0.902 |
+| restricted (15 known RC services) | N-Sigma (metric-only) | 91.6 % | 99.2 % | 0.952 |
+| restricted (15 known RC services) | BARO (metric-only) | 87.4 % | 98.7 % | 0.930 |
 | restricted (15 known RC services) | evidence rule from `main` | 88.3 % | 98.3 % | 0.935 |
 | restricted (15 known RC services) | **Not Lupus** | **93.7 %** | **98.7 %** | **0.964** |
 
-N-Sigma and BARO are our own reimplementations of the RCAEval statistical baselines
-(`src/engine/baselines.py`; BARO's change-point step is skipped because `inject_time` is given),
-not the RCAEval package; numbers from the RCAEval paper are not directly comparable.
+N-Sigma and BARO are the metric-only variants of the RCAEval baselines, reimplemented in
+`src/engine/baselines.py` and **verified against RCAEval's own code** (`scripts/check_baselines_vs_rcaeval.py`:
+identical scores on 8,620 columns). BARO's change-point step is skipped because `inject_time` is given.
+The RCAEval paper reports multi-source variants, so its numbers are not directly comparable.
+Why BARO is low with all services: idle databases with zero pre-incident disk spread (docs/PROGRESS.md).
 
-Per fault type / per system and the anti-bias statistics are in the UI dashboard and in
-`eval/results/holdout.json`. Fault-type accuracy on holdout: 67–69 % (dev: 87–93 % — the fault
-signature tree was fitted on 30 dev cases and generalises worse; reported as is).
-Robustness under corruption: `eval/results/noise_dev.json` (see docs/PROGRESS.md).
+### Out of distribution: RE3 (90 cases, code-level faults; engine frozen, no tuning)
+
+| top-1 / top-3, all services | naive CPU | N-Sigma | BARO | rule from `main` | **Not Lupus** |
+|---|---|---|---|---|---|
+| RE3 | 60.0 / 70.0 | 67.8 / 91.1 | 15.6 / 92.2 | 44.4 / 84.4 | **83.3 / 100** |
+
+Restricted mode on RE3: Not Lupus 66.7 % — in 21 of 90 cases the true service is not among the 15
+RE2 root-cause services at all, which is why the restricted prior is not our headline.
+
+### Other measurements
+- Per fault / per system and anti-bias counts: UI dashboard and `eval/results/holdout.json`.
+- **Fault type is an auxiliary signal only**: 67–69 % on holdout (the signature tree was fitted on 30
+  dev cases, where it scores 90–93 % — it overfits). The root-cause ranking does not depend on it.
+- Robustness, mild and severe corruption: `eval/results/noise_dev.json`, `eval/results/noise_holdout.json`
+  (see docs/PROGRESS.md).
 
 ## Run it
 
@@ -93,7 +106,7 @@ Other tasks: `test` (pytest), `noise` (robustness table), `dev` (API + Vite hot 
      corroborate but cannot accuse alone (retry storms in callers, fake error bursts).
    - **T — trace locus**: the deepest service whose incoming calls slowed while its own outbound
      calls did not, plus its direct callees, bounds where the fault can be.
-5. **Diagnosis**: root cause, fault type (signature tree), **deterministic** confidence
+5. **Diagnosis**: root cause, an auxiliary fault-type hint (signature tree, see limits above), **deterministic** confidence
    (score separation + share of checks in favour), evidence chain of ids, templated explanation.
    No LLM decides anything.
 

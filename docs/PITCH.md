@@ -1,96 +1,120 @@
-# Not Lupus — pitch (3–5 min) and demo script
+# Not Lupus — pitch (3–5 min), demo script, backup plan, jury Q&A
 
-All numbers below come from `eval/results/*.json` (holdout = 239 RE2 cases, run once after the
-engine was frozen). Run the demo with `python tasks.py demo` → http://127.0.0.1:8000. Without the
-dataset the UI runs the five prepared cases from the offline bundle (badge "OFFLINE").
+Every number below is copied from `eval/results/*.json`. Holdout = 239 RE2 cases, run once after
+the engine was frozen (`eval/FROZEN_NOTLUPUS.md`). RE3 = 90 out-of-distribution cases, frozen engine,
+no tuning. Demo: `python tasks.py demo` → http://127.0.0.1:8000 (offline bundle if no dataset).
 
-## 0:00–0:30 · Hook (problem)
-"Checkout is slow. The dashboard screams: *currencyservice* has the highest CPU. Every naive
-system blames it. It's innocent — it was that busy before the incident too. Not Lupus is the
-Dr. House of incidents: it saves the obvious suspect, then tries to prove itself wrong."
+---
 
-## 0:30–2:30 · Live demo (explainability 20 % + anti-bias 25 %)
-Dashboard → card **"Boutique checkout is slow — CPU points at currency"** → *Replay investigation*.
-1. **Incident**: which services left their own baseline.
-2. **Initial hypothesis, saved**: currencyservice (highest mean CPU).
-3. **Hypothesis board**: currencyservice ✖ — "its CPU was already high before the incident
-   (30.08 → 30.29, +1 %): high is not the same as changed"; checkoutservice ✖ and frontend ✖ —
-   "its calls to emailservice got slower: looks like a downstream effect".
-4. **Dependency graph** (from traces): frontend → checkout +1105 % → email +5044 %, red edges.
-   **Timeline**: emailservice leaves its baseline at +2 s, checkout +18 s, frontend +44 s.
-5. **Final diagnosis**: emailservice, fault *mem* (memory +286 % with CPU), confidence 99 %
-   (formula on screen), chain `m.emailservice.latency-90 + o.emailservice + s.emailservice + … → emailservice`.
-   Click any evidence id → the raw observation. *Reveal ground truth* → ✔ emailservice (mem).
-6. **Red Herring mode**: plant a CPU burst + 300 fake ERROR log lines on checkoutservice →
-   "diagnosis unchanged: emailservice".
-7. Optional (30 s): **"Train Ticket: when the obvious suspect IS guilty"** → verdict ACCEPTED.
-   Anti-bias is not contrarianism.
+## Slide 1 — the headline (accuracy, 35 %)
 
-## 2:30–3:30 · Accuracy (35 %) — Dashboard, holdout block
-| top-1 on 239 unseen cases | all services (no prior) | restricted prior |
+# 90.4 % vs 48.1 %
+**Top-1 root cause on 239 unseen incidents, every container a suspect (no prior knowledge).**
+Not Lupus 90.4 % · naive "blame the busiest service" 48.1 %.
+
+Small print on the slide: top-3 94.1 %, MRR 0.931. Our team's first rule: 79.5 %.
+
+## Slide 2 — anti-bias: it can change its mind, and it knows when not to (25 %)
+
+| | times | correct |
 |---|---|---|
-| naive "highest CPU" | 48.1 % | 55.2 % |
-| N-Sigma (reimpl.) | 74.5 % | 90.8 % |
-| BARO RobustScorer (reimpl.) | 23.0 % | 82.0 % |
-| our team's first rule (main) | 79.5 % | 88.3 % |
-| **Not Lupus** | **90.4 %** | **93.7 %** (top-3 98.7 %) |
+| kept the obvious suspect | 103 | **103** |
+| overturned the obvious suspect | 136 | true cause found **113** |
 
-Anti-bias on holdout (all services): when Not Lupus keeps the obvious suspect it is right
-103/103 times; it overturned it 136 times and found the true cause in 113 of them.
-Robustness (dev-30): under a planted red herring the base rule is fooled 30 % of the time,
-Not Lupus 6.7 %. Missing values, noise, outliers, delayed series, ±60 s jitter: no loss
-(see honest caveat below). Robustness was measured on dev-30 only — the holdout robustness run
-was stopped by the machine (low memory) and not repeated.
+"It is not contrarian: when the busiest service really is guilty, it says so — 103 out of 103."
 
-## 3:30–4:15 · How (technical execution 20 %)
-- Evidence pack: each service vs **its own** pre-incident baseline (metrics + Drain3 log templates).
-- Layer **C — corroboration**: logs may corroborate a metric signal but cannot accuse alone.
-- Layer **T — trace locus**: where calls slow down but the service's own calls do not.
-- Each layer was A/B-tested on 30 dev cases and kept only if it helped; holdout run once, frozen
-  hashes in the repo. FastAPI + React, 58 tests, one-command run, offline fallback.
+## Slide 3 — red herring: a planted false lead (25 % + robustness)
 
-## 4:15–4:45 · Close
-"Not Lupus doesn't guess. It writes down the obvious answer, tries to break it with data, and
-shows you every piece of evidence. 90 % on unseen incidents with no prior knowledge — and it tells
-you when it isn't sure."
+A fake 2-minute CPU burst + 300 fake `ERROR connection refused` lines on an innocent service:
+
+| fooled by the decoy (dev-30) | our first rule | **Not Lupus** |
+|---|---|---|
+| mild false lead | 30.0 % | **6.7 %** |
+| severe false lead (6 min, 20× CPU, 3 000 lines) | 66.7 % | **26.7 %** |
+
+Why: **logs may corroborate a metric signal but cannot accuse on their own** (layer C).
+Holdout robustness table: see the dashboard / `eval/results/noise_holdout.json` (filled from the run).
+
+## Slide 4 — does it generalise? RE3, never seen (accuracy)
+
+| top-1, 90 RE3 cases (code-level faults), all services | |
+|---|---|
+| naive "busiest service" | 60.0 % |
+| N-Sigma (metric-only, verified vs RCAEval code) | 67.8 % |
+| our first rule | 44.4 % |
+| **Not Lupus (frozen, no tuning)** | **83.3 %** (top-3 100 %) |
+
+Drop from 90.4 % → 83.3 %: RE3 faults are code-level (different fault family), and Sock Shop
+(no traces) falls to 67 %. The ablation shows *why it still works*: 49 of 50 misses of the first rule
+were log-only accusations, which layer C blocks (44.4 % → 81.1 % from that layer alone).
+
+## Slide 5 — how it reasons (explainability 20 %, technical 20 %)
+Evidence pack (each service vs **its own** baseline: metrics + Drain3 log templates) → obvious suspect
+saved → devil's-advocate checks per hypothesis (already high before? started first? victim of a slower
+callee? traces) → layers C (corroboration) + T (trace locus) → root cause + **deterministic** confidence
++ evidence chain of ids. No LLM decides. FastAPI + React, 100 tests, one-command run, offline fallback.
+
+---
+
+## Live demo (2 min)
+
+Dashboard → card **"Boutique checkout is slow — CPU points at currency"** → *Replay investigation*.
+1. **Incident** → 2. **Initial hypothesis saved**: currencyservice (highest mean CPU).
+3. **Hypothesis board**: currencyservice ✖ "CPU was already high before (30.08 → 30.29, +1 %): high is not the
+   same as changed"; checkoutservice ✖ and frontend ✖ "its calls to emailservice got slower".
+4. **Graph** frontend → checkout +1105 % → email +5044 %; **timeline** email +2 s, checkout +18 s, frontend +44 s.
+5. **Diagnosis** emailservice, confidence 99 % (formula on screen), chain of evidence ids; click an id → raw
+   observation. *Reveal ground truth* → ✔.
+6. **Red Herring**: decoy checkoutservice → "diagnosis unchanged: emailservice".
+7. (optional) **"Train Ticket: when the obvious suspect IS guilty"** → ACCEPTED.
+
+The fault type next to the diagnosis is labelled **AUXILIARY** in the UI — do not present it as a result.
+
+## Backup plan — if the laptop, network or browser fails
+
+1. **No dataset / API down** → the UI switches to the offline bundle automatically (badge `OFFLINE ·
+   precomputed`); the five prepared cases, the dashboard and Red Herring (3 decoys per case) still work.
+2. **UI does not start at all** → present from screenshots in `docs/img/` in this order:
+   - `dashboard.jpeg` — holdout table, RE3 block, robustness table (slides 1–4 live)
+   - `investigation.jpeg` — full investigation of the checkout case (steps 1–5 above)
+   - `herring.jpeg` — red herring planted, diagnosis unchanged
+   - `compare.jpeg` — naive vs Not Lupus, ground truth revealed
+3. **Projector only, no laptop**: slides 1–4 carry the whole argument; the demo is supporting evidence.
+Rehearse on the presenting laptop: `python tasks.py setup && python tasks.py demo` (no dataset needed).
 
 ---
 
 ## Jury Q&A — prepared answers
 
-**"Isn't restricting to 15 services a label leak?"** Yes, it is a label-derived prior, which is why
-our headline is the *all services* mode (90.4 %, every container including DBs is a candidate).
-We report the restricted number only for comparability with the first version and with papers.
+**"Isn't restricting to 15 services a label leak?"** Yes — it is derived from the RE2 labels. That is why
+the headline uses *all services*. On RE3 the prior is plainly broken: in 21 of 90 cases the true service is
+not in the list. We report the restricted numbers (holdout 93.7 %) only for comparability.
 
-**"You get inject_time — isn't that cheating?"** It is the standard RCAEval protocol: root-cause
-analysis starts after an alert fires, so the incident start is known. We tested a ±60 s wrong
-start time: no accuracy loss on dev (window means are robust to a 60 s shift of a 720 s window).
+**"You get inject_time — isn't that cheating?"** It is the RCAEval protocol: RCA starts after an alert, so
+the incident start is known. With the start off by ±60 s and even ±240 s (a third of the window), dev
+accuracy does not drop (holdout: see the dashboard).
 
-**"Why doesn't an LLM decide?"** Because a model can invent evidence and its confidence is not
-calibrated. Our ranking and confidence are deterministic formulas over measured data; every
-sentence of the explanation cites evidence ids that exist in the investigation (unit-tested).
-An LLM could only paraphrase — we didn't need it.
+**"Why doesn't an LLM decide?"** A model can invent evidence and its confidence is not calibrated. Ranking
+and confidence are deterministic formulas over measured data; every sentence cites evidence ids that exist
+(unit-tested).
 
-**"How robust is it really?"** Honest answer: against *mild* corruption (20 % missing cells,
-0.5σ noise, 0.5 % spikes, 30 s delayed series, ±60 s jitter) accuracy does not move, because the
-evidence is a 12-minute window average and true faults change metrics by 10–1000×. We did not
-test extreme corruption. The real weakness was **false leads in logs**: retry storms and fake
-error bursts. That is what layer C fixes (fooled 30 % → 6.7 % on dev).
+**"How robust is it really?"** Symmetric corruption — 60 % missing cells, 3σ noise, 5 % spikes, 60 % of
+services 2 minutes late, start time off by 4 minutes — does not move accuracy, because evidence is a ratio
+of 12-minute window means and zero-mean corruption cancels. What does hurt are **asymmetric false signals**:
+a severe planted false lead fools Not Lupus 26.7 % of the time (dev) vs 66.7 % for a rule without layer C.
 
-**"Where does it fail?"** Fault type is right only 67–69 % of the time on holdout (the signature
-tree was fitted on 30 cases and overfit: dev 90 %). Of the 23 holdout misses (all services),
-12 are Train Ticket mem (7) and loss (5), where traces are partial (no DBs, no UI gateway in TT
-traces) and callers' log storms compete with weak metric signals. One dev
-example: a network delay on checkout makes its callee emailservice look slow; traces cannot tell
-which side of the link is delayed, and we pick the callee.
+**"Your BARO number looks low."** We checked our reimplementation column-by-column against RCAEval's code
+(0 difference on 8,620 columns). BARO metric-only blames idle databases: their disk I/O has zero spread
+before the incident, so RobustScaler uses a spread of 1 and raw bytes win. It is not on the main slide; the
+paper's multi-source BARO was not reimplemented, so numbers are not comparable to the paper.
 
-**"Correlation is not causation."** Agreed — the UI says it explicitly. Onset order and trace
-slowdowns are evidence of propagation; the decision rests on each service's deviation from its
-own baseline plus where in the call graph the slowdown starts.
+**"Where does it fail?"** Holdout: 23 misses, 12 of them Train Ticket memory/loss (partial traces, callers'
+log storms). RE3: Sock Shop 67 % (no traces). Known pattern: a network delay on a caller can make its callee
+look guilty. Fault type is an auxiliary signal only (67–69 % on holdout, fitted on 30 dev cases).
 
-**"Is it overfit to RE2?"** All tuning used 30 dev cases; the 239 holdout cases were run once.
-Thresholds are few and physically motivated; they are listed in the code with the reason.
-Generalisation to other systems (RE1/RE3) is untested.
+**"Correlation is not causation."** Agreed, and the UI says so. Onset order and trace slowdowns are evidence
+of propagation; the decision rests on each service's deviation from its own baseline plus where in the call
+graph the slowdown starts.
 
-**"Sock Shop has no traces?"** Correct — RE2 has none for Sock Shop. We don't draw a graph we
-can't prove; diagnosis there uses metrics and logs (95 % top-1 on holdout SS, all services).
+**"Overfit to RE2?"** All tuning on 30 dev cases; holdout run once; then RE3 — a different fault family —
+with the engine frozen: 83.3 %.

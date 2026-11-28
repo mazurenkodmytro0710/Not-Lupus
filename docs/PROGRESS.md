@@ -231,3 +231,40 @@ difference. The restricted mode excludes those containers (87.4 %). This is a pr
 algorithm on an all-containers candidate set, not of our code. The RCAEval paper evaluates multi-source
 `mmbaro` (15 s resampling + log/trace series) — not reimplemented here, so our numbers are not comparable to
 the paper's. Labelled in UI/PITCH as "metric-only, verified against RCAEval code", kept off the main slide.
+
+## Robustness: severity levels and a fast, resumable harness (done on dev; holdout running)
+- `src/engine/noise.py`: `Level` dataclass; MILD = session-1 parameters; **SEVERE fixed before any severe run**:
+  60 % cells missing, 3σ noise, 5 % cells ×10 spikes, 60 % of services 120 s late, start time ±240 s,
+  red herring 360 s at 20× p95 CPU + 3,000 fake error lines. `missing_sources` has no severity.
+- `src/engine/refeature.py`: metric-only corruptions recompute only metric deltas / mean CPU / onsets and reuse
+  cached Drain3 log and trace features (unit test: equal to the full computation); red herring re-mines logs for
+  the decoy only; `inject_jitter` is fully recomputed. `eval/noise.py`: in-process with `--workers 1`, JSONL
+  checkpoint (`eval/results/noise_<split>.jsonl`), resume, `--conditions` subsets, `--aggregate-only`.
+- Validation: every MILD dev number is **identical** to session 1 (computed the slow way then).
+- Dev (30), top-1 all services — clean 90.0 %. Severe symmetric corruption: missing 93.3, noise 96.7,
+  outliers 93.3, delayed 90.0, jitter ±240 s 93.3 → **no drop**. Severe red herring: **Not Lupus 73.3 %
+  (fooled 26.7 %)**, main's rule 33.3 % (fooled 66.7 %), naive 33.3 % (fooled 36.7 %).
+- Where accuracy starts to fall: only under ASYMMETRIC false signals. Symmetric, zero-mean or
+  window-proportional corruption cancels in "relative change of 12-min window means" — that is the honest
+  reason, not magic robustness. Small increases under severe noise (90 → 96.7 %) are noise in 30 cases.
+
+## RE3 out-of-distribution (done) — `eval/results/re3.json`
+Frozen engine, no tuning, 90 cases (code-level faults f1–f5, same 3 systems; teammate's `eval/cases_re3.json`).
+| top-1 / top-3 / MRR | all services | restricted |
+|---|---|---|
+| naive CPU | 60.0 / 70.0 / 0.696 | 60.0 / 60.0 / 0.639 |
+| N-Sigma | 67.8 / 91.1 / 0.793 | 61.1 / 74.4 / 0.679 |
+| BARO | 15.6 / 92.2 / 0.529 | 64.4 / 74.4 / 0.697 |
+| main's rule | 44.4 / 84.4 / 0.646 | 55.6 / 76.7 / 0.654 |
+| **Not Lupus** | **83.3 / 100 / 0.909** | 66.7 / 76.7 / 0.717 |
+- main's rule all-services 44.4 % = the teammate's pre-registered RE3 result for v2 (a) → harness consistent.
+- Restricted is broken by construction on RE3: true service not a candidate in **21/90** cases.
+- Per system (all): OB 90 %, SS 67 % (no traces), TT 93 %. Fault-type accuracy n/a (different taxonomy).
+- Why it generalises — ablation on RE3 (analysis only, nothing changed): base 44.4 % → **C alone 81.1 %** →
+  C+T 83.3 %. 49 of the base rule's 50 RE3 misses accuse a service on log growth alone (code faults create
+  log storms in callers). T: +2.2 pts all-services but −3.3 pts restricted on RE3.
+- Anti-bias on RE3 (all): kept the obvious suspect 42× (42 correct); overturned it 48× (true cause found 33×).
+
+## Fault type → auxiliary (done)
+UI: "likely fault type · AUXILIARY · 67–69 % on holdout" tag with tooltip, removed from the evidence-chain
+"cause" box, dashboard tile dashed and labelled "auxiliary; rule fitted on dev, overfits". PITCH/README updated.
