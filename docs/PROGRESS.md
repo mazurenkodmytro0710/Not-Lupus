@@ -199,3 +199,35 @@ http://127.0.0.1:8000. Without data: offline badge, 5 prepared cases. Script: do
 corruption → say so; (4) one known failure pattern: network delay on a caller makes its callee look guilty
 (dev checkout delay_2); (5) Chrome extension could not drive the browser on this machine — screenshots were
 taken with the DevTools browser; rehearse the live demo on the presenting laptop.
+
+---
+# Session 2 (after v-demo)
+
+## Merge with main (done)
+`git merge --no-ff origin/main` (76f2eb3: 7 teammate commits — rule v3 in `src/evidence_v3.py`, RE3
+pre-registration and results, agent leak fix, offline demo in `demo/`, English docs). No rebase, no force.
+Only `.gitignore` was touched on both sides and auto-merged (`data/` → `/data/`). My frozen engine files and
+main's frozen rule files are untouched (hashes re-checked). Tests after merge: **97 passed** (58 mine + 39 theirs).
+
+## BARO / N-Sigma check against the RCAEval code (done)
+Read `RCAEval/e2e/baro.py`, `RCAEval/e2e/__init__.py::nsigma`, `RCAEval/io/time_series.py::preprocess`.
+My v1 reimplementation had real bugs:
+1. **|z| instead of signed z** — RCAEval takes `max(zscores)`, so only increases count; mine also rewarded drops.
+2. **No per-window `drop_constant`** — RCAEval drops columns constant in the normal or anomalous window.
+3. **Zero-spread rule** — sklearn replaces a numerically-zero scale (not only exactly 0) by 1.
+4. **Memory bytes → MB** — not scale-invariant exactly when the scale was replaced by 1.
+After the fixes `scripts/check_baselines_vs_rcaeval.py` (RCAEval logic copied verbatim, sklearn scalers) on
+dev-30: 8,620 columns, **max score difference 0**, identical top-5 column order **60/60**. One deliberate
+difference: RCAEval uses Python's built-in `max()`, which returns NaN when the first anomalous sample is NaN
+(8 columns on dev); we use `nanmax`.
+
+Holdout top-1 after the fix (all / restricted): N-Sigma 74.5 → **82.0** / 90.8 → **91.6**;
+BARO 23.0 → **31.8** / 82.0 → **87.4**. Not Lupus, main's rule and naive CPU byte-identical (re-checked).
+
+**Why BARO (metric-only) is still low with all services:** 135 of its 163 misses blame `redis` (OB) or
+`session-db` (SS); in all inspected misses the winning column is a `diskio` series whose pre-incident IQR is
+exactly 0 (idle disk with rare writes) → RobustScaler sets the spread to 1 → the "z-score" is a raw byte
+difference. The restricted mode excludes those containers (87.4 %). This is a property of the reference
+algorithm on an all-containers candidate set, not of our code. The RCAEval paper evaluates multi-source
+`mmbaro` (15 s resampling + log/trace series) — not reimplemented here, so our numbers are not comparable to
+the paper's. Labelled in UI/PITCH as "metric-only, verified against RCAEval code", kept off the main slide.

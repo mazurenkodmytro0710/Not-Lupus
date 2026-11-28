@@ -222,3 +222,17 @@ def test_baselines_rank_the_service_with_the_largest_post_incident_z():
         assert rank_services(m, INJECT, ["a", "b"], method)[0] == "b"
     with pytest.raises(ValueError):
         rank_services(m, INJECT, ["a"], "bogus")
+
+
+def test_baselines_use_signed_z_and_drop_constant_columns():
+    from src.engine.baselines import column_scores
+    t = np.arange(INJECT - 100, INJECT + 100)
+    rng = np.random.default_rng(1)
+    m = pd.DataFrame({"time": t,
+                      "drop_cpu": np.where(t >= INJECT, 0.0, 5.0) + 0.1 * rng.standard_normal(t.size),
+                      "flat_cpu": np.ones(t.size),
+                      "idle_diskio": np.where((t >= INJECT) & (t % 50 == 0), 1e6, 0.0)})
+    sc = column_scores(m, INJECT, robust=True)
+    assert sc["drop_cpu"] < 0            # a drop is not an anomaly for max(signed z)
+    assert "flat_cpu" not in sc          # constant in a window -> dropped (RCAEval preprocess)
+    assert "idle_diskio" not in sc       # constant (all zero) before the incident -> dropped
