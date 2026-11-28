@@ -1,0 +1,12 @@
+# Dataset (RCAEval RE2, ~2.8 GB) — never commit
+data/
+
+# Secrets
+.env
+.env.*
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
