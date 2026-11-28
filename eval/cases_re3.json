@@ -1,0 +1,722 @@
+[
+  {
+    "case_id": "re3ob_adservice_f3_1",
+    "dataset": "RE3-OB",
+    "system": "ob",
+    "service": "adservice",
+    "fault": "f3",
+    "ground_truth_service": "adservice"
+  },
+  {
+    "case_id": "re3ob_adservice_f3_2",
+    "dataset": "RE3-OB",
+    "system": "ob",
+    "service": "adservice",
+    "fault": "f3",
+    "ground_truth_service": "adservice"
+  },
+  {
+    "case_id": "re3ob_adservice_f3_3",
+    "dataset": "RE3-OB",
+    "system": "ob",
+    "service": "adservice",
+    "fault": "f3",
+    "ground_truth_service": "adservice"
+  },
+  {
+    "case_id": "re3ob_adservice_f4_1",
+    "dataset": "RE3-OB",
+    "system": "ob",
+    "service": "adservice",
+    "fault": "f4",
+    "ground_truth_service": "adservice"
+  },
+  {
+    "case_id": "re3ob_adservice_f4_2",
+    "dataset": "RE3-OB",
+    "system": "ob",
+    "service": "adservice",
+    "fault": "f4",
+    "ground_truth_service": "adservice"
+  },
+  {
+    "case_id": "re3ob_adservice_f4_3",
+    "dataset": "RE3-OB",
+    "system": "ob",
+    "service": "adservice",
+    "fault": "f4",
+    "ground_truth_service": "adservice"
+  },
+  {
+    "case_id": "re3ob_adservice_f5_1",
+    "dataset": "RE3-OB",
+    "system": "ob",
+    "service": "adservice",
+    "fault": "f5",
+    "ground_truth_service": "adservice"
+  },
+  {
+    "case_id": "re3ob_adservice_f5_2",
+    "dataset": "RE3-OB",
+    "system": "ob",
+    "service": "adservice",
+    "fault": "f5",
+    "ground_truth_service": "adservice"
+  },
+  {
+    "case_id": "re3ob_adservice_f5_3",
+    "dataset": "RE3-OB",
+    "system": "ob",
+    "service": "adservice",
+    "fault": "f5",
+    "ground_truth_service": "adservice"
+  },
+  {
+    "case_id": "re3ob_cartservice_f1_1",
+    "dataset": "RE3-OB",
+    "system": "ob",
+    "service": "cartservice",
+    "fault": "f1",
+    "ground_truth_service": "cartservice"
+  },
+  {
+    "case_id": "re3ob_cartservice_f1_2",
+    "dataset": "RE3-OB",
+    "system": "ob",
+    "service": "cartservice",
+    "fault": "f1",
+    "ground_truth_service": "cartservice"
+  },
+  {
+    "case_id": "re3ob_cartservice_f1_3",
+    "dataset": "RE3-OB",
+    "system": "ob",
+    "service": "cartservice",
+    "fault": "f1",
+    "ground_truth_service": "cartservice"
+  },
+  {
+    "case_id": "re3ob_currencyservice_f1_1",
+    "dataset": "RE3-OB",
+    "system": "ob",
+    "service": "currencyservice",
+    "fault": "f1",
+    "ground_truth_service": "currencyservice"
+  },
+  {
+    "case_id": "re3ob_currencyservice_f1_2",
+    "dataset": "RE3-OB",
+    "system": "ob",
+    "service": "currencyservice",
+    "fault": "f1",
+    "ground_truth_service": "currencyservice"
+  },
+  {
+    "case_id": "re3ob_currencyservice_f1_3",
+    "dataset": "RE3-OB",
+    "system": "ob",
+    "service": "currencyservice",
+    "fault": "f1",
+    "ground_truth_service": "currencyservice"
+  },
+  {
+    "case_id": "re3ob_emailservice_f1_1",
+    "dataset": "RE3-OB",
+    "system": "ob",
+    "service": "emailservice",
+    "fault": "f1",
+    "ground_truth_service": "emailservice"
+  },
+  {
+    "case_id": "re3ob_emailservice_f1_2",
+    "dataset": "RE3-OB",
+    "system": "ob",
+    "service": "emailservice",
+    "fault": "f1",
+    "ground_truth_service": "emailservice"
+  },
+  {
+    "case_id": "re3ob_emailservice_f1_3",
+    "dataset": "RE3-OB",
+    "system": "ob",
+    "service": "emailservice",
+    "fault": "f1",
+    "ground_truth_service": "emailservice"
+  },
+  {
+    "case_id": "re3ob_emailservice_f2_1",
+    "dataset": "RE3-OB",
+    "system": "ob",
+    "service": "emailservice",
+    "fault": "f2",
+    "ground_truth_service": "emailservice"
+  },
+  {
+    "case_id": "re3ob_emailservice_f2_2",
+    "dataset": "RE3-OB",
+    "system": "ob",
+    "service": "emailservice",
+    "fault": "f2",
+    "ground_truth_service": "emailservice"
+  },
+  {
+    "case_id": "re3ob_emailservice_f2_3",
+    "dataset": "RE3-OB",
+    "system": "ob",
+    "service": "emailservice",
+    "fault": "f2",
+    "ground_truth_service": "emailservice"
+  },
+  {
+    "case_id": "re3ob_emailservice_f3_1",
+    "dataset": "RE3-OB",
+    "system": "ob",
+    "service": "emailservice",
+    "fault": "f3",
+    "ground_truth_service": "emailservice"
+  },
+  {
+    "case_id": "re3ob_emailservice_f3_2",
+    "dataset": "RE3-OB",
+    "system": "ob",
+    "service": "emailservice",
+    "fault": "f3",
+    "ground_truth_service": "emailservice"
+  },
+  {
+    "case_id": "re3ob_emailservice_f3_3",
+    "dataset": "RE3-OB",
+    "system": "ob",
+    "service": "emailservice",
+    "fault": "f3",
+    "ground_truth_service": "emailservice"
+  },
+  {
+    "case_id": "re3ob_emailservice_f4_1",
+    "dataset": "RE3-OB",
+    "system": "ob",
+    "service": "emailservice",
+    "fault": "f4",
+    "ground_truth_service": "emailservice"
+  },
+  {
+    "case_id": "re3ob_emailservice_f4_2",
+    "dataset": "RE3-OB",
+    "system": "ob",
+    "service": "emailservice",
+    "fault": "f4",
+    "ground_truth_service": "emailservice"
+  },
+  {
+    "case_id": "re3ob_emailservice_f4_3",
+    "dataset": "RE3-OB",
+    "system": "ob",
+    "service": "emailservice",
+    "fault": "f4",
+    "ground_truth_service": "emailservice"
+  },
+  {
+    "case_id": "re3ob_emailservice_f5_1",
+    "dataset": "RE3-OB",
+    "system": "ob",
+    "service": "emailservice",
+    "fault": "f5",
+    "ground_truth_service": "emailservice"
+  },
+  {
+    "case_id": "re3ob_emailservice_f5_2",
+    "dataset": "RE3-OB",
+    "system": "ob",
+    "service": "emailservice",
+    "fault": "f5",
+    "ground_truth_service": "emailservice"
+  },
+  {
+    "case_id": "re3ob_emailservice_f5_3",
+    "dataset": "RE3-OB",
+    "system": "ob",
+    "service": "emailservice",
+    "fault": "f5",
+    "ground_truth_service": "emailservice"
+  },
+  {
+    "case_id": "re3ss_carts_f1_1",
+    "dataset": "RE3-SS",
+    "system": "ss",
+    "service": "carts",
+    "fault": "f1",
+    "ground_truth_service": "carts"
+  },
+  {
+    "case_id": "re3ss_carts_f1_2",
+    "dataset": "RE3-SS",
+    "system": "ss",
+    "service": "carts",
+    "fault": "f1",
+    "ground_truth_service": "carts"
+  },
+  {
+    "case_id": "re3ss_carts_f1_3",
+    "dataset": "RE3-SS",
+    "system": "ss",
+    "service": "carts",
+    "fault": "f1",
+    "ground_truth_service": "carts"
+  },
+  {
+    "case_id": "re3ss_carts_f1_4",
+    "dataset": "RE3-SS",
+    "system": "ss",
+    "service": "carts",
+    "fault": "f1",
+    "ground_truth_service": "carts"
+  },
+  {
+    "case_id": "re3ss_carts_f3_1",
+    "dataset": "RE3-SS",
+    "system": "ss",
+    "service": "carts",
+    "fault": "f3",
+    "ground_truth_service": "carts"
+  },
+  {
+    "case_id": "re3ss_carts_f3_2",
+    "dataset": "RE3-SS",
+    "system": "ss",
+    "service": "carts",
+    "fault": "f3",
+    "ground_truth_service": "carts"
+  },
+  {
+    "case_id": "re3ss_carts_f3_3",
+    "dataset": "RE3-SS",
+    "system": "ss",
+    "service": "carts",
+    "fault": "f3",
+    "ground_truth_service": "carts"
+  },
+  {
+    "case_id": "re3ss_carts_f3_4",
+    "dataset": "RE3-SS",
+    "system": "ss",
+    "service": "carts",
+    "fault": "f3",
+    "ground_truth_service": "carts"
+  },
+  {
+    "case_id": "re3ss_carts_f4_1",
+    "dataset": "RE3-SS",
+    "system": "ss",
+    "service": "carts",
+    "fault": "f4",
+    "ground_truth_service": "carts"
+  },
+  {
+    "case_id": "re3ss_carts_f4_2",
+    "dataset": "RE3-SS",
+    "system": "ss",
+    "service": "carts",
+    "fault": "f4",
+    "ground_truth_service": "carts"
+  },
+  {
+    "case_id": "re3ss_carts_f4_3",
+    "dataset": "RE3-SS",
+    "system": "ss",
+    "service": "carts",
+    "fault": "f4",
+    "ground_truth_service": "carts"
+  },
+  {
+    "case_id": "re3ss_carts_f4_4",
+    "dataset": "RE3-SS",
+    "system": "ss",
+    "service": "carts",
+    "fault": "f4",
+    "ground_truth_service": "carts"
+  },
+  {
+    "case_id": "re3ss_front-end_f1_1",
+    "dataset": "RE3-SS",
+    "system": "ss",
+    "service": "front-end",
+    "fault": "f1",
+    "ground_truth_service": "front-end"
+  },
+  {
+    "case_id": "re3ss_front-end_f1_2",
+    "dataset": "RE3-SS",
+    "system": "ss",
+    "service": "front-end",
+    "fault": "f1",
+    "ground_truth_service": "front-end"
+  },
+  {
+    "case_id": "re3ss_front-end_f1_3",
+    "dataset": "RE3-SS",
+    "system": "ss",
+    "service": "front-end",
+    "fault": "f1",
+    "ground_truth_service": "front-end"
+  },
+  {
+    "case_id": "re3ss_front-end_f2_1",
+    "dataset": "RE3-SS",
+    "system": "ss",
+    "service": "front-end",
+    "fault": "f2",
+    "ground_truth_service": "front-end"
+  },
+  {
+    "case_id": "re3ss_front-end_f2_2",
+    "dataset": "RE3-SS",
+    "system": "ss",
+    "service": "front-end",
+    "fault": "f2",
+    "ground_truth_service": "front-end"
+  },
+  {
+    "case_id": "re3ss_front-end_f2_3",
+    "dataset": "RE3-SS",
+    "system": "ss",
+    "service": "front-end",
+    "fault": "f2",
+    "ground_truth_service": "front-end"
+  },
+  {
+    "case_id": "re3ss_front-end_f3_1",
+    "dataset": "RE3-SS",
+    "system": "ss",
+    "service": "front-end",
+    "fault": "f3",
+    "ground_truth_service": "front-end"
+  },
+  {
+    "case_id": "re3ss_front-end_f3_2",
+    "dataset": "RE3-SS",
+    "system": "ss",
+    "service": "front-end",
+    "fault": "f3",
+    "ground_truth_service": "front-end"
+  },
+  {
+    "case_id": "re3ss_front-end_f3_3",
+    "dataset": "RE3-SS",
+    "system": "ss",
+    "service": "front-end",
+    "fault": "f3",
+    "ground_truth_service": "front-end"
+  },
+  {
+    "case_id": "re3ss_orders_f1_1",
+    "dataset": "RE3-SS",
+    "system": "ss",
+    "service": "orders",
+    "fault": "f1",
+    "ground_truth_service": "orders"
+  },
+  {
+    "case_id": "re3ss_orders_f1_2",
+    "dataset": "RE3-SS",
+    "system": "ss",
+    "service": "orders",
+    "fault": "f1",
+    "ground_truth_service": "orders"
+  },
+  {
+    "case_id": "re3ss_orders_f1_3",
+    "dataset": "RE3-SS",
+    "system": "ss",
+    "service": "orders",
+    "fault": "f1",
+    "ground_truth_service": "orders"
+  },
+  {
+    "case_id": "re3ss_orders_f3_1",
+    "dataset": "RE3-SS",
+    "system": "ss",
+    "service": "orders",
+    "fault": "f3",
+    "ground_truth_service": "orders"
+  },
+  {
+    "case_id": "re3ss_orders_f3_2",
+    "dataset": "RE3-SS",
+    "system": "ss",
+    "service": "orders",
+    "fault": "f3",
+    "ground_truth_service": "orders"
+  },
+  {
+    "case_id": "re3ss_orders_f3_3",
+    "dataset": "RE3-SS",
+    "system": "ss",
+    "service": "orders",
+    "fault": "f3",
+    "ground_truth_service": "orders"
+  },
+  {
+    "case_id": "re3ss_orders_f4_1",
+    "dataset": "RE3-SS",
+    "system": "ss",
+    "service": "orders",
+    "fault": "f4",
+    "ground_truth_service": "orders"
+  },
+  {
+    "case_id": "re3ss_orders_f4_2",
+    "dataset": "RE3-SS",
+    "system": "ss",
+    "service": "orders",
+    "fault": "f4",
+    "ground_truth_service": "orders"
+  },
+  {
+    "case_id": "re3ss_orders_f4_3",
+    "dataset": "RE3-SS",
+    "system": "ss",
+    "service": "orders",
+    "fault": "f4",
+    "ground_truth_service": "orders"
+  },
+  {
+    "case_id": "re3tt_ts-auth-service_f1_1",
+    "dataset": "RE3-TT",
+    "system": "tt",
+    "service": "ts-auth-service",
+    "fault": "f1",
+    "ground_truth_service": "ts-auth-service"
+  },
+  {
+    "case_id": "re3tt_ts-auth-service_f1_2",
+    "dataset": "RE3-TT",
+    "system": "tt",
+    "service": "ts-auth-service",
+    "fault": "f1",
+    "ground_truth_service": "ts-auth-service"
+  },
+  {
+    "case_id": "re3tt_ts-auth-service_f1_3",
+    "dataset": "RE3-TT",
+    "system": "tt",
+    "service": "ts-auth-service",
+    "fault": "f1",
+    "ground_truth_service": "ts-auth-service"
+  },
+  {
+    "case_id": "re3tt_ts-auth-service_f1_4",
+    "dataset": "RE3-TT",
+    "system": "tt",
+    "service": "ts-auth-service",
+    "fault": "f1",
+    "ground_truth_service": "ts-auth-service"
+  },
+  {
+    "case_id": "re3tt_ts-auth-service_f2_1",
+    "dataset": "RE3-TT",
+    "system": "tt",
+    "service": "ts-auth-service",
+    "fault": "f2",
+    "ground_truth_service": "ts-auth-service"
+  },
+  {
+    "case_id": "re3tt_ts-auth-service_f2_2",
+    "dataset": "RE3-TT",
+    "system": "tt",
+    "service": "ts-auth-service",
+    "fault": "f2",
+    "ground_truth_service": "ts-auth-service"
+  },
+  {
+    "case_id": "re3tt_ts-auth-service_f2_3",
+    "dataset": "RE3-TT",
+    "system": "tt",
+    "service": "ts-auth-service",
+    "fault": "f2",
+    "ground_truth_service": "ts-auth-service"
+  },
+  {
+    "case_id": "re3tt_ts-auth-service_f2_4",
+    "dataset": "RE3-TT",
+    "system": "tt",
+    "service": "ts-auth-service",
+    "fault": "f2",
+    "ground_truth_service": "ts-auth-service"
+  },
+  {
+    "case_id": "re3tt_ts-auth-service_f3_1",
+    "dataset": "RE3-TT",
+    "system": "tt",
+    "service": "ts-auth-service",
+    "fault": "f3",
+    "ground_truth_service": "ts-auth-service"
+  },
+  {
+    "case_id": "re3tt_ts-auth-service_f3_2",
+    "dataset": "RE3-TT",
+    "system": "tt",
+    "service": "ts-auth-service",
+    "fault": "f3",
+    "ground_truth_service": "ts-auth-service"
+  },
+  {
+    "case_id": "re3tt_ts-auth-service_f3_3",
+    "dataset": "RE3-TT",
+    "system": "tt",
+    "service": "ts-auth-service",
+    "fault": "f3",
+    "ground_truth_service": "ts-auth-service"
+  },
+  {
+    "case_id": "re3tt_ts-auth-service_f3_4",
+    "dataset": "RE3-TT",
+    "system": "tt",
+    "service": "ts-auth-service",
+    "fault": "f3",
+    "ground_truth_service": "ts-auth-service"
+  },
+  {
+    "case_id": "re3tt_ts-auth-service_f4_1",
+    "dataset": "RE3-TT",
+    "system": "tt",
+    "service": "ts-auth-service",
+    "fault": "f4",
+    "ground_truth_service": "ts-auth-service"
+  },
+  {
+    "case_id": "re3tt_ts-auth-service_f4_2",
+    "dataset": "RE3-TT",
+    "system": "tt",
+    "service": "ts-auth-service",
+    "fault": "f4",
+    "ground_truth_service": "ts-auth-service"
+  },
+  {
+    "case_id": "re3tt_ts-auth-service_f4_3",
+    "dataset": "RE3-TT",
+    "system": "tt",
+    "service": "ts-auth-service",
+    "fault": "f4",
+    "ground_truth_service": "ts-auth-service"
+  },
+  {
+    "case_id": "re3tt_ts-route-service_f1_1",
+    "dataset": "RE3-TT",
+    "system": "tt",
+    "service": "ts-route-service",
+    "fault": "f1",
+    "ground_truth_service": "ts-route-service"
+  },
+  {
+    "case_id": "re3tt_ts-route-service_f1_2",
+    "dataset": "RE3-TT",
+    "system": "tt",
+    "service": "ts-route-service",
+    "fault": "f1",
+    "ground_truth_service": "ts-route-service"
+  },
+  {
+    "case_id": "re3tt_ts-route-service_f1_3",
+    "dataset": "RE3-TT",
+    "system": "tt",
+    "service": "ts-route-service",
+    "fault": "f1",
+    "ground_truth_service": "ts-route-service"
+  },
+  {
+    "case_id": "re3tt_ts-route-service_f2_1",
+    "dataset": "RE3-TT",
+    "system": "tt",
+    "service": "ts-route-service",
+    "fault": "f2",
+    "ground_truth_service": "ts-route-service"
+  },
+  {
+    "case_id": "re3tt_ts-route-service_f2_2",
+    "dataset": "RE3-TT",
+    "system": "tt",
+    "service": "ts-route-service",
+    "fault": "f2",
+    "ground_truth_service": "ts-route-service"
+  },
+  {
+    "case_id": "re3tt_ts-route-service_f2_3",
+    "dataset": "RE3-TT",
+    "system": "tt",
+    "service": "ts-route-service",
+    "fault": "f2",
+    "ground_truth_service": "ts-route-service"
+  },
+  {
+    "case_id": "re3tt_ts-route-service_f3_1",
+    "dataset": "RE3-TT",
+    "system": "tt",
+    "service": "ts-route-service",
+    "fault": "f3",
+    "ground_truth_service": "ts-route-service"
+  },
+  {
+    "case_id": "re3tt_ts-route-service_f3_2",
+    "dataset": "RE3-TT",
+    "system": "tt",
+    "service": "ts-route-service",
+    "fault": "f3",
+    "ground_truth_service": "ts-route-service"
+  },
+  {
+    "case_id": "re3tt_ts-route-service_f3_3",
+    "dataset": "RE3-TT",
+    "system": "tt",
+    "service": "ts-route-service",
+    "fault": "f3",
+    "ground_truth_service": "ts-route-service"
+  },
+  {
+    "case_id": "re3tt_ts-route-service_f3_4",
+    "dataset": "RE3-TT",
+    "system": "tt",
+    "service": "ts-route-service",
+    "fault": "f3",
+    "ground_truth_service": "ts-route-service"
+  },
+  {
+    "case_id": "re3tt_ts-route-service_f3_5",
+    "dataset": "RE3-TT",
+    "system": "tt",
+    "service": "ts-route-service",
+    "fault": "f3",
+    "ground_truth_service": "ts-route-service"
+  },
+  {
+    "case_id": "re3tt_ts-route-service_f3_6",
+    "dataset": "RE3-TT",
+    "system": "tt",
+    "service": "ts-route-service",
+    "fault": "f3",
+    "ground_truth_service": "ts-route-service"
+  },
+  {
+    "case_id": "re3tt_ts-route-service_f4_1",
+    "dataset": "RE3-TT",
+    "system": "tt",
+    "service": "ts-route-service",
+    "fault": "f4",
+    "ground_truth_service": "ts-route-service"
+  },
+  {
+    "case_id": "re3tt_ts-route-service_f4_2",
+    "dataset": "RE3-TT",
+    "system": "tt",
+    "service": "ts-route-service",
+    "fault": "f4",
+    "ground_truth_service": "ts-route-service"
+  },
+  {
+    "case_id": "re3tt_ts-route-service_f4_3",
+    "dataset": "RE3-TT",
+    "system": "tt",
+    "service": "ts-route-service",
+    "fault": "f4",
+    "ground_truth_service": "ts-route-service"
+  }
+]
