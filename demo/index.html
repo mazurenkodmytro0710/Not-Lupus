@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Not Lupus, HouseOps demo</title>
+<link rel="icon" href="data:,">
+<style>
+  :root {
+    --paper: #E9EEF0;
+    --sheet: #F7F9FA;
+    --ink: #1F2E3B;
+    --muted: #6B7A86;
+    --rule: #C9D3D9;
+    --marker: #C0392B;
+    --evidence: #2D6E6A;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--paper); color: var(--ink); }
+  body { font: 16px/1.5 var(--sans); }
+  button { font: inherit; color: inherit; }
+  :focus-visible { outline: 3px solid var(--evidence); outline-offset: 2px; }
+
+  .top {
+    display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center;
+    padding: 14px 24px; border-bottom: 1px solid var(--rule); background: var(--sheet);
+  }
+  .brand { font: 600 22px/1.1 var(--serif); margin: 0; }
+  .brand small { display: block; font: 13px/1.3 var(--sans); color: var(--muted); }
+  .cases { display: flex; flex-wrap: wrap; gap: 8px; }
+  .cases button {
+    border: 1px solid var(--rule); background: var(--paper); border-radius: 6px;
+    padding: 6px 12px; cursor: pointer; text-align: left; line-height: 1.25;
+  }
+  .cases button small { display: block; color: var(--muted); font-size: 12px; }
+  .cases button[aria-pressed="true"] { background: var(--ink); color: var(--sheet); border-color: var(--ink); }
+  .cases button[aria-pressed="true"] small { color: #C9D3D9; }
+  .replay { margin-left: auto; font-size: 13px; color: var(--muted); max-width: 34ch; }
+
+  main { max-width: 1240px; margin: 0 auto; padding: 20px 24px 40px; }
+  .case-title { margin: 0 0 4px; font: 15px/1.4 var(--sans); color: var(--muted); }
+  .case-title strong { color: var(--ink); font-weight: 600; }
+  .why { margin: 0 0 18px; font: italic 17px/1.5 var(--serif); }
+
+  .board { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .panel { background: var(--sheet); border: 1px solid var(--rule); border-radius: 4px; padding: 18px 20px; min-width: 0; }
+  .panel h2 { margin: 0 0 10px; font: 600 15px/1.3 var(--sans); color: var(--muted); }
+
+  .name { display: inline-block; position: relative; font: 600 clamp(26px, 3.4vw, 38px)/1.15 var(--serif); margin: 4px 0 10px; padding: 0 6px; }
+  .name.rejected::after {
+    content: ""; position: absolute; left: -4px; right: -4px; top: 54%; height: 4px;
+    background: var(--marker); border-radius: 2px; transform: rotate(-3deg) scaleX(1); transform-origin: left center;
+    animation: strike .5s ease-out .15s both;
+  }
+  .name.accepted::after {
+    content: ""; position: absolute; inset: -6px -10px; border: 3px solid var(--evidence);
+    border-radius: 50%; transform: rotate(-2deg); animation: ring .5s ease-out .15s both;
+  }
+  @keyframes strike { from { transform: rotate(-3deg) scaleX(0); } }
+  @keyframes ring { from { opacity: 0; transform: rotate(-2deg) scale(.85); } }
+  @media (prefers-reduced-motion: reduce) { .name::after { animation: none !important; } }
+
+  .verdict { font-weight: 600; }
+  .verdict.rejected { color: var(--marker); }
+  .verdict.accepted { color: var(--evidence); }
+  .reason { margin: 10px 0 0; padding-left: 12px; border-left: 3px solid var(--rule); font: 15px/1.55 var(--serif); }
+  .reason-note { font-size: 12px; color: var(--muted); margin: 4px 0 0; }
+
+  .chart { margin: 12px 0 4px; }
+  .chart svg { display: block; width: 100%; height: auto; }
+  .chart figcaption { font-size: 13px; color: var(--muted); }
+
+  .facts { display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; margin: 4px 0 12px; font-size: 15px; }
+  .facts dt { color: var(--muted); }
+  .facts dd { margin: 0; }
+  .meter { display: inline-block; width: 120px; height: 8px; background: var(--rule); border-radius: 4px; vertical-align: middle; margin-right: 8px; overflow: hidden; }
+  .meter span { display: block; height: 100%; background: var(--evidence); }
+  .ok { color: var(--evidence); font-weight: 600; }
+  .bad { color: var(--marker); font-weight: 600; }
+
+  ol.chain { margin: 8px 0 0; padding-left: 22px; }
+  ol.chain li { margin: 0 0 8px; }
+  .ev { display: block; font-size: 14px; color: var(--evidence); }
+  .obs { display: block; font-size: 14px; color: var(--ink); }
+
+  .ddx { margin-top: 20px; }
+  .ddx ul { list-style: none; margin: 0; padding: 0; }
+  .ddx li { padding: 10px 0; border-top: 1px solid var(--rule); display: grid; grid-template-columns: minmax(150px, 220px) 110px 1fr; gap: 4px 16px; }
+  .ddx .svc { font: 600 18px/1.3 var(--serif); }
+  .ddx .svc.rejected { text-decoration: line-through; text-decoration-color: var(--marker); text-decoration-thickness: 2px; color: var(--muted); }
+  .ddx details { font-size: 14px; }
+  .ddx summary { cursor: pointer; }
+  .ddx details ul li { display: block; border: 0; padding: 2px 0; }
+  .ddx .pro { color: var(--evidence); }
+  .ddx .con { color: var(--marker); }
+  .rule-line { margin: 16px 0 0; padding: 12px 16px; border: 1px dashed var(--muted); border-radius: 4px; font-size: 16px; }
+  .rule-line strong { font: 600 18px var(--serif); }
+  footer { margin-top: 18px; font-size: 12px; color: var(--muted); }
+
+  @media (max-width: 860px) {
+    .board { grid-template-columns: 1fr; }
+    .replay { margin-left: 0; }
+    .ddx li { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 480px) { .top, main { padding-left: 16px; padding-right: 16px; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <h1 class="brand">Not Lupus<small>HouseOps: reject the obvious suspect with evidence</small></h1>
+  <nav class="cases" id="cases" aria-label="Choose a case"></nav>
+  <p class="replay">Replay of saved results: the model is not being called now</p>
+</header>
+
+<main id="app" aria-live="polite">
+  <noscript>The demo needs JavaScript.</noscript>
+</main>
+
+<script src="data/cases_demo.js"></script>
+<script>
+(function () {
+  "use strict";
+  const DATA = window.DEMO_DATA;
+  const app = document.getElementById("app");
+  const nav = document.getElementById("cases");
+  if (!DATA || !DATA.cases || !DATA.cases.length) {
+    app.textContent = "Demo data not found. Run python -m src.export_demo to create demo/data/cases_demo.js.";
+    return;
+  }
+
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const VERDICT = { rejected: "rejected", accepted: "accepted", kept: "kept" };
+  const groupOf = (c) => (c.source.indexOf("holdout") >= 0 ? "holdout" : "dev-13");
+
+  // 3 significant digits; thousands written out with a space (1 250, not 1.25e+3).
+  function num(v) {
+    const r = Number(Number(v).toPrecision(3));
+    return Math.abs(r) >= 1000 ? Math.round(r).toLocaleString("uk-UA") : String(r);
+  }
+  function fmt(v, metric) {
+    if (v === null || v === undefined) return "";
+    if (metric && metric.indexOf("latency") === 0) return num(v * 1000) + " ms";
+    if (metric === "mem") return num(v / 1e6) + " MB";
+    return num(v);
+  }
+
+  // Line chart as an SVG string; vertical marker at t = 0 (inject_time).
+  function chart(series, color, title) {
+    const W = 560, H = 150, L = 8, R = 8, T = 12, B = 22;
+    const pts = series.t.map((t, i) => [t, series.v[i]]).filter((p) => p[1] !== null);
+    if (!pts.length) return '<p class="reason-note">No data for this chart.</p>';
+    const t0 = series.t[0], t1 = series.t[series.t.length - 1];
+    let lo = Math.min(...pts.map((p) => p[1])), hi = Math.max(...pts.map((p) => p[1]));
+    if (hi === lo) { hi += 1; lo -= 1; }
+    const pad = (hi - lo) * 0.1; lo -= pad; hi += pad;
+    const x = (t) => L + (t - t0) / (t1 - t0) * (W - L - R);
+    const y = (v) => T + (1 - (v - lo) / (hi - lo)) * (H - T - B);
+    let d = "", pen = false;
+    series.t.forEach((t, i) => {
+      const v = series.v[i];
+      if (v === null) { pen = false; return; }
+      d += (pen ? "L" : "M") + x(t).toFixed(1) + " " + y(v).toFixed(1) + " ";
+      pen = true;
+    });
+    const xi = x(0);
+    return '<svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="' + esc(title) + '">' +
+      '<rect x="' + (xi) + '" y="' + T + '" width="' + (W - R - xi) + '" height="' + (H - T - B) + '" fill="#C0392B" opacity="0.05"/>' +
+      '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + (H - B) + '" y2="' + (H - B) + '" stroke="#C9D3D9"/>' +
+      '<path d="' + d + '" fill="none" stroke="' + color + '" stroke-width="2" stroke-linejoin="round"/>' +
+      '<line x1="' + xi + '" x2="' + xi + '" y1="' + (T - 6) + '" y2="' + (H - B) + '" stroke="#C0392B" stroke-width="2" stroke-dasharray="4 3"/>' +
+      '<text x="' + (xi + 6) + '" y="' + (T + 4) + '" font-size="12" fill="#C0392B">incident start</text>' +
+      '<text x="' + L + '" y="' + (H - 6) + '" font-size="11" fill="#6B7A86">' + Math.round(t0 / 60) + " min</text>" +
+      '<text x="' + (W - R) + '" y="' + (H - 6) + '" font-size="11" fill="#6B7A86" text-anchor="end">+' + Math.round(t1 / 60) + " min</text>" +
+      '<text x="' + (W - R) + '" y="' + (T + 4) + '" font-size="11" fill="#6B7A86" text-anchor="end">max ' + esc(fmt(hi - pad, series.metric)) + "</text>" +
+      "</svg>";
+  }
+
+  function figure(series, color) {
+    const title = series.service + ": " + series.metric;
+    return '<figure class="chart">' + chart(series, color, title) + "<figcaption>" + esc(title) +
+      ", mean over " + DATA.bucket_seconds + " s</figcaption></figure>";
+  }
+
+  function evLine(c, id) {
+    return c.evidence[id] || id;
+  }
+
+  function render(idx) {
+    const c = DATA.cases[idx];
+    [...nav.children].forEach((b, i) => b.setAttribute("aria-pressed", String(i === idx)));
+    const os = c.obvious_suspect;
+    const rootOk = c.root_service === c.label.service;
+    const ruleOk = c.rule.prediction === c.label.service;
+    const faultOk = c.fault_type === c.label.fault;
+    const sig = c.series.true_signal, lat = c.series.true_latency90;
+
+    const hyps = c.hypotheses.map((h) => {
+      const pro = h.supporting.map((id) => '<li class="pro">+ ' + esc(evLine(c, id)) + "</li>").join("");
+      const con = h.refuting.map((id) => '<li class="con">− ' + esc(evLine(c, id)) + "</li>").join("");
+      return "<li>" +
+        '<span class="svc ' + (h.verdict === "rejected" ? "rejected" : "") + '">' + esc(h.service) + "</span>" +
+        '<span class="verdict ' + (h.verdict === "rejected" ? "rejected" : "accepted") + '">' + VERDICT[h.verdict] + "</span>" +
+        "<details><summary>" + esc(h.claim) + "</summary><ul>" + pro + con + "</ul></details>" +
+        "</li>";
+    }).join("");
+
+    const chain = c.evidence_chain.map((s) =>
+      '<li><span class="ev">' + esc(evLine(c, s.evidence_id)) + '</span><span class="obs">' + esc(s.observation) + "</span></li>"
+    ).join("");
+
+    const osEvidence = os.evidence.map((id) => "<li>" + esc(evLine(c, id)) + "</li>").join("");
+
+    app.innerHTML =
+      '<p class="case-title">Case <strong>' + esc(c.case_name) + "</strong>, " + groupOf(c) +
+        ", the model saw it as " + esc(c.opaque_id) + "</p>" +
+      '<p class="why">' + esc(c.why) + "</p>" +
+      '<div class="board">' +
+        '<section class="panel" aria-labelledby="h-suspect">' +
+          '<h2 id="h-suspect">Obvious suspect</h2>' +
+          '<div class="name ' + os.verdict + '">' + esc(os.service) + "</div>" +
+          '<p>Highest mean CPU among ' + c.candidates.length + " candidates. Agent's verdict: " +
+            '<span class="verdict ' + os.verdict + '">' + VERDICT[os.verdict] + "</span>" +
+            (os.service === c.label.service ? ' <span class="ok">(this is the true cause)</span>' : ' <span class="bad">(this is not the cause)</span>') + "</p>" +
+          figure(c.series.suspect_cpu, "#6B7A86") +
+          '<blockquote class="reason">' + esc(os.reason) + "</blockquote>" +
+          '<p class="reason-note">Explanation by the agent, in the words of the model. Evidence:</p>' +
+          '<ul class="reason-note">' + osEvidence + "</ul>" +
+        "</section>" +
+        '<section class="panel" aria-labelledby="h-root">' +
+          '<h2 id="h-root">True cause</h2>' +
+          '<div class="name accepted">' + esc(c.root_service) + "</div>" +
+          '<dl class="facts">' +
+            "<dt>confidence</dt><dd><span class=\"meter\"><span style=\"width:" + Math.round(c.confidence * 100) + '%"></span></span>' + Math.round(c.confidence * 100) + "%</dd>" +
+            "<dt>dataset label</dt><dd>" + esc(c.label.service) + ", " + esc(c.label.fault) + " " +
+              (rootOk ? '<span class="ok">service matches</span>' : '<span class="bad">service does not match</span>') + "</dd>" +
+            "<dt>agent's fault type</dt><dd>" + esc(c.fault_type) + " " +
+              (faultOk ? '<span class="ok">matches</span>' : '<span class="bad">does not match the label</span>') + "</dd>" +
+          "</dl>" +
+          figure(sig, "#2D6E6A") +
+          (sig.metric !== "latency-90" ? figure(lat, "#1F2E3B") : "") +
+          '<h2 style="margin-top:14px">Evidence chain</h2>' +
+          '<ol class="chain">' + chain + "</ol>" +
+        "</section>" +
+      "</div>" +
+      '<section class="panel ddx" aria-labelledby="h-ddx">' +
+        '<h2 id="h-ddx">Differential diagnosis</h2>' +
+        "<ul>" + hyps + "</ul>" +
+        '<p class="rule-line">The rule says: <strong>' + esc(c.rule.prediction) + "</strong> " +
+          (ruleOk ? '<span class="ok">correct</span>' : '<span class="bad">wrong, it ranks the true cause at position ' + c.rule.ground_truth_rank + "</span>") +
+          ". Agent: <strong>" + esc(c.root_service) + "</strong> " +
+          (rootOk ? '<span class="ok">correct</span>' : '<span class="bad">wrong</span>') + ".</p>" +
+      "</section>" +
+      "<footer>Source: " + esc(c.source) + ". " + esc(DATA.note) + ". Agent explanations and hypotheses are quoted in the model's own language (English).</footer>";
+  }
+
+  DATA.cases.forEach((c, i) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.innerHTML = esc(c.label.service) + "<small>" + esc(c.label.fault) + ", " + groupOf(c) + "</small>";
+    b.title = c.case_name + " (key " + (i + 1) + ")";
+    b.addEventListener("click", () => render(i));
+    nav.appendChild(b);
+  });
+  document.addEventListener("keydown", (e) => {
+    const n = Number(e.key);
+    if (n >= 1 && n <= DATA.cases.length && !e.metaKey && !e.ctrlKey && !e.altKey) render(n - 1);
+  });
+  render(0);
+})();
+</script>
+</body>
+</html>

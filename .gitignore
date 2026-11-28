@@ -1,5 +1,5 @@
 # Dataset (RCAEval RE2, ~2.8 GB) — never commit
-data/
+/data/
 
 # Secrets
 .env
