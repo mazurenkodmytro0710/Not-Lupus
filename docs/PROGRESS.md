@@ -75,3 +75,84 @@ accepted 16 times (16 correct), rejected 14 times (13 correctly, 12 of those fou
 
 Tests: `tests/test_engine.py` (23 tests: traces, locus/promote, victim, onset, fault type, investigation
 evidence-id integrity, confidence). Full suite 36 passed.
+
+## Step 2 — run_all.py (done)
+`python eval/run_all.py --split dev|holdout [--ab]` → one table: top-1 / top-3 / MRR for every method, both
+candidate modes, per fault and per system, plus fault-type accuracy and anti-bias counts. Writes
+`eval/results/<split>.json`. Features are cached in `data/cache/` (gitignored).
+
+## Step 3 — noise harness (done)
+`eval/noise.py` with `src/engine/noise.py`: missing_values (20 % cells NaN), missing_sources (no logs, no
+traces), noisy_metrics (+0.5σ gaussian), outliers (0.5 % cells ×10), delayed_telemetry (30 % of services
+shifted 30 s), inject_jitter (±60 s), red_herring (decoy ≠ truth gets a 120 s CPU burst at 5×p95 + 300 fake
+"ERROR … connection refused" lines). Seeded per case×condition.
+
+First run (engine = T only) revealed two things:
+1. Mild metric corruption changes nothing (verified the corruption IS applied: e.g. checkout latency-90
+   rel change 18.16 → 18.05 … 18.66 — window means barely move). So the honest claim is "robust to MILD
+   corruption"; no extreme-severity sweep was run.
+2. **Dropping logs improved the base rule** (all-mode 80 → 90 %) and red herring fooled it 30 % of the time:
+   logs are the false-lead channel (retry storms in callers, fake error bursts).
+
+### New layer C (corroboration), decided before testing
+`score = max(metric, min(log, 2 × metric))` — logs corroborate, cannot accuse alone.
+Dev A/B (16 combinations, `eval/results/dev_ab.json`): C alone 90.0 / 96.7 (all), C+T 90.0 / 96.7 (all) and
+**96.7 / 100 (restricted)** — best. **DEFAULT_LAYERS = C+T.**
+
+Dev robustness with C+T (top-1, all services): clean 90.0 %; every mild corruption 90.0 %; red herring:
+base rule 66.7 % (fooled 30 %), **Not Lupus 86.7 % (fooled 6.7 %)**. Restricted: 96.7 % clean, 90.0 % under
+red herring (fooled 6.7 % vs 30 %).
+
+## Step 4 — API (done)
+`src/api/app.py`: `/api/health`, `/api/cases`, `/api/investigate/{id}?mode=&red_herring=`,
+`/api/naive/{id}`, `/api/truth/{id}`, `/api/eval`. Case ids are **opaque** (`ob-638ba9`) because RE2 directory
+names contain the label; truth only via `/api/truth` (UI "Reveal" button). NaN-safe JSON. Fixed: Windows
+`read_text()` defaulted to cp1252 (em-dash mojibake) → all JSON I/O is utf-8 now.
+
+## Step 5 — UI (done)
+Vite + React 19 + TypeScript + @xyflow/react v13 (checked its exports: no `colorMode` prop, dark via CSS).
+Dashboard (numbers from /api/eval), Investigation Workspace (6-stage replay of the real engine output,
+hypothesis board with devil's-advocate checks, React Flow dependency graph, onset timeline, evidence panel
+with clickable ids, final diagnosis with "A + B + C → cause" chain, deterministic confidence formula,
+ground-truth reveal), Red Herring mode, Naive vs Not Lupus page. Offline fallback: `web/public/demo/*.json`
+exported from the real API (`python tasks.py export`); badge shows LIVE ENGINE vs OFFLINE.
+
+Smoke test: the Chrome extension could not inject into any page (even a plain JSON page) → switched to the
+Chrome DevTools MCP browser. Dashboard + all 5 demo cases render, Red Herring (decoy checkoutservice) →
+"diagnosis unchanged: emailservice", Reveal → "✔ Correct", Compare → naive currencyservice vs emailservice.
+Console: one warning (I had hidden React Flow's attribution; restored it per their license) → 0 warnings.
+
+## Step 6 — demo cases (done) — `eval/demo_cases.json`
+Picked on dev (naive wrong / Not Lupus right / traces + logs), plus one honest "obvious suspect IS guilty":
+1. OB `re2ob_emailservice_mem_2` — CPU blames currencyservice; traces frontend → checkout → email.
+2. TT `re2tt_ts-route-service_delay_2` — 68 services; layer C caps a log storm in ts-order-other-service.
+3. OB `re2ob_productcatalogservice_delay_2` — network delay on a leaf service.
+4. TT `re2tt_ts-train-service_disk_3` — obvious suspect accepted (correctly).
+5. SS `re2ss_user_cpu_1` — no traces; metrics + logs only, no graph drawn.
+Known dev miss kept visible: OB checkout delay_2 → emailservice (callee inside the trace locus).
+
+## Holdout — single run (engine frozen at 1c245aa, `eval/FROZEN_NOTLUPUS.md`)
+| top-1 / top-3 / MRR | all services | restricted |
+|---|---|---|
+| naive max CPU | 48.1 / 74.9 / 0.636 | 55.2 / 87.0 / 0.725 |
+| N-Sigma (reimpl.) | 74.5 / 90.8 / 0.834 | 90.8 / 99.2 / 0.948 |
+| BARO RobustScorer (reimpl.) | 23.0 / 84.1 / 0.531 | 82.0 / 98.7 / 0.902 |
+| evidence rule (main) | 79.5 / 92.5 / 0.858 | 88.3 / 98.3 / 0.935 |
+| **Not Lupus (C+T)** | **90.4 / 94.1 / 0.931** | **93.7 / 98.7 / 0.964** |
+
+- main's rule reproduces exactly inside run_all (88.3 / 98.3) → consistent harness.
+- Requirement "holdout not worse than 88 %": met (93.7 % restricted, 90.4 % even without the prior).
+- Per system top-1 (all): OB 94 %, SS 95 %, TT 82 %. Per fault (all): cpu 100, delay 88, disk 95, loss 85,
+  mem 78, socket 98 %.
+- Fault type: **67.4 % (all) / 68.6 % (restricted)** vs 90 / 93 % on dev → the signature tree overfit dev.
+- Anti-bias (all): obvious suspect right in 115/239; Not Lupus kept it 103× (103 correct), overturned it
+  136× (124 correctly, true cause found 113×).
+- Misses (all, 23): TT mem 7, TT loss 5, SS delay 3, OB delay 2, OB mem 2, others 4.
+- Baselines were added AFTER the holdout run (P2); the re-run left Not Lupus/evidence/cpu numbers
+  byte-identical (checked). Note: N-Sigma restricted (90.8 %) beats main's rule; Not Lupus still leads.
+  BARO all-services is weak because IQR = 0 on count metrics turns tiny changes into huge robust z.
+
+## Step 7 — P2
+- Done: NSigma + BARO (reimplemented from the papers, marked as such), Red Herring mode, noise robustness.
+- Not done: LLM paraphrase of the explanation (deterministic templates already cite evidence ids;
+  skipped to keep the demo dependency-free). `src/house_agent.py` from main is untouched and still usable.
