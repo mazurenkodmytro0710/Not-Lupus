@@ -6,7 +6,10 @@ does not support. TelIT Hackathon 2026, Challenge #2 "Dr. House". Data: RCAEval 
 
 > *The obvious suspect is not always the culprit. Investigate. Prove. Diagnose.*
 
-![Investigation workspace](docs/img/investigation.jpeg)
+![Simple view: one incident as a plain-English story](docs/img/simple-investigation.jpeg)
+
+The UI has two modes: **Simple** (default, for non-technical viewers) and **Expert** (all evidence ids,
+graph, tables). Demo flow: docs/DEMO_CHECKLIST.md.
 
 ## Results (from `eval/results/*.json`, produced by `eval/run_all.py`)
 

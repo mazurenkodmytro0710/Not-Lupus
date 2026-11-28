@@ -3,7 +3,7 @@
 Uses the real API through FastAPI's TestClient, so offline files are byte-for-byte what the live
 engine returns. Red-herring variants: top-3 alternative suspects per demo case (mode "all").
 
-Usage: python scripts/export_demo.py [--eval-only]
+Usage: python scripts/export_demo.py [--eval-only | --no-herring]
 """
 import json
 import sys
@@ -46,7 +46,7 @@ def main() -> None:
             inv = get(client, f"/api/investigate/{oid}?mode={mode}")
             write(f"{oid}.{mode}.json", inv)
             write(f"{oid}.naive.{mode}.json", get(client, f"/api/naive/{oid}?mode={mode}"))
-            if mode == "all":
+            if mode == "all" and "--no-herring" not in sys.argv:  # herring files are Expert-only
                 for decoy in [s for s in inv["ranking"] if s != inv["diagnosis"]["root_cause"]][:N_DECOYS]:
                     write(f"{oid}.{mode}.herring.{decoy}.json", get(client, f"/api/investigate/{oid}?mode={mode}&red_herring={decoy}"))
         write(f"{oid}.truth.json", get(client, f"/api/truth/{oid}"))

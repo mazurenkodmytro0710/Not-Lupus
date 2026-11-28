@@ -33,6 +33,14 @@ export interface Investigation {
   evidence: EvidenceItem[]
   graph: { available: boolean; nodes: GraphNode[]; edges: GraphEdge[] }
   timeline: TimelineEvent[]
+  simple?: SimpleExtras
+}
+
+export interface SimpleService { service: string; score: number; status: 'root' | 'unusual' | 'normal' }
+export interface SimpleLine { service: string; metric: string; role: 'root' | 'obvious' | 'other'; values: (number | null)[] }
+export interface SimpleExtras {
+  services: SimpleService[]; unusual_min: number; start_utc: string
+  series: { step_s: number; t: number[]; lines: SimpleLine[] } | null
 }
 
 export interface CaseInfo { id: string; system: string; system_name: string; split: string; demo: boolean; title: string }

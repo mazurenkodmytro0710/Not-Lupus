@@ -334,3 +334,52 @@ dataset: offline bundle). Backup: `docs/img/{dashboard,investigation,herring,com
 BARO is metric-only — do not compare with the paper; fault type is auxiliary; severe red herring still
 fools us 23 % of the time — say it; rehearse on the presenting laptop (this machine has 7.7 GB RAM and the
 Chrome extension could not drive the browser here).
+
+---
+# Session 3 — UI for non-technical viewers (tag `v-final-ui`)
+
+Engine and eval untouched (hashes of `src/scoring.py`, `src/evidence.py`, `src/engine/*` unchanged; `git diff`
+empty for them). Changes: `web/` and one ADDED API field.
+
+## API: new field `simple` on /api/investigate (added only, nothing removed or renamed)
+`src/api/simple.py`: every candidate with its frozen evidence score and a status (root / unusual / normal,
+threshold 0.5 = the engine's own "deviating" threshold), incident start as a UTC clock time, and a chart
+series: 3–4 services (root, obvious suspect, top of the ranking), each service's leading metric divided by
+its own pre-incident median, 10 s buckets. Not used for the diagnosis. Test: `tests/test_api.py` checks
+that root cause and ranking equal a direct `investigate()` call and that the series has no NaN. 101 tests pass.
+
+## Web
+- Header toggle **Simple / Expert**, Simple by default, remembered in localStorage. Expert = the previous UI,
+  unchanged (all tabs, tables, graph, evidence ids, Red Herring).
+- `web/src/simple/glossary.ts` — the single dictionary: service nicknames (carts-db → "shopping cart
+  database", user → "user accounts", front-end → "website", Train Ticket services, *-mongo → "… database"),
+  metric words, "×" formatting, High/Medium/Low from the deterministic confidence (≥ 0.8 / ≥ 0.6), status
+  labels ("✓ Root cause" / "✗ Not the cause"), one-sentence "?" explanations.
+- `web/src/simple/story.ts` — sentences built from the real investigation: "why" line, obvious-suspect story
+  (multiples computed from scores; capped at "over 100×"), 2–4 clues with icons (📈 metric jump, 📄 log
+  storm, ⏱ went wrong first, 🔗 slow at the source / others wait for it), "ruled out" lines.
+- `SimpleView` — verdict card, Step 1 (n of N unusual + colour tiles + chart), Step 2 (obvious suspect, also
+  the "this time it is right" variant), Step 3 (clues + chain "… + … → Root cause"); calm one-liner when
+  there are no traces; **Replay** reveals 1 → 2 → 3 → verdict with a fade/rise animation (reduced-motion
+  respected). `SimpleDashboard` — "Finds the real cause in 9 of 10 … obvious approach 5 of 10" + 3 cards, all
+  from eval JSON. `SimpleCompare` — "Obvious answer" vs "Not Lupus", ✓/✗ after "Show the real answer".
+- Palette: green normal, yellow unusual, red root cause, grey ruled out; no monospace in Simple view; fluid
+  type (clamp) checked at 1366×768 (no horizontal overflow) and 1920×1080.
+
+## Bugs found and fixed while checking
+- Chart legend classes collided with Expert's `.lg-*` legend classes (whole items painted) → renamed `cl-*`.
+- Root line clipped at the top and "incident start" label overlapping lines → headroom + label moved.
+- "moved far more than 1,000× further" read as hyperbole → "changed over 100× more".
+- Offline bundle: Vite copies `public/` at build time — exporting after the build left stale files; and the
+  browser served a cached old JSON → rebuilt, and the client now fetches with `cache: 'no-cache'`
+  (revalidates, cheap). Export got `--no-herring` (Expert herring files unchanged, not recomputed).
+
+## Verification
+- Live API: Simple view (investigation + compare) on all 5 demo incidents + 6 non-demo incidents (2 per
+  system) = 22 views: no "undefined"/"NaN"/"null", no empty step, 2–4 clues, 4 chart lines, the no-traces line
+  on Sock Shop, 0 console messages. Replay order verified (0 → step 1 → 2 → 3 → verdict).
+- Offline (static files, API down): all 5 demo incidents + compare render; only the expected /api 404s.
+- Expert regression: same tabs, all dashboard blocks, workspace renders.
+- Screenshots: `docs/img/simple-overview.jpeg`, `simple-investigation.jpeg`, `simple-compare.jpeg`.
+- Docs: `docs/DEMO_CHECKLIST.md` (new; demo in Simple view, Expert only for questions), PITCH demo + backup
+  sections rewritten, README points to the Simple screenshot.

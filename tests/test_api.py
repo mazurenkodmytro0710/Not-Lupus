@@ -68,3 +68,21 @@ def test_eval_endpoint_returns_saved_summaries():
     assert r.status_code == 200
     if (ROOT / "eval/results/dev.json").exists():
         assert "cases" not in r.json()["dev"] and "summary" in r.json()["dev"]
+
+
+@needs_data
+def test_investigate_adds_simple_view_field_without_changing_existing_ones():
+    from src.engine.features import case_features
+    from src.engine.investigate import investigate
+    r = client.get(f"/api/investigate/{opaque_id(DEV_CASE)}?mode=all").json()
+    f = case_features(DEV_CASE)
+    plain = investigate(f, f["services"], mode="all")
+    assert r["diagnosis"]["root_cause"] == plain["diagnosis"]["root_cause"] and r["ranking"] == plain["ranking"]
+    simple = r["simple"]
+    assert {s["service"] for s in simple["services"]} == set(r["ranking"])
+    assert [s["service"] for s in simple["services"] if s["status"] == "root"] == [r["diagnosis"]["root_cause"]]
+    assert simple["start_utc"].endswith("UTC")
+    lines = simple["series"]["lines"]
+    assert 1 <= len(lines) <= 4 and any(line["role"] == "root" for line in lines)
+    assert all(len(line["values"]) == len(simple["series"]["t"]) for line in lines)
+    assert "NaN" not in json.dumps(simple)

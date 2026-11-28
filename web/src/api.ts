@@ -8,7 +8,7 @@ export const onSource = (l: Listener) => { listeners.add(l); return () => { list
 const emit = (s: Source) => listeners.forEach((l) => l(s))
 
 async function getJson<T>(url: string): Promise<T> {
-  const r = await fetch(url)
+  const r = await fetch(url, { cache: 'no-cache' }) // always revalidate: offline bundle files change when re-exported
   if (!r.ok) throw new Error(`${r.status} ${await r.text()}`)
   return (await r.json()) as T
 }

@@ -60,29 +60,37 @@ callee? traces) → layers C (corroboration) + T (trace locus) → root cause + 
 
 ---
 
-## Live demo (2 min)
+## Live demo (2–3 min) — in Simple view
+The UI opens in **Simple view** (plain English, big type, one story per incident). Follow
+docs/DEMO_CHECKLIST.md; switch to **Expert** only when a juror asks for detail.
 
-Dashboard → card **"Boutique checkout is slow — CPU points at currency"** → *Replay investigation*.
-1. **Incident** → 2. **Initial hypothesis saved**: currencyservice (highest mean CPU).
-3. **Hypothesis board**: currencyservice ✖ "CPU was already high before (30.08 → 30.29, +1 %): high is not the
-   same as changed"; checkoutservice ✖ and frontend ✖ "its calls to emailservice got slower".
-4. **Graph** frontend → checkout +1105 % → email +5044 %; **timeline** email +2 s, checkout +18 s, frontend +44 s.
-5. **Diagnosis** emailservice, confidence 99 % (formula on screen), chain of evidence ids; click an id → raw
-   observation. *Reveal ground truth* → ✔.
-6. **Red Herring**: decoy checkoutservice → "diagnosis unchanged: emailservice".
-7. (optional) **"Train Ticket: when the obvious suspect IS guilty"** → ACCEPTED.
+1. **Overview**: "Finds the real cause in 9 of 10 incidents. The obvious approach: 5 of 10." (from the
+   holdout results) + three cards: rejected the obvious suspect 136× — right 113× · fake clues 39 % → 4 % ·
+   83 % on unseen data.
+2. **"Boutique checkout is slow — CPU points at currency"** → *Replay the investigation*; steps appear one by one:
+   - *What happened*: 3 of 12 services unusual (yellow), the cause in red; a chart shows the email sender
+     shooting to hundreds of times its normal level exactly at the incident start.
+   - *The obvious suspect — and why it's wrong*: "Most people would blame the currency converter: it uses the
+     most CPU. But it was already this busy before the problem started — busy is not the same as broken."
+   - *The real cause*: plain clues with icons (📈 metrics, ⏱ went wrong first, 🔗 others wait for it) and the
+     chain "Evidence + Evidence → Root cause: email sender".
+   - Verdict card: "Root cause: emailservice (email sender) · Confidence: High".
+3. **Obvious answer vs Not Lupus** → *Show the real answer*: ✗ obvious, ✓ Not Lupus.
+4. (optional) **"Train Ticket: when the obvious suspect IS guilty"** → "✓ Root cause … this time they would be right".
 
-The fault type next to the diagnosis is labelled **AUXILIARY** in the UI — do not present it as a result.
+On questions → **Expert**: evidence ids and raw observations, dependency graph, Red Herring mode, full
+tables (baselines, RE3, robustness), confidence formula. The fault type is shown there as **AUXILIARY**.
 
 ## Backup plan — if the laptop, network or browser fails
 
-1. **No dataset / API down** → the UI switches to the offline bundle automatically (badge `OFFLINE ·
-   precomputed`); the five prepared cases, the dashboard and Red Herring (3 decoys per case) still work.
+1. **No dataset / API down** → the UI switches to the saved results automatically (Simple view shows a small
+   "saved results" tag; Expert shows `OFFLINE · precomputed`). All five prepared incidents, the Overview and
+   Red Herring (Expert, 3 decoys per incident) still work.
 2. **UI does not start at all** → present from screenshots in `docs/img/` in this order:
-   - `dashboard.jpeg` — holdout table, RE3 block, robustness table (slides 1–4 live)
-   - `investigation.jpeg` — full investigation of the checkout case (steps 1–5 above)
-   - `herring.jpeg` — red herring planted, diagnosis unchanged
-   - `compare.jpeg` — naive vs Not Lupus, ground truth revealed
+   - `simple-overview.jpeg` — 9 of 10 vs 5 of 10, the three cards
+   - `simple-investigation.jpeg` — the full story of the checkout incident (steps 1–3 + verdict)
+   - `simple-compare.jpeg` — obvious answer ✗ vs Not Lupus ✓
+   - for questions: `dashboard.jpeg` (all tables), `investigation.jpeg` (Expert), `herring.jpeg` (red herring)
 3. **Projector only, no laptop**: slides 1–4 carry the whole argument; the demo is supporting evidence.
 Rehearse on the presenting laptop: `python tasks.py setup && python tasks.py demo` (no dataset needed).
 

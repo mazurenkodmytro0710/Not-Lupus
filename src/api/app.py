@@ -21,6 +21,7 @@ from functools import lru_cache
 from pathlib import Path
 
 import numpy as np
+import pandas as pd
 from fastapi import FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
@@ -30,6 +31,7 @@ from src.engine.features import CACHE, DATA, VERSION, case_features, compute_fea
 from src.engine.investigate import investigate
 from src.engine.noise import red_herring
 from src.engine.traces import load_traces
+from src.api.simple import build_simple
 from src.loader import load_case
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -102,6 +104,12 @@ def _features(c: dict) -> dict:
     return case_features(c["case_id"])
 
 
+@lru_cache(maxsize=8)
+def _metrics(case_id: str):
+    path = DATA / case_id / "metrics.parquet"
+    return pd.read_parquet(path) if path.exists() else None
+
+
 @lru_cache(maxsize=32)
 def _herring_features(case_id: str, decoy: str) -> dict:
     rng = np.random.default_rng(zlib.crc32(f"{case_id}:red_herring:{decoy}".encode()))
@@ -137,7 +145,10 @@ def investigate_case(oid: str, mode: str = Query("all"),
             raise HTTPException(503, "red herring mode needs the raw RE2 case on disk")
         f = _herring_features(c["case_id"], herring)
     inv = investigate(f, _candidates(f, mode), mode=mode)
-    return jsonable({**inv, "case_id": oid, "red_herring": herring})  # never leak the labelled directory name
+    # `simple`: presentation-only extras for the UI's Simple view (added field; nothing existing changed).
+    # Red-herring runs keep the Expert view only, so no chart of the unmodified metrics is attached.
+    simple = build_simple(f, inv, None if herring else _metrics(c["case_id"]))
+    return jsonable({**inv, "case_id": oid, "red_herring": herring, "simple": simple})  # no labelled dir name
 
 
 @app.get("/api/naive/{oid}")
