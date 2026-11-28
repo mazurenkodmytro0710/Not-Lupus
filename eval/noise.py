@@ -26,7 +26,7 @@ import numpy as np
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from eval.run_all import METHODS, MODES, candidates_for, cpu_order, load_split, metrics_of, rank_of  # noqa: E402
+from eval.run_all import MODES, candidates_for, cpu_order, load_split, metrics_of, rank_of  # noqa: E402
 from src.candidates import load_root_cause_services  # noqa: E402
 from src.engine.features import DATA, compute_features  # noqa: E402
 from src.engine.investigate import DEFAULT_LAYERS, rank_case  # noqa: E402
@@ -35,6 +35,7 @@ from src.engine.traces import load_traces  # noqa: E402
 from src.loader import load_case  # noqa: E402
 
 CONDITIONS = ["clean", *PERTURBATIONS, "red_herring"]
+METHODS = ("cpu", "evidence", "notlupus")
 
 
 def _task(args: tuple[dict, str, list[str]]) -> dict:

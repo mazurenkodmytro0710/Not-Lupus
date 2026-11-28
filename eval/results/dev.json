@@ -71,6 +71,138 @@
             }
           }
         },
+        "nsigma": {
+          "overall": {
+            "n": 30,
+            "top1": 0.7333333333333333,
+            "top3": 0.9333333333333333,
+            "mrr": 0.8297619047619046
+          },
+          "per_system": {
+            "ob": {
+              "n": 10,
+              "top1": 0.9,
+              "top3": 0.9,
+              "mrr": 0.925
+            },
+            "ss": {
+              "n": 10,
+              "top1": 0.9,
+              "top3": 1.0,
+              "mrr": 0.95
+            },
+            "tt": {
+              "n": 10,
+              "top1": 0.4,
+              "top3": 0.9,
+              "mrr": 0.6142857142857142
+            }
+          },
+          "per_fault": {
+            "cpu": {
+              "n": 5,
+              "top1": 0.8,
+              "top3": 1.0,
+              "mrr": 0.8666666666666666
+            },
+            "delay": {
+              "n": 5,
+              "top1": 0.6,
+              "top3": 0.8,
+              "mrr": 0.75
+            },
+            "disk": {
+              "n": 5,
+              "top1": 0.8,
+              "top3": 1.0,
+              "mrr": 0.9
+            },
+            "loss": {
+              "n": 5,
+              "top1": 0.6,
+              "top3": 0.8,
+              "mrr": 0.6952380952380952
+            },
+            "mem": {
+              "n": 5,
+              "top1": 0.8,
+              "top3": 1.0,
+              "mrr": 0.8666666666666666
+            },
+            "socket": {
+              "n": 5,
+              "top1": 0.8,
+              "top3": 1.0,
+              "mrr": 0.9
+            }
+          }
+        },
+        "baro": {
+          "overall": {
+            "n": 30,
+            "top1": 0.3333333333333333,
+            "top3": 0.8333333333333334,
+            "mrr": 0.605
+          },
+          "per_system": {
+            "ob": {
+              "n": 10,
+              "top1": 0.4,
+              "top3": 0.9,
+              "mrr": 0.6533333333333333
+            },
+            "ss": {
+              "n": 10,
+              "top1": 0.2,
+              "top3": 0.8,
+              "mrr": 0.5333333333333333
+            },
+            "tt": {
+              "n": 10,
+              "top1": 0.4,
+              "top3": 0.8,
+              "mrr": 0.6283333333333333
+            }
+          },
+          "per_fault": {
+            "cpu": {
+              "n": 5,
+              "top1": 0.0,
+              "top3": 0.6,
+              "mrr": 0.3333333333333333
+            },
+            "delay": {
+              "n": 5,
+              "top1": 0.0,
+              "top3": 0.8,
+              "mrr": 0.4066666666666666
+            },
+            "disk": {
+              "n": 5,
+              "top1": 0.8,
+              "top3": 1.0,
+              "mrr": 0.9
+            },
+            "loss": {
+              "n": 5,
+              "top1": 0.2,
+              "top3": 0.8,
+              "mrr": 0.54
+            },
+            "mem": {
+              "n": 5,
+              "top1": 0.8,
+              "top3": 1.0,
+              "mrr": 0.9
+            },
+            "socket": {
+              "n": 5,
+              "top1": 0.2,
+              "top3": 0.8,
+              "mrr": 0.55
+            }
+          }
+        },
         "evidence": {
           "overall": {
             "n": 30,
@@ -278,6 +410,138 @@
               "top1": 0.8,
               "top3": 1.0,
               "mrr": 0.8666666666666666
+            }
+          }
+        },
+        "nsigma": {
+          "overall": {
+            "n": 30,
+            "top1": 0.8666666666666667,
+            "top3": 1.0,
+            "mrr": 0.9333333333333333
+          },
+          "per_system": {
+            "ob": {
+              "n": 10,
+              "top1": 0.9,
+              "top3": 1.0,
+              "mrr": 0.95
+            },
+            "ss": {
+              "n": 10,
+              "top1": 0.9,
+              "top3": 1.0,
+              "mrr": 0.95
+            },
+            "tt": {
+              "n": 10,
+              "top1": 0.8,
+              "top3": 1.0,
+              "mrr": 0.9
+            }
+          },
+          "per_fault": {
+            "cpu": {
+              "n": 5,
+              "top1": 0.8,
+              "top3": 1.0,
+              "mrr": 0.9
+            },
+            "delay": {
+              "n": 5,
+              "top1": 0.8,
+              "top3": 1.0,
+              "mrr": 0.9
+            },
+            "disk": {
+              "n": 5,
+              "top1": 1.0,
+              "top3": 1.0,
+              "mrr": 1.0
+            },
+            "loss": {
+              "n": 5,
+              "top1": 1.0,
+              "top3": 1.0,
+              "mrr": 1.0
+            },
+            "mem": {
+              "n": 5,
+              "top1": 0.8,
+              "top3": 1.0,
+              "mrr": 0.9
+            },
+            "socket": {
+              "n": 5,
+              "top1": 0.8,
+              "top3": 1.0,
+              "mrr": 0.9
+            }
+          }
+        },
+        "baro": {
+          "overall": {
+            "n": 30,
+            "top1": 0.8666666666666667,
+            "top3": 1.0,
+            "mrr": 0.9333333333333333
+          },
+          "per_system": {
+            "ob": {
+              "n": 10,
+              "top1": 0.8,
+              "top3": 1.0,
+              "mrr": 0.9
+            },
+            "ss": {
+              "n": 10,
+              "top1": 0.9,
+              "top3": 1.0,
+              "mrr": 0.95
+            },
+            "tt": {
+              "n": 10,
+              "top1": 0.9,
+              "top3": 1.0,
+              "mrr": 0.95
+            }
+          },
+          "per_fault": {
+            "cpu": {
+              "n": 5,
+              "top1": 0.6,
+              "top3": 1.0,
+              "mrr": 0.8
+            },
+            "delay": {
+              "n": 5,
+              "top1": 0.8,
+              "top3": 1.0,
+              "mrr": 0.9
+            },
+            "disk": {
+              "n": 5,
+              "top1": 1.0,
+              "top3": 1.0,
+              "mrr": 1.0
+            },
+            "loss": {
+              "n": 5,
+              "top1": 1.0,
+              "top3": 1.0,
+              "mrr": 1.0
+            },
+            "mem": {
+              "n": 5,
+              "top1": 1.0,
+              "top3": 1.0,
+              "mrr": 1.0
+            },
+            "socket": {
+              "n": 5,
+              "top1": 0.8,
+              "top3": 1.0,
+              "mrr": 0.9
             }
           }
         },
@@ -845,6 +1109,850 @@
           "ts-travel-service",
           "ts-auth-service",
           "ts-station-service"
+        ],
+        "n_candidates": 68
+      }
+    ],
+    "all/nsigma": [
+      {
+        "case_id": "re2ob_checkoutservice_cpu_1",
+        "system": "ob",
+        "fault": "cpu",
+        "ground_truth": "checkoutservice",
+        "rank": 1,
+        "prediction": "checkoutservice",
+        "top3": [
+          "checkoutservice",
+          "emailservice",
+          "currencyservice"
+        ],
+        "n_candidates": 12
+      },
+      {
+        "case_id": "re2ob_checkoutservice_delay_2",
+        "system": "ob",
+        "fault": "delay",
+        "ground_truth": "checkoutservice",
+        "rank": 4,
+        "prediction": "shippingservice",
+        "top3": [
+          "shippingservice",
+          "emailservice",
+          "paymentservice"
+        ],
+        "n_candidates": 12
+      },
+      {
+        "case_id": "re2ob_currencyservice_disk_3",
+        "system": "ob",
+        "fault": "disk",
+        "ground_truth": "currencyservice",
+        "rank": 1,
+        "prediction": "currencyservice",
+        "top3": [
+          "currencyservice",
+          "cartservice",
+          "checkoutservice"
+        ],
+        "n_candidates": 12
+      },
+      {
+        "case_id": "re2ob_currencyservice_loss_1",
+        "system": "ob",
+        "fault": "loss",
+        "ground_truth": "currencyservice",
+        "rank": 1,
+        "prediction": "currencyservice",
+        "top3": [
+          "currencyservice",
+          "frontend",
+          "recommendationservice"
+        ],
+        "n_candidates": 12
+      },
+      {
+        "case_id": "re2ob_emailservice_mem_2",
+        "system": "ob",
+        "fault": "mem",
+        "ground_truth": "emailservice",
+        "rank": 1,
+        "prediction": "emailservice",
+        "top3": [
+          "emailservice",
+          "checkoutservice",
+          "recommendationservice"
+        ],
+        "n_candidates": 12
+      },
+      {
+        "case_id": "re2ob_emailservice_socket_3",
+        "system": "ob",
+        "fault": "socket",
+        "ground_truth": "emailservice",
+        "rank": 1,
+        "prediction": "emailservice",
+        "top3": [
+          "emailservice",
+          "recommendationservice",
+          "currencyservice"
+        ],
+        "n_candidates": 12
+      },
+      {
+        "case_id": "re2ob_productcatalogservice_cpu_1",
+        "system": "ob",
+        "fault": "cpu",
+        "ground_truth": "productcatalogservice",
+        "rank": 1,
+        "prediction": "productcatalogservice",
+        "top3": [
+          "productcatalogservice",
+          "recommendationservice",
+          "emailservice"
+        ],
+        "n_candidates": 12
+      },
+      {
+        "case_id": "re2ob_productcatalogservice_delay_2",
+        "system": "ob",
+        "fault": "delay",
+        "ground_truth": "productcatalogservice",
+        "rank": 1,
+        "prediction": "productcatalogservice",
+        "top3": [
+          "productcatalogservice",
+          "recommendationservice",
+          "frontend"
+        ],
+        "n_candidates": 12
+      },
+      {
+        "case_id": "re2ob_recommendationservice_disk_3",
+        "system": "ob",
+        "fault": "disk",
+        "ground_truth": "recommendationservice",
+        "rank": 1,
+        "prediction": "recommendationservice",
+        "top3": [
+          "recommendationservice",
+          "frontend",
+          "cartservice"
+        ],
+        "n_candidates": 12
+      },
+      {
+        "case_id": "re2ob_recommendationservice_loss_1",
+        "system": "ob",
+        "fault": "loss",
+        "ground_truth": "recommendationservice",
+        "rank": 1,
+        "prediction": "recommendationservice",
+        "top3": [
+          "recommendationservice",
+          "adservice",
+          "cartservice"
+        ],
+        "n_candidates": 12
+      },
+      {
+        "case_id": "re2ss_carts_mem_2",
+        "system": "ss",
+        "fault": "mem",
+        "ground_truth": "carts",
+        "rank": 1,
+        "prediction": "carts",
+        "top3": [
+          "carts",
+          "queue-master",
+          "shipping"
+        ],
+        "n_candidates": 15
+      },
+      {
+        "case_id": "re2ss_carts_socket_3",
+        "system": "ss",
+        "fault": "socket",
+        "ground_truth": "carts",
+        "rank": 2,
+        "prediction": "orders",
+        "top3": [
+          "orders",
+          "carts",
+          "payment"
+        ],
+        "n_candidates": 15
+      },
+      {
+        "case_id": "re2ss_catalogue_cpu_1",
+        "system": "ss",
+        "fault": "cpu",
+        "ground_truth": "catalogue",
+        "rank": 1,
+        "prediction": "catalogue",
+        "top3": [
+          "catalogue",
+          "rabbitmq",
+          "user-db"
+        ],
+        "n_candidates": 15
+      },
+      {
+        "case_id": "re2ss_catalogue_delay_2",
+        "system": "ss",
+        "fault": "delay",
+        "ground_truth": "catalogue",
+        "rank": 1,
+        "prediction": "catalogue",
+        "top3": [
+          "catalogue",
+          "catalogue-db",
+          "front-end"
+        ],
+        "n_candidates": 15
+      },
+      {
+        "case_id": "re2ss_orders_disk_3",
+        "system": "ss",
+        "fault": "disk",
+        "ground_truth": "orders",
+        "rank": 1,
+        "prediction": "orders",
+        "top3": [
+          "orders",
+          "carts",
+          "catalogue-db"
+        ],
+        "n_candidates": 15
+      },
+      {
+        "case_id": "re2ss_orders_loss_1",
+        "system": "ss",
+        "fault": "loss",
+        "ground_truth": "orders",
+        "rank": 1,
+        "prediction": "orders",
+        "top3": [
+          "orders",
+          "shipping",
+          "payment"
+        ],
+        "n_candidates": 15
+      },
+      {
+        "case_id": "re2ss_payment_mem_2",
+        "system": "ss",
+        "fault": "mem",
+        "ground_truth": "payment",
+        "rank": 1,
+        "prediction": "payment",
+        "top3": [
+          "payment",
+          "orders",
+          "shipping"
+        ],
+        "n_candidates": 15
+      },
+      {
+        "case_id": "re2ss_payment_socket_3",
+        "system": "ss",
+        "fault": "socket",
+        "ground_truth": "payment",
+        "rank": 1,
+        "prediction": "payment",
+        "top3": [
+          "payment",
+          "orders",
+          "shipping"
+        ],
+        "n_candidates": 15
+      },
+      {
+        "case_id": "re2ss_user_cpu_1",
+        "system": "ss",
+        "fault": "cpu",
+        "ground_truth": "user",
+        "rank": 1,
+        "prediction": "user",
+        "top3": [
+          "user",
+          "orders",
+          "catalogue-db"
+        ],
+        "n_candidates": 15
+      },
+      {
+        "case_id": "re2ss_user_delay_2",
+        "system": "ss",
+        "fault": "delay",
+        "ground_truth": "user",
+        "rank": 1,
+        "prediction": "user",
+        "top3": [
+          "user",
+          "orders",
+          "front-end"
+        ],
+        "n_candidates": 15
+      },
+      {
+        "case_id": "re2tt_ts-auth-service_disk_3",
+        "system": "tt",
+        "fault": "disk",
+        "ground_truth": "ts-auth-service",
+        "rank": 1,
+        "prediction": "ts-auth-service",
+        "top3": [
+          "ts-auth-service",
+          "ts-payment-service",
+          "ts-consign-service"
+        ],
+        "n_candidates": 68
+      },
+      {
+        "case_id": "re2tt_ts-auth-service_loss_1",
+        "system": "tt",
+        "fault": "loss",
+        "ground_truth": "ts-auth-service",
+        "rank": 7,
+        "prediction": "ts-payment-service",
+        "top3": [
+          "ts-payment-service",
+          "ts-admin-basic-info-service",
+          "ts-verification-code-service"
+        ],
+        "n_candidates": 68
+      },
+      {
+        "case_id": "re2tt_ts-order-service_mem_2",
+        "system": "tt",
+        "fault": "mem",
+        "ground_truth": "ts-order-service",
+        "rank": 1,
+        "prediction": "ts-order-service",
+        "top3": [
+          "ts-order-service",
+          "ts-security-service",
+          "ts-train-service"
+        ],
+        "n_candidates": 68
+      },
+      {
+        "case_id": "re2tt_ts-order-service_socket_3",
+        "system": "tt",
+        "fault": "socket",
+        "ground_truth": "ts-order-service",
+        "rank": 1,
+        "prediction": "ts-order-service",
+        "top3": [
+          "ts-order-service",
+          "ts-security-service",
+          "ts-notification-mongo"
+        ],
+        "n_candidates": 68
+      },
+      {
+        "case_id": "re2tt_ts-route-service_cpu_1",
+        "system": "tt",
+        "fault": "cpu",
+        "ground_truth": "ts-route-service",
+        "rank": 3,
+        "prediction": "ts-travel-service",
+        "top3": [
+          "ts-travel-service",
+          "ts-travel2-service",
+          "ts-route-service"
+        ],
+        "n_candidates": 68
+      },
+      {
+        "case_id": "re2tt_ts-route-service_delay_2",
+        "system": "tt",
+        "fault": "delay",
+        "ground_truth": "ts-route-service",
+        "rank": 2,
+        "prediction": "ts-admin-travel-service",
+        "top3": [
+          "ts-admin-travel-service",
+          "ts-route-service",
+          "ts-travel2-service"
+        ],
+        "n_candidates": 68
+      },
+      {
+        "case_id": "re2tt_ts-train-service_disk_3",
+        "system": "tt",
+        "fault": "disk",
+        "ground_truth": "ts-train-service",
+        "rank": 2,
+        "prediction": "ts-admin-travel-service",
+        "top3": [
+          "ts-admin-travel-service",
+          "ts-train-service",
+          "ts-food-map-service"
+        ],
+        "n_candidates": 68
+      },
+      {
+        "case_id": "re2tt_ts-train-service_loss_1",
+        "system": "tt",
+        "fault": "loss",
+        "ground_truth": "ts-train-service",
+        "rank": 3,
+        "prediction": "ts-admin-travel-service",
+        "top3": [
+          "ts-admin-travel-service",
+          "ts-preserve-other-service",
+          "ts-train-service"
+        ],
+        "n_candidates": 68
+      },
+      {
+        "case_id": "re2tt_ts-travel-service_mem_2",
+        "system": "tt",
+        "fault": "mem",
+        "ground_truth": "ts-travel-service",
+        "rank": 3,
+        "prediction": "ts-admin-travel-service",
+        "top3": [
+          "ts-admin-travel-service",
+          "ts-train-service",
+          "ts-travel-service"
+        ],
+        "n_candidates": 68
+      },
+      {
+        "case_id": "re2tt_ts-travel-service_socket_3",
+        "system": "tt",
+        "fault": "socket",
+        "ground_truth": "ts-travel-service",
+        "rank": 1,
+        "prediction": "ts-travel-service",
+        "top3": [
+          "ts-travel-service",
+          "ts-admin-travel-service",
+          "ts-travel-plan-service"
+        ],
+        "n_candidates": 68
+      }
+    ],
+    "all/baro": [
+      {
+        "case_id": "re2ob_checkoutservice_cpu_1",
+        "system": "ob",
+        "fault": "cpu",
+        "ground_truth": "checkoutservice",
+        "rank": 3,
+        "prediction": "emailservice",
+        "top3": [
+          "emailservice",
+          "redis",
+          "checkoutservice"
+        ],
+        "n_candidates": 12
+      },
+      {
+        "case_id": "re2ob_checkoutservice_delay_2",
+        "system": "ob",
+        "fault": "delay",
+        "ground_truth": "checkoutservice",
+        "rank": 5,
+        "prediction": "redis",
+        "top3": [
+          "redis",
+          "emailservice",
+          "shippingservice"
+        ],
+        "n_candidates": 12
+      },
+      {
+        "case_id": "re2ob_currencyservice_disk_3",
+        "system": "ob",
+        "fault": "disk",
+        "ground_truth": "currencyservice",
+        "rank": 1,
+        "prediction": "currencyservice",
+        "top3": [
+          "currencyservice",
+          "redis",
+          "cartservice"
+        ],
+        "n_candidates": 12
+      },
+      {
+        "case_id": "re2ob_currencyservice_loss_1",
+        "system": "ob",
+        "fault": "loss",
+        "ground_truth": "currencyservice",
+        "rank": 2,
+        "prediction": "redis",
+        "top3": [
+          "redis",
+          "currencyservice",
+          "frontend"
+        ],
+        "n_candidates": 12
+      },
+      {
+        "case_id": "re2ob_emailservice_mem_2",
+        "system": "ob",
+        "fault": "mem",
+        "ground_truth": "emailservice",
+        "rank": 1,
+        "prediction": "emailservice",
+        "top3": [
+          "emailservice",
+          "redis",
+          "checkoutservice"
+        ],
+        "n_candidates": 12
+      },
+      {
+        "case_id": "re2ob_emailservice_socket_3",
+        "system": "ob",
+        "fault": "socket",
+        "ground_truth": "emailservice",
+        "rank": 2,
+        "prediction": "redis",
+        "top3": [
+          "redis",
+          "emailservice",
+          "cartservice"
+        ],
+        "n_candidates": 12
+      },
+      {
+        "case_id": "re2ob_productcatalogservice_cpu_1",
+        "system": "ob",
+        "fault": "cpu",
+        "ground_truth": "productcatalogservice",
+        "rank": 2,
+        "prediction": "redis",
+        "top3": [
+          "redis",
+          "productcatalogservice",
+          "recommendationservice"
+        ],
+        "n_candidates": 12
+      },
+      {
+        "case_id": "re2ob_productcatalogservice_delay_2",
+        "system": "ob",
+        "fault": "delay",
+        "ground_truth": "productcatalogservice",
+        "rank": 2,
+        "prediction": "redis",
+        "top3": [
+          "redis",
+          "productcatalogservice",
+          "recommendationservice"
+        ],
+        "n_candidates": 12
+      },
+      {
+        "case_id": "re2ob_recommendationservice_disk_3",
+        "system": "ob",
+        "fault": "disk",
+        "ground_truth": "recommendationservice",
+        "rank": 1,
+        "prediction": "recommendationservice",
+        "top3": [
+          "recommendationservice",
+          "redis",
+          "cartservice"
+        ],
+        "n_candidates": 12
+      },
+      {
+        "case_id": "re2ob_recommendationservice_loss_1",
+        "system": "ob",
+        "fault": "loss",
+        "ground_truth": "recommendationservice",
+        "rank": 1,
+        "prediction": "recommendationservice",
+        "top3": [
+          "recommendationservice",
+          "redis",
+          "cartservice"
+        ],
+        "n_candidates": 12
+      },
+      {
+        "case_id": "re2ss_carts_mem_2",
+        "system": "ss",
+        "fault": "mem",
+        "ground_truth": "carts",
+        "rank": 2,
+        "prediction": "queue-master",
+        "top3": [
+          "queue-master",
+          "carts",
+          "session-db"
+        ],
+        "n_candidates": 15
+      },
+      {
+        "case_id": "re2ss_carts_socket_3",
+        "system": "ss",
+        "fault": "socket",
+        "ground_truth": "carts",
+        "rank": 4,
+        "prediction": "queue-master",
+        "top3": [
+          "queue-master",
+          "session-db",
+          "orders"
+        ],
+        "n_candidates": 15
+      },
+      {
+        "case_id": "re2ss_catalogue_cpu_1",
+        "system": "ss",
+        "fault": "cpu",
+        "ground_truth": "catalogue",
+        "rank": 4,
+        "prediction": "rabbitmq",
+        "top3": [
+          "rabbitmq",
+          "session-db",
+          "catalogue-db"
+        ],
+        "n_candidates": 15
+      },
+      {
+        "case_id": "re2ss_catalogue_delay_2",
+        "system": "ss",
+        "fault": "delay",
+        "ground_truth": "catalogue",
+        "rank": 2,
+        "prediction": "session-db",
+        "top3": [
+          "session-db",
+          "catalogue",
+          "catalogue-db"
+        ],
+        "n_candidates": 15
+      },
+      {
+        "case_id": "re2ss_orders_disk_3",
+        "system": "ss",
+        "fault": "disk",
+        "ground_truth": "orders",
+        "rank": 1,
+        "prediction": "orders",
+        "top3": [
+          "orders",
+          "session-db",
+          "catalogue-db"
+        ],
+        "n_candidates": 15
+      },
+      {
+        "case_id": "re2ss_orders_loss_1",
+        "system": "ss",
+        "fault": "loss",
+        "ground_truth": "orders",
+        "rank": 2,
+        "prediction": "session-db",
+        "top3": [
+          "session-db",
+          "orders",
+          "shipping"
+        ],
+        "n_candidates": 15
+      },
+      {
+        "case_id": "re2ss_payment_mem_2",
+        "system": "ss",
+        "fault": "mem",
+        "ground_truth": "payment",
+        "rank": 1,
+        "prediction": "payment",
+        "top3": [
+          "payment",
+          "session-db",
+          "orders"
+        ],
+        "n_candidates": 15
+      },
+      {
+        "case_id": "re2ss_payment_socket_3",
+        "system": "ss",
+        "fault": "socket",
+        "ground_truth": "payment",
+        "rank": 2,
+        "prediction": "session-db",
+        "top3": [
+          "session-db",
+          "payment",
+          "orders"
+        ],
+        "n_candidates": 15
+      },
+      {
+        "case_id": "re2ss_user_cpu_1",
+        "system": "ss",
+        "fault": "cpu",
+        "ground_truth": "user",
+        "rank": 3,
+        "prediction": "catalogue-db",
+        "top3": [
+          "catalogue-db",
+          "session-db",
+          "user"
+        ],
+        "n_candidates": 15
+      },
+      {
+        "case_id": "re2ss_user_delay_2",
+        "system": "ss",
+        "fault": "delay",
+        "ground_truth": "user",
+        "rank": 2,
+        "prediction": "session-db",
+        "top3": [
+          "session-db",
+          "user",
+          "orders"
+        ],
+        "n_candidates": 15
+      },
+      {
+        "case_id": "re2tt_ts-auth-service_disk_3",
+        "system": "tt",
+        "fault": "disk",
+        "ground_truth": "ts-auth-service",
+        "rank": 2,
+        "prediction": "ts-admin-travel-service",
+        "top3": [
+          "ts-admin-travel-service",
+          "ts-auth-service",
+          "ts-food-map-service"
+        ],
+        "n_candidates": 68
+      },
+      {
+        "case_id": "re2tt_ts-auth-service_loss_1",
+        "system": "tt",
+        "fault": "loss",
+        "ground_truth": "ts-auth-service",
+        "rank": 5,
+        "prediction": "ts-price-service",
+        "top3": [
+          "ts-price-service",
+          "ts-admin-basic-info-service",
+          "ts-ticketinfo-service"
+        ],
+        "n_candidates": 68
+      },
+      {
+        "case_id": "re2tt_ts-order-service_mem_2",
+        "system": "tt",
+        "fault": "mem",
+        "ground_truth": "ts-order-service",
+        "rank": 1,
+        "prediction": "ts-order-service",
+        "top3": [
+          "ts-order-service",
+          "ts-consign-price-service",
+          "ts-user-service"
+        ],
+        "n_candidates": 68
+      },
+      {
+        "case_id": "re2tt_ts-order-service_socket_3",
+        "system": "tt",
+        "fault": "socket",
+        "ground_truth": "ts-order-service",
+        "rank": 1,
+        "prediction": "ts-order-service",
+        "top3": [
+          "ts-order-service",
+          "ts-security-service",
+          "ts-inside-payment-service"
+        ],
+        "n_candidates": 68
+      },
+      {
+        "case_id": "re2tt_ts-route-service_cpu_1",
+        "system": "tt",
+        "fault": "cpu",
+        "ground_truth": "ts-route-service",
+        "rank": 4,
+        "prediction": "ts-admin-travel-service",
+        "top3": [
+          "ts-admin-travel-service",
+          "ts-travel-service",
+          "ts-travel2-service"
+        ],
+        "n_candidates": 68
+      },
+      {
+        "case_id": "re2tt_ts-route-service_delay_2",
+        "system": "tt",
+        "fault": "delay",
+        "ground_truth": "ts-route-service",
+        "rank": 3,
+        "prediction": "ts-admin-travel-service",
+        "top3": [
+          "ts-admin-travel-service",
+          "ts-admin-route-service",
+          "ts-route-service"
+        ],
+        "n_candidates": 68
+      },
+      {
+        "case_id": "re2tt_ts-train-service_disk_3",
+        "system": "tt",
+        "fault": "disk",
+        "ground_truth": "ts-train-service",
+        "rank": 1,
+        "prediction": "ts-train-service",
+        "top3": [
+          "ts-train-service",
+          "ts-order-service",
+          "ts-inside-payment-service"
+        ],
+        "n_candidates": 68
+      },
+      {
+        "case_id": "re2tt_ts-train-service_loss_1",
+        "system": "tt",
+        "fault": "loss",
+        "ground_truth": "ts-train-service",
+        "rank": 2,
+        "prediction": "ts-admin-travel-service",
+        "top3": [
+          "ts-admin-travel-service",
+          "ts-train-service",
+          "ts-preserve-service"
+        ],
+        "n_candidates": 68
+      },
+      {
+        "case_id": "re2tt_ts-travel-service_mem_2",
+        "system": "tt",
+        "fault": "mem",
+        "ground_truth": "ts-travel-service",
+        "rank": 1,
+        "prediction": "ts-travel-service",
+        "top3": [
+          "ts-travel-service",
+          "ts-contacts-service",
+          "ts-payment-service"
+        ],
+        "n_candidates": 68
+      },
+      {
+        "case_id": "re2tt_ts-travel-service_socket_3",
+        "system": "tt",
+        "fault": "socket",
+        "ground_truth": "ts-travel-service",
+        "rank": 2,
+        "prediction": "ts-admin-travel-service",
+        "top3": [
+          "ts-admin-travel-service",
+          "ts-travel-service",
+          "ts-admin-order-service"
         ],
         "n_candidates": 68
       }
@@ -2655,6 +3763,850 @@
           "ts-travel-service",
           "ts-auth-service",
           "ts-route-service"
+        ],
+        "n_candidates": 5
+      },
+      {
+        "case_id": "re2tt_ts-travel-service_socket_3",
+        "system": "tt",
+        "fault": "socket",
+        "ground_truth": "ts-travel-service",
+        "rank": 1,
+        "prediction": "ts-travel-service",
+        "top3": [
+          "ts-travel-service",
+          "ts-auth-service",
+          "ts-route-service"
+        ],
+        "n_candidates": 5
+      }
+    ],
+    "restricted/nsigma": [
+      {
+        "case_id": "re2ob_checkoutservice_cpu_1",
+        "system": "ob",
+        "fault": "cpu",
+        "ground_truth": "checkoutservice",
+        "rank": 1,
+        "prediction": "checkoutservice",
+        "top3": [
+          "checkoutservice",
+          "emailservice",
+          "currencyservice"
+        ],
+        "n_candidates": 5
+      },
+      {
+        "case_id": "re2ob_checkoutservice_delay_2",
+        "system": "ob",
+        "fault": "delay",
+        "ground_truth": "checkoutservice",
+        "rank": 2,
+        "prediction": "emailservice",
+        "top3": [
+          "emailservice",
+          "checkoutservice",
+          "currencyservice"
+        ],
+        "n_candidates": 5
+      },
+      {
+        "case_id": "re2ob_currencyservice_disk_3",
+        "system": "ob",
+        "fault": "disk",
+        "ground_truth": "currencyservice",
+        "rank": 1,
+        "prediction": "currencyservice",
+        "top3": [
+          "currencyservice",
+          "checkoutservice",
+          "recommendationservice"
+        ],
+        "n_candidates": 5
+      },
+      {
+        "case_id": "re2ob_currencyservice_loss_1",
+        "system": "ob",
+        "fault": "loss",
+        "ground_truth": "currencyservice",
+        "rank": 1,
+        "prediction": "currencyservice",
+        "top3": [
+          "currencyservice",
+          "recommendationservice",
+          "productcatalogservice"
+        ],
+        "n_candidates": 5
+      },
+      {
+        "case_id": "re2ob_emailservice_mem_2",
+        "system": "ob",
+        "fault": "mem",
+        "ground_truth": "emailservice",
+        "rank": 1,
+        "prediction": "emailservice",
+        "top3": [
+          "emailservice",
+          "checkoutservice",
+          "recommendationservice"
+        ],
+        "n_candidates": 5
+      },
+      {
+        "case_id": "re2ob_emailservice_socket_3",
+        "system": "ob",
+        "fault": "socket",
+        "ground_truth": "emailservice",
+        "rank": 1,
+        "prediction": "emailservice",
+        "top3": [
+          "emailservice",
+          "recommendationservice",
+          "currencyservice"
+        ],
+        "n_candidates": 5
+      },
+      {
+        "case_id": "re2ob_productcatalogservice_cpu_1",
+        "system": "ob",
+        "fault": "cpu",
+        "ground_truth": "productcatalogservice",
+        "rank": 1,
+        "prediction": "productcatalogservice",
+        "top3": [
+          "productcatalogservice",
+          "recommendationservice",
+          "emailservice"
+        ],
+        "n_candidates": 5
+      },
+      {
+        "case_id": "re2ob_productcatalogservice_delay_2",
+        "system": "ob",
+        "fault": "delay",
+        "ground_truth": "productcatalogservice",
+        "rank": 1,
+        "prediction": "productcatalogservice",
+        "top3": [
+          "productcatalogservice",
+          "recommendationservice",
+          "checkoutservice"
+        ],
+        "n_candidates": 5
+      },
+      {
+        "case_id": "re2ob_recommendationservice_disk_3",
+        "system": "ob",
+        "fault": "disk",
+        "ground_truth": "recommendationservice",
+        "rank": 1,
+        "prediction": "recommendationservice",
+        "top3": [
+          "recommendationservice",
+          "checkoutservice",
+          "productcatalogservice"
+        ],
+        "n_candidates": 5
+      },
+      {
+        "case_id": "re2ob_recommendationservice_loss_1",
+        "system": "ob",
+        "fault": "loss",
+        "ground_truth": "recommendationservice",
+        "rank": 1,
+        "prediction": "recommendationservice",
+        "top3": [
+          "recommendationservice",
+          "productcatalogservice",
+          "currencyservice"
+        ],
+        "n_candidates": 5
+      },
+      {
+        "case_id": "re2ss_carts_mem_2",
+        "system": "ss",
+        "fault": "mem",
+        "ground_truth": "carts",
+        "rank": 1,
+        "prediction": "carts",
+        "top3": [
+          "carts",
+          "catalogue",
+          "user"
+        ],
+        "n_candidates": 5
+      },
+      {
+        "case_id": "re2ss_carts_socket_3",
+        "system": "ss",
+        "fault": "socket",
+        "ground_truth": "carts",
+        "rank": 2,
+        "prediction": "orders",
+        "top3": [
+          "orders",
+          "carts",
+          "payment"
+        ],
+        "n_candidates": 5
+      },
+      {
+        "case_id": "re2ss_catalogue_cpu_1",
+        "system": "ss",
+        "fault": "cpu",
+        "ground_truth": "catalogue",
+        "rank": 1,
+        "prediction": "catalogue",
+        "top3": [
+          "catalogue",
+          "orders",
+          "carts"
+        ],
+        "n_candidates": 5
+      },
+      {
+        "case_id": "re2ss_catalogue_delay_2",
+        "system": "ss",
+        "fault": "delay",
+        "ground_truth": "catalogue",
+        "rank": 1,
+        "prediction": "catalogue",
+        "top3": [
+          "catalogue",
+          "payment",
+          "user"
+        ],
+        "n_candidates": 5
+      },
+      {
+        "case_id": "re2ss_orders_disk_3",
+        "system": "ss",
+        "fault": "disk",
+        "ground_truth": "orders",
+        "rank": 1,
+        "prediction": "orders",
+        "top3": [
+          "orders",
+          "carts",
+          "catalogue"
+        ],
+        "n_candidates": 5
+      },
+      {
+        "case_id": "re2ss_orders_loss_1",
+        "system": "ss",
+        "fault": "loss",
+        "ground_truth": "orders",
+        "rank": 1,
+        "prediction": "orders",
+        "top3": [
+          "orders",
+          "payment",
+          "user"
+        ],
+        "n_candidates": 5
+      },
+      {
+        "case_id": "re2ss_payment_mem_2",
+        "system": "ss",
+        "fault": "mem",
+        "ground_truth": "payment",
+        "rank": 1,
+        "prediction": "payment",
+        "top3": [
+          "payment",
+          "orders",
+          "user"
+        ],
+        "n_candidates": 5
+      },
+      {
+        "case_id": "re2ss_payment_socket_3",
+        "system": "ss",
+        "fault": "socket",
+        "ground_truth": "payment",
+        "rank": 1,
+        "prediction": "payment",
+        "top3": [
+          "payment",
+          "orders",
+          "carts"
+        ],
+        "n_candidates": 5
+      },
+      {
+        "case_id": "re2ss_user_cpu_1",
+        "system": "ss",
+        "fault": "cpu",
+        "ground_truth": "user",
+        "rank": 1,
+        "prediction": "user",
+        "top3": [
+          "user",
+          "orders",
+          "carts"
+        ],
+        "n_candidates": 5
+      },
+      {
+        "case_id": "re2ss_user_delay_2",
+        "system": "ss",
+        "fault": "delay",
+        "ground_truth": "user",
+        "rank": 1,
+        "prediction": "user",
+        "top3": [
+          "user",
+          "orders",
+          "carts"
+        ],
+        "n_candidates": 5
+      },
+      {
+        "case_id": "re2tt_ts-auth-service_disk_3",
+        "system": "tt",
+        "fault": "disk",
+        "ground_truth": "ts-auth-service",
+        "rank": 1,
+        "prediction": "ts-auth-service",
+        "top3": [
+          "ts-auth-service",
+          "ts-order-service",
+          "ts-route-service"
+        ],
+        "n_candidates": 5
+      },
+      {
+        "case_id": "re2tt_ts-auth-service_loss_1",
+        "system": "tt",
+        "fault": "loss",
+        "ground_truth": "ts-auth-service",
+        "rank": 1,
+        "prediction": "ts-auth-service",
+        "top3": [
+          "ts-auth-service",
+          "ts-travel-service",
+          "ts-route-service"
+        ],
+        "n_candidates": 5
+      },
+      {
+        "case_id": "re2tt_ts-order-service_mem_2",
+        "system": "tt",
+        "fault": "mem",
+        "ground_truth": "ts-order-service",
+        "rank": 1,
+        "prediction": "ts-order-service",
+        "top3": [
+          "ts-order-service",
+          "ts-train-service",
+          "ts-auth-service"
+        ],
+        "n_candidates": 5
+      },
+      {
+        "case_id": "re2tt_ts-order-service_socket_3",
+        "system": "tt",
+        "fault": "socket",
+        "ground_truth": "ts-order-service",
+        "rank": 1,
+        "prediction": "ts-order-service",
+        "top3": [
+          "ts-order-service",
+          "ts-route-service",
+          "ts-travel-service"
+        ],
+        "n_candidates": 5
+      },
+      {
+        "case_id": "re2tt_ts-route-service_cpu_1",
+        "system": "tt",
+        "fault": "cpu",
+        "ground_truth": "ts-route-service",
+        "rank": 2,
+        "prediction": "ts-travel-service",
+        "top3": [
+          "ts-travel-service",
+          "ts-route-service",
+          "ts-auth-service"
+        ],
+        "n_candidates": 5
+      },
+      {
+        "case_id": "re2tt_ts-route-service_delay_2",
+        "system": "tt",
+        "fault": "delay",
+        "ground_truth": "ts-route-service",
+        "rank": 1,
+        "prediction": "ts-route-service",
+        "top3": [
+          "ts-route-service",
+          "ts-travel-service",
+          "ts-order-service"
+        ],
+        "n_candidates": 5
+      },
+      {
+        "case_id": "re2tt_ts-train-service_disk_3",
+        "system": "tt",
+        "fault": "disk",
+        "ground_truth": "ts-train-service",
+        "rank": 1,
+        "prediction": "ts-train-service",
+        "top3": [
+          "ts-train-service",
+          "ts-auth-service",
+          "ts-travel-service"
+        ],
+        "n_candidates": 5
+      },
+      {
+        "case_id": "re2tt_ts-train-service_loss_1",
+        "system": "tt",
+        "fault": "loss",
+        "ground_truth": "ts-train-service",
+        "rank": 1,
+        "prediction": "ts-train-service",
+        "top3": [
+          "ts-train-service",
+          "ts-order-service",
+          "ts-travel-service"
+        ],
+        "n_candidates": 5
+      },
+      {
+        "case_id": "re2tt_ts-travel-service_mem_2",
+        "system": "tt",
+        "fault": "mem",
+        "ground_truth": "ts-travel-service",
+        "rank": 2,
+        "prediction": "ts-train-service",
+        "top3": [
+          "ts-train-service",
+          "ts-travel-service",
+          "ts-order-service"
+        ],
+        "n_candidates": 5
+      },
+      {
+        "case_id": "re2tt_ts-travel-service_socket_3",
+        "system": "tt",
+        "fault": "socket",
+        "ground_truth": "ts-travel-service",
+        "rank": 1,
+        "prediction": "ts-travel-service",
+        "top3": [
+          "ts-travel-service",
+          "ts-route-service",
+          "ts-auth-service"
+        ],
+        "n_candidates": 5
+      }
+    ],
+    "restricted/baro": [
+      {
+        "case_id": "re2ob_checkoutservice_cpu_1",
+        "system": "ob",
+        "fault": "cpu",
+        "ground_truth": "checkoutservice",
+        "rank": 2,
+        "prediction": "emailservice",
+        "top3": [
+          "emailservice",
+          "checkoutservice",
+          "currencyservice"
+        ],
+        "n_candidates": 5
+      },
+      {
+        "case_id": "re2ob_checkoutservice_delay_2",
+        "system": "ob",
+        "fault": "delay",
+        "ground_truth": "checkoutservice",
+        "rank": 2,
+        "prediction": "emailservice",
+        "top3": [
+          "emailservice",
+          "checkoutservice",
+          "currencyservice"
+        ],
+        "n_candidates": 5
+      },
+      {
+        "case_id": "re2ob_currencyservice_disk_3",
+        "system": "ob",
+        "fault": "disk",
+        "ground_truth": "currencyservice",
+        "rank": 1,
+        "prediction": "currencyservice",
+        "top3": [
+          "currencyservice",
+          "checkoutservice",
+          "recommendationservice"
+        ],
+        "n_candidates": 5
+      },
+      {
+        "case_id": "re2ob_currencyservice_loss_1",
+        "system": "ob",
+        "fault": "loss",
+        "ground_truth": "currencyservice",
+        "rank": 1,
+        "prediction": "currencyservice",
+        "top3": [
+          "currencyservice",
+          "recommendationservice",
+          "productcatalogservice"
+        ],
+        "n_candidates": 5
+      },
+      {
+        "case_id": "re2ob_emailservice_mem_2",
+        "system": "ob",
+        "fault": "mem",
+        "ground_truth": "emailservice",
+        "rank": 1,
+        "prediction": "emailservice",
+        "top3": [
+          "emailservice",
+          "checkoutservice",
+          "recommendationservice"
+        ],
+        "n_candidates": 5
+      },
+      {
+        "case_id": "re2ob_emailservice_socket_3",
+        "system": "ob",
+        "fault": "socket",
+        "ground_truth": "emailservice",
+        "rank": 1,
+        "prediction": "emailservice",
+        "top3": [
+          "emailservice",
+          "checkoutservice",
+          "recommendationservice"
+        ],
+        "n_candidates": 5
+      },
+      {
+        "case_id": "re2ob_productcatalogservice_cpu_1",
+        "system": "ob",
+        "fault": "cpu",
+        "ground_truth": "productcatalogservice",
+        "rank": 1,
+        "prediction": "productcatalogservice",
+        "top3": [
+          "productcatalogservice",
+          "recommendationservice",
+          "currencyservice"
+        ],
+        "n_candidates": 5
+      },
+      {
+        "case_id": "re2ob_productcatalogservice_delay_2",
+        "system": "ob",
+        "fault": "delay",
+        "ground_truth": "productcatalogservice",
+        "rank": 1,
+        "prediction": "productcatalogservice",
+        "top3": [
+          "productcatalogservice",
+          "recommendationservice",
+          "checkoutservice"
+        ],
+        "n_candidates": 5
+      },
+      {
+        "case_id": "re2ob_recommendationservice_disk_3",
+        "system": "ob",
+        "fault": "disk",
+        "ground_truth": "recommendationservice",
+        "rank": 1,
+        "prediction": "recommendationservice",
+        "top3": [
+          "recommendationservice",
+          "productcatalogservice",
+          "checkoutservice"
+        ],
+        "n_candidates": 5
+      },
+      {
+        "case_id": "re2ob_recommendationservice_loss_1",
+        "system": "ob",
+        "fault": "loss",
+        "ground_truth": "recommendationservice",
+        "rank": 1,
+        "prediction": "recommendationservice",
+        "top3": [
+          "recommendationservice",
+          "productcatalogservice",
+          "currencyservice"
+        ],
+        "n_candidates": 5
+      },
+      {
+        "case_id": "re2ss_carts_mem_2",
+        "system": "ss",
+        "fault": "mem",
+        "ground_truth": "carts",
+        "rank": 1,
+        "prediction": "carts",
+        "top3": [
+          "carts",
+          "catalogue",
+          "payment"
+        ],
+        "n_candidates": 5
+      },
+      {
+        "case_id": "re2ss_carts_socket_3",
+        "system": "ss",
+        "fault": "socket",
+        "ground_truth": "carts",
+        "rank": 2,
+        "prediction": "orders",
+        "top3": [
+          "orders",
+          "carts",
+          "payment"
+        ],
+        "n_candidates": 5
+      },
+      {
+        "case_id": "re2ss_catalogue_cpu_1",
+        "system": "ss",
+        "fault": "cpu",
+        "ground_truth": "catalogue",
+        "rank": 1,
+        "prediction": "catalogue",
+        "top3": [
+          "catalogue",
+          "orders",
+          "carts"
+        ],
+        "n_candidates": 5
+      },
+      {
+        "case_id": "re2ss_catalogue_delay_2",
+        "system": "ss",
+        "fault": "delay",
+        "ground_truth": "catalogue",
+        "rank": 1,
+        "prediction": "catalogue",
+        "top3": [
+          "catalogue",
+          "payment",
+          "orders"
+        ],
+        "n_candidates": 5
+      },
+      {
+        "case_id": "re2ss_orders_disk_3",
+        "system": "ss",
+        "fault": "disk",
+        "ground_truth": "orders",
+        "rank": 1,
+        "prediction": "orders",
+        "top3": [
+          "orders",
+          "carts",
+          "catalogue"
+        ],
+        "n_candidates": 5
+      },
+      {
+        "case_id": "re2ss_orders_loss_1",
+        "system": "ss",
+        "fault": "loss",
+        "ground_truth": "orders",
+        "rank": 1,
+        "prediction": "orders",
+        "top3": [
+          "orders",
+          "payment",
+          "user"
+        ],
+        "n_candidates": 5
+      },
+      {
+        "case_id": "re2ss_payment_mem_2",
+        "system": "ss",
+        "fault": "mem",
+        "ground_truth": "payment",
+        "rank": 1,
+        "prediction": "payment",
+        "top3": [
+          "payment",
+          "orders",
+          "carts"
+        ],
+        "n_candidates": 5
+      },
+      {
+        "case_id": "re2ss_payment_socket_3",
+        "system": "ss",
+        "fault": "socket",
+        "ground_truth": "payment",
+        "rank": 1,
+        "prediction": "payment",
+        "top3": [
+          "payment",
+          "orders",
+          "catalogue"
+        ],
+        "n_candidates": 5
+      },
+      {
+        "case_id": "re2ss_user_cpu_1",
+        "system": "ss",
+        "fault": "cpu",
+        "ground_truth": "user",
+        "rank": 1,
+        "prediction": "user",
+        "top3": [
+          "user",
+          "orders",
+          "carts"
+        ],
+        "n_candidates": 5
+      },
+      {
+        "case_id": "re2ss_user_delay_2",
+        "system": "ss",
+        "fault": "delay",
+        "ground_truth": "user",
+        "rank": 1,
+        "prediction": "user",
+        "top3": [
+          "user",
+          "orders",
+          "payment"
+        ],
+        "n_candidates": 5
+      },
+      {
+        "case_id": "re2tt_ts-auth-service_disk_3",
+        "system": "tt",
+        "fault": "disk",
+        "ground_truth": "ts-auth-service",
+        "rank": 1,
+        "prediction": "ts-auth-service",
+        "top3": [
+          "ts-auth-service",
+          "ts-order-service",
+          "ts-route-service"
+        ],
+        "n_candidates": 5
+      },
+      {
+        "case_id": "re2tt_ts-auth-service_loss_1",
+        "system": "tt",
+        "fault": "loss",
+        "ground_truth": "ts-auth-service",
+        "rank": 1,
+        "prediction": "ts-auth-service",
+        "top3": [
+          "ts-auth-service",
+          "ts-travel-service",
+          "ts-train-service"
+        ],
+        "n_candidates": 5
+      },
+      {
+        "case_id": "re2tt_ts-order-service_mem_2",
+        "system": "tt",
+        "fault": "mem",
+        "ground_truth": "ts-order-service",
+        "rank": 1,
+        "prediction": "ts-order-service",
+        "top3": [
+          "ts-order-service",
+          "ts-train-service",
+          "ts-travel-service"
+        ],
+        "n_candidates": 5
+      },
+      {
+        "case_id": "re2tt_ts-order-service_socket_3",
+        "system": "tt",
+        "fault": "socket",
+        "ground_truth": "ts-order-service",
+        "rank": 1,
+        "prediction": "ts-order-service",
+        "top3": [
+          "ts-order-service",
+          "ts-train-service",
+          "ts-travel-service"
+        ],
+        "n_candidates": 5
+      },
+      {
+        "case_id": "re2tt_ts-route-service_cpu_1",
+        "system": "tt",
+        "fault": "cpu",
+        "ground_truth": "ts-route-service",
+        "rank": 2,
+        "prediction": "ts-travel-service",
+        "top3": [
+          "ts-travel-service",
+          "ts-route-service",
+          "ts-auth-service"
+        ],
+        "n_candidates": 5
+      },
+      {
+        "case_id": "re2tt_ts-route-service_delay_2",
+        "system": "tt",
+        "fault": "delay",
+        "ground_truth": "ts-route-service",
+        "rank": 1,
+        "prediction": "ts-route-service",
+        "top3": [
+          "ts-route-service",
+          "ts-travel-service",
+          "ts-order-service"
+        ],
+        "n_candidates": 5
+      },
+      {
+        "case_id": "re2tt_ts-train-service_disk_3",
+        "system": "tt",
+        "fault": "disk",
+        "ground_truth": "ts-train-service",
+        "rank": 1,
+        "prediction": "ts-train-service",
+        "top3": [
+          "ts-train-service",
+          "ts-order-service",
+          "ts-travel-service"
+        ],
+        "n_candidates": 5
+      },
+      {
+        "case_id": "re2tt_ts-train-service_loss_1",
+        "system": "tt",
+        "fault": "loss",
+        "ground_truth": "ts-train-service",
+        "rank": 1,
+        "prediction": "ts-train-service",
+        "top3": [
+          "ts-train-service",
+          "ts-order-service",
+          "ts-travel-service"
+        ],
+        "n_candidates": 5
+      },
+      {
+        "case_id": "re2tt_ts-travel-service_mem_2",
+        "system": "tt",
+        "fault": "mem",
+        "ground_truth": "ts-travel-service",
+        "rank": 1,
+        "prediction": "ts-travel-service",
+        "top3": [
+          "ts-travel-service",
+          "ts-train-service",
+          "ts-order-service"
         ],
         "n_candidates": 5
       },

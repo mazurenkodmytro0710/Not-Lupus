@@ -210,3 +210,15 @@ def test_corroboration_caps_log_only_accusation():
 def test_corroboration_keeps_log_signal_backed_by_metrics():
     from src.engine.rank import corroborated_score
     assert corroborated_score({"score": 5.0, "metric_score": 3.0, "log_score": 5.0}) == 5.0
+
+
+def test_baselines_rank_the_service_with_the_largest_post_incident_z():
+    from src.engine.baselines import rank_services
+    t = np.arange(INJECT - 100, INJECT + 100)
+    rng = np.random.default_rng(0)
+    m = pd.DataFrame({"time": t, "a_cpu": 1 + 0.1 * rng.standard_normal(t.size), "b_cpu": 1 + 0.1 * rng.standard_normal(t.size)})
+    m.loc[m["time"] >= INJECT, "b_cpu"] += 5
+    for method in ("nsigma", "baro"):
+        assert rank_services(m, INJECT, ["a", "b"], method)[0] == "b"
+    with pytest.raises(ValueError):
+        rank_services(m, INJECT, ["a"], "bogus")

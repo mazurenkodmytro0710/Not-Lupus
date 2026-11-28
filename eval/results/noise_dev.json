@@ -1,7 +1,7 @@
 {
   "split": "dev",
   "n_cases": 30,
-  "layers": "T",
+  "layers": "C+T",
   "table": {
     "clean": {
       "all/cpu": {
@@ -18,9 +18,9 @@
       },
       "all/notlupus": {
         "n": 30,
-        "top1": 0.8666666666666667,
-        "top3": 0.9333333333333333,
-        "mrr": 0.8988888888888888
+        "top1": 0.9,
+        "top3": 0.9666666666666667,
+        "mrr": 0.9311111111111111
       },
       "restricted/cpu": {
         "n": 30,
@@ -36,9 +36,9 @@
       },
       "restricted/notlupus": {
         "n": 30,
-        "top1": 0.9333333333333333,
+        "top1": 0.9666666666666667,
         "top3": 1.0,
-        "mrr": 0.9666666666666667
+        "mrr": 0.9833333333333333
       }
     },
     "missing_values": {
@@ -56,9 +56,9 @@
       },
       "all/notlupus": {
         "n": 30,
-        "top1": 0.8666666666666667,
-        "top3": 0.9333333333333333,
-        "mrr": 0.8983333333333332
+        "top1": 0.9,
+        "top3": 0.9666666666666667,
+        "mrr": 0.9305555555555555
       },
       "restricted/cpu": {
         "n": 30,
@@ -74,9 +74,9 @@
       },
       "restricted/notlupus": {
         "n": 30,
-        "top1": 0.9333333333333333,
+        "top1": 0.9666666666666667,
         "top3": 1.0,
-        "mrr": 0.9666666666666667
+        "mrr": 0.9833333333333333
       }
     },
     "missing_sources": {
@@ -132,9 +132,9 @@
       },
       "all/notlupus": {
         "n": 30,
-        "top1": 0.8666666666666667,
-        "top3": 0.9333333333333333,
-        "mrr": 0.9022222222222221
+        "top1": 0.9,
+        "top3": 0.9666666666666667,
+        "mrr": 0.9344444444444444
       },
       "restricted/cpu": {
         "n": 30,
@@ -150,9 +150,9 @@
       },
       "restricted/notlupus": {
         "n": 30,
-        "top1": 0.9333333333333333,
+        "top1": 0.9666666666666667,
         "top3": 1.0,
-        "mrr": 0.9666666666666667
+        "mrr": 0.9833333333333333
       }
     },
     "outliers": {
@@ -170,9 +170,9 @@
       },
       "all/notlupus": {
         "n": 30,
-        "top1": 0.8666666666666667,
-        "top3": 0.9333333333333333,
-        "mrr": 0.9003174603174602
+        "top1": 0.9,
+        "top3": 0.9666666666666667,
+        "mrr": 0.9325396825396824
       },
       "restricted/cpu": {
         "n": 30,
@@ -188,9 +188,9 @@
       },
       "restricted/notlupus": {
         "n": 30,
-        "top1": 0.9333333333333333,
+        "top1": 0.9666666666666667,
         "top3": 1.0,
-        "mrr": 0.9666666666666667
+        "mrr": 0.9833333333333333
       }
     },
     "delayed_telemetry": {
@@ -208,9 +208,9 @@
       },
       "all/notlupus": {
         "n": 30,
-        "top1": 0.8666666666666667,
-        "top3": 0.9333333333333333,
-        "mrr": 0.8992592592592591
+        "top1": 0.9,
+        "top3": 0.9666666666666667,
+        "mrr": 0.9314814814814815
       },
       "restricted/cpu": {
         "n": 30,
@@ -226,9 +226,9 @@
       },
       "restricted/notlupus": {
         "n": 30,
-        "top1": 0.9333333333333333,
+        "top1": 0.9666666666666667,
         "top3": 1.0,
-        "mrr": 0.9666666666666667
+        "mrr": 0.9833333333333333
       }
     },
     "inject_jitter": {
@@ -246,9 +246,9 @@
       },
       "all/notlupus": {
         "n": 30,
-        "top1": 0.8666666666666667,
-        "top3": 0.9,
-        "mrr": 0.9008974358974359
+        "top1": 0.9,
+        "top3": 0.9333333333333333,
+        "mrr": 0.9222222222222222
       },
       "restricted/cpu": {
         "n": 30,
@@ -264,9 +264,9 @@
       },
       "restricted/notlupus": {
         "n": 30,
-        "top1": 0.9333333333333333,
+        "top1": 0.9666666666666667,
         "top3": 1.0,
-        "mrr": 0.9666666666666667
+        "mrr": 0.9833333333333333
       }
     },
     "red_herring": {
@@ -286,10 +286,10 @@
       },
       "all/notlupus": {
         "n": 30,
-        "top1": 0.7,
-        "top3": 0.8,
-        "mrr": 0.7919191919191919,
-        "fooled": 0.26666666666666666
+        "top1": 0.8666666666666667,
+        "top3": 0.9666666666666667,
+        "mrr": 0.9088888888888889,
+        "fooled": 0.06666666666666667
       },
       "restricted/cpu": {
         "n": 30,
@@ -307,10 +307,10 @@
       },
       "restricted/notlupus": {
         "n": 30,
-        "top1": 0.8,
+        "top1": 0.9,
         "top3": 1.0,
-        "mrr": 0.8888888888888888,
-        "fooled": 0.16666666666666666
+        "mrr": 0.95,
+        "fooled": 0.06666666666666667
       }
     }
   },
@@ -763,18 +763,18 @@
       "ranks": {
         "all/cpu": 1,
         "all/evidence": 5,
-        "all/notlupus": 5,
+        "all/notlupus": 2,
         "restricted/cpu": 1,
         "restricted/evidence": 2,
-        "restricted/notlupus": 2
+        "restricted/notlupus": 1
       },
       "pred": {
         "all/cpu": "ts-auth-service",
         "all/evidence": "ts-order-other-service",
-        "all/notlupus": "ts-order-other-service",
+        "all/notlupus": "ts-price-service",
         "restricted/cpu": "ts-auth-service",
         "restricted/evidence": "ts-order-service",
-        "restricted/notlupus": "ts-order-service"
+        "restricted/notlupus": "ts-auth-service"
       }
     },
     {
@@ -931,7 +931,7 @@
       "ranks": {
         "all/cpu": 1,
         "all/evidence": 3,
-        "all/notlupus": 3,
+        "all/notlupus": 1,
         "restricted/cpu": 1,
         "restricted/evidence": 1,
         "restricted/notlupus": 1
@@ -939,7 +939,7 @@
       "pred": {
         "all/cpu": "ts-travel-service",
         "all/evidence": "ts-order-other-service",
-        "all/notlupus": "ts-order-other-service",
+        "all/notlupus": "ts-travel-service",
         "restricted/cpu": "ts-travel-service",
         "restricted/evidence": "ts-travel-service",
         "restricted/notlupus": "ts-travel-service"
@@ -1393,18 +1393,18 @@
       "ranks": {
         "all/cpu": 1,
         "all/evidence": 5,
-        "all/notlupus": 5,
+        "all/notlupus": 2,
         "restricted/cpu": 1,
         "restricted/evidence": 2,
-        "restricted/notlupus": 2
+        "restricted/notlupus": 1
       },
       "pred": {
         "all/cpu": "ts-auth-service",
         "all/evidence": "ts-order-other-service",
-        "all/notlupus": "ts-order-other-service",
+        "all/notlupus": "ts-price-service",
         "restricted/cpu": "ts-auth-service",
         "restricted/evidence": "ts-order-service",
-        "restricted/notlupus": "ts-order-service"
+        "restricted/notlupus": "ts-auth-service"
       }
     },
     {
@@ -1561,7 +1561,7 @@
       "ranks": {
         "all/cpu": 1,
         "all/evidence": 3,
-        "all/notlupus": 3,
+        "all/notlupus": 1,
         "restricted/cpu": 1,
         "restricted/evidence": 1,
         "restricted/notlupus": 1
@@ -1569,7 +1569,7 @@
       "pred": {
         "all/cpu": "ts-travel-service",
         "all/evidence": "ts-order-other-service",
-        "all/notlupus": "ts-order-other-service",
+        "all/notlupus": "ts-travel-service",
         "restricted/cpu": "ts-travel-service",
         "restricted/evidence": "ts-travel-service",
         "restricted/notlupus": "ts-travel-service"
@@ -2653,18 +2653,18 @@
       "ranks": {
         "all/cpu": 1,
         "all/evidence": 5,
-        "all/notlupus": 5,
+        "all/notlupus": 2,
         "restricted/cpu": 1,
         "restricted/evidence": 2,
-        "restricted/notlupus": 2
+        "restricted/notlupus": 1
       },
       "pred": {
         "all/cpu": "ts-auth-service",
         "all/evidence": "ts-order-other-service",
-        "all/notlupus": "ts-order-other-service",
+        "all/notlupus": "ts-price-service",
         "restricted/cpu": "ts-auth-service",
         "restricted/evidence": "ts-order-service",
-        "restricted/notlupus": "ts-order-service"
+        "restricted/notlupus": "ts-auth-service"
       }
     },
     {
@@ -2821,7 +2821,7 @@
       "ranks": {
         "all/cpu": 1,
         "all/evidence": 3,
-        "all/notlupus": 3,
+        "all/notlupus": 1,
         "restricted/cpu": 1,
         "restricted/evidence": 1,
         "restricted/notlupus": 1
@@ -2829,7 +2829,7 @@
       "pred": {
         "all/cpu": "ts-travel-service",
         "all/evidence": "ts-order-other-service",
-        "all/notlupus": "ts-order-other-service",
+        "all/notlupus": "ts-travel-service",
         "restricted/cpu": "ts-travel-service",
         "restricted/evidence": "ts-travel-service",
         "restricted/notlupus": "ts-travel-service"
@@ -3283,18 +3283,18 @@
       "ranks": {
         "all/cpu": 1,
         "all/evidence": 5,
-        "all/notlupus": 5,
+        "all/notlupus": 2,
         "restricted/cpu": 1,
         "restricted/evidence": 2,
-        "restricted/notlupus": 2
+        "restricted/notlupus": 1
       },
       "pred": {
         "all/cpu": "ts-auth-service",
         "all/evidence": "ts-order-other-service",
-        "all/notlupus": "ts-order-other-service",
+        "all/notlupus": "ts-price-service",
         "restricted/cpu": "ts-auth-service",
         "restricted/evidence": "ts-order-service",
-        "restricted/notlupus": "ts-order-service"
+        "restricted/notlupus": "ts-auth-service"
       }
     },
     {
@@ -3451,7 +3451,7 @@
       "ranks": {
         "all/cpu": 1,
         "all/evidence": 3,
-        "all/notlupus": 3,
+        "all/notlupus": 1,
         "restricted/cpu": 1,
         "restricted/evidence": 1,
         "restricted/notlupus": 1
@@ -3459,7 +3459,7 @@
       "pred": {
         "all/cpu": "ts-travel-service",
         "all/evidence": "ts-order-other-service",
-        "all/notlupus": "ts-order-other-service",
+        "all/notlupus": "ts-travel-service",
         "restricted/cpu": "ts-travel-service",
         "restricted/evidence": "ts-travel-service",
         "restricted/notlupus": "ts-travel-service"
@@ -3913,18 +3913,18 @@
       "ranks": {
         "all/cpu": 1,
         "all/evidence": 5,
-        "all/notlupus": 5,
+        "all/notlupus": 2,
         "restricted/cpu": 1,
         "restricted/evidence": 2,
-        "restricted/notlupus": 2
+        "restricted/notlupus": 1
       },
       "pred": {
         "all/cpu": "ts-auth-service",
         "all/evidence": "ts-order-other-service",
-        "all/notlupus": "ts-order-other-service",
+        "all/notlupus": "ts-price-service",
         "restricted/cpu": "ts-auth-service",
         "restricted/evidence": "ts-order-service",
-        "restricted/notlupus": "ts-order-service"
+        "restricted/notlupus": "ts-auth-service"
       }
     },
     {
@@ -4081,7 +4081,7 @@
       "ranks": {
         "all/cpu": 1,
         "all/evidence": 3,
-        "all/notlupus": 3,
+        "all/notlupus": 1,
         "restricted/cpu": 1,
         "restricted/evidence": 1,
         "restricted/notlupus": 1
@@ -4089,7 +4089,7 @@
       "pred": {
         "all/cpu": "ts-travel-service",
         "all/evidence": "ts-order-other-service",
-        "all/notlupus": "ts-order-other-service",
+        "all/notlupus": "ts-travel-service",
         "restricted/cpu": "ts-travel-service",
         "restricted/evidence": "ts-travel-service",
         "restricted/notlupus": "ts-travel-service"
@@ -4543,18 +4543,18 @@
       "ranks": {
         "all/cpu": 1,
         "all/evidence": 5,
-        "all/notlupus": 5,
+        "all/notlupus": 3,
         "restricted/cpu": 1,
         "restricted/evidence": 2,
-        "restricted/notlupus": 2
+        "restricted/notlupus": 1
       },
       "pred": {
         "all/cpu": "ts-auth-service",
         "all/evidence": "ts-order-other-service",
-        "all/notlupus": "ts-order-other-service",
+        "all/notlupus": "ts-price-service",
         "restricted/cpu": "ts-auth-service",
         "restricted/evidence": "ts-order-service",
-        "restricted/notlupus": "ts-order-service"
+        "restricted/notlupus": "ts-auth-service"
       }
     },
     {
@@ -4564,7 +4564,7 @@
       "ranks": {
         "all/cpu": 1,
         "all/evidence": 13,
-        "all/notlupus": 13,
+        "all/notlupus": 12,
         "restricted/cpu": 1,
         "restricted/evidence": 2,
         "restricted/notlupus": 1
@@ -4711,7 +4711,7 @@
       "ranks": {
         "all/cpu": 1,
         "all/evidence": 2,
-        "all/notlupus": 2,
+        "all/notlupus": 1,
         "restricted/cpu": 1,
         "restricted/evidence": 1,
         "restricted/notlupus": 1
@@ -4719,7 +4719,7 @@
       "pred": {
         "all/cpu": "ts-travel-service",
         "all/evidence": "ts-order-other-service",
-        "all/notlupus": "ts-order-other-service",
+        "all/notlupus": "ts-travel-service",
         "restricted/cpu": "ts-travel-service",
         "restricted/evidence": "ts-travel-service",
         "restricted/notlupus": "ts-travel-service"
@@ -4753,10 +4753,10 @@
       "ranks": {
         "all/cpu": 8,
         "all/evidence": 4,
-        "all/notlupus": 4,
+        "all/notlupus": 3,
         "restricted/cpu": 4,
         "restricted/evidence": 3,
-        "restricted/notlupus": 3
+        "restricted/notlupus": 2
       },
       "pred": {
         "all/cpu": "currencyservice",
@@ -4837,18 +4837,18 @@
       "ranks": {
         "all/cpu": 4,
         "all/evidence": 2,
-        "all/notlupus": 2,
+        "all/notlupus": 1,
         "restricted/cpu": 3,
         "restricted/evidence": 2,
-        "restricted/notlupus": 2
+        "restricted/notlupus": 1
       },
       "pred": {
         "all/cpu": "currencyservice",
         "all/evidence": "checkoutservice",
-        "all/notlupus": "checkoutservice",
+        "all/notlupus": "emailservice",
         "restricted/cpu": "currencyservice",
         "restricted/evidence": "checkoutservice",
-        "restricted/notlupus": "checkoutservice"
+        "restricted/notlupus": "emailservice"
       }
     },
     {
@@ -5110,18 +5110,18 @@
       "ranks": {
         "all/cpu": 2,
         "all/evidence": 2,
-        "all/notlupus": 2,
+        "all/notlupus": 1,
         "restricted/cpu": 1,
         "restricted/evidence": 2,
-        "restricted/notlupus": 2
+        "restricted/notlupus": 1
       },
       "pred": {
         "all/cpu": "carts-db",
         "all/evidence": "orders",
-        "all/notlupus": "orders",
+        "all/notlupus": "user",
         "restricted/cpu": "user",
         "restricted/evidence": "orders",
-        "restricted/notlupus": "orders"
+        "restricted/notlupus": "user"
       }
     },
     {
@@ -5173,10 +5173,10 @@
       "ranks": {
         "all/cpu": 1,
         "all/evidence": 6,
-        "all/notlupus": 6,
+        "all/notlupus": 3,
         "restricted/cpu": 1,
         "restricted/evidence": 3,
-        "restricted/notlupus": 3
+        "restricted/notlupus": 2
       },
       "pred": {
         "all/cpu": "ts-auth-service",
@@ -5194,7 +5194,7 @@
       "ranks": {
         "all/cpu": 1,
         "all/evidence": 11,
-        "all/notlupus": 11,
+        "all/notlupus": 10,
         "restricted/cpu": 1,
         "restricted/evidence": 3,
         "restricted/notlupus": 1
@@ -5202,7 +5202,7 @@
       "pred": {
         "all/cpu": "ts-order-service",
         "all/evidence": "ts-route-service",
-        "all/notlupus": "ts-route-service",
+        "all/notlupus": "ts-train-service",
         "restricted/cpu": "ts-order-service",
         "restricted/evidence": "ts-route-service",
         "restricted/notlupus": "ts-order-service"
@@ -5236,7 +5236,7 @@
       "ranks": {
         "all/cpu": 1,
         "all/evidence": 4,
-        "all/notlupus": 4,
+        "all/notlupus": 1,
         "restricted/cpu": 1,
         "restricted/evidence": 2,
         "restricted/notlupus": 1
@@ -5244,7 +5244,7 @@
       "pred": {
         "all/cpu": "ts-route-service",
         "all/evidence": "ts-train-service",
-        "all/notlupus": "ts-train-service",
+        "all/notlupus": "ts-route-service",
         "restricted/cpu": "ts-route-service",
         "restricted/evidence": "ts-train-service",
         "restricted/notlupus": "ts-route-service"
@@ -5299,7 +5299,7 @@
       "ranks": {
         "all/cpu": 9,
         "all/evidence": 4,
-        "all/notlupus": 4,
+        "all/notlupus": 1,
         "restricted/cpu": 4,
         "restricted/evidence": 2,
         "restricted/notlupus": 1
@@ -5307,7 +5307,7 @@
       "pred": {
         "all/cpu": "ts-auth-service",
         "all/evidence": "ts-auth-service",
-        "all/notlupus": "ts-auth-service",
+        "all/notlupus": "ts-train-service",
         "restricted/cpu": "ts-auth-service",
         "restricted/evidence": "ts-auth-service",
         "restricted/notlupus": "ts-train-service"
@@ -5341,18 +5341,18 @@
       "ranks": {
         "all/cpu": 1,
         "all/evidence": 4,
-        "all/notlupus": 4,
+        "all/notlupus": 1,
         "restricted/cpu": 1,
         "restricted/evidence": 2,
-        "restricted/notlupus": 2
+        "restricted/notlupus": 1
       },
       "pred": {
         "all/cpu": "ts-travel-service",
         "all/evidence": "ts-order-service",
-        "all/notlupus": "ts-order-service",
+        "all/notlupus": "ts-travel-service",
         "restricted/cpu": "ts-travel-service",
         "restricted/evidence": "ts-order-service",
-        "restricted/notlupus": "ts-order-service"
+        "restricted/notlupus": "ts-travel-service"
       }
     }
   ]

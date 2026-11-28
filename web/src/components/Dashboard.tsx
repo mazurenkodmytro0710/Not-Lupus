@@ -3,7 +3,7 @@ import { api } from '../api'
 import type { CaseInfo, EvalBundle, ModeBlock, RunSummary } from '../types'
 
 const pct = (x: number | undefined) => (x === undefined ? '—' : `${(x * 100).toFixed(1)}%`)
-const METHODS = [['cpu', 'Naive (max CPU)'], ['evidence', 'Evidence rule (main)'], ['notlupus', 'Not Lupus']] as const
+const METHODS = [['cpu', 'Naive (max CPU)'], ['nsigma', 'N-Sigma (RCAEval, reimpl.)'], ['baro', 'BARO RobustScorer (reimpl.)'], ['evidence', 'Evidence rule (main)'], ['notlupus', 'Not Lupus']] as const
 
 function AccuracyTable({ block }: { block: ModeBlock }) {
   const faults = Object.keys(block.notlupus.per_fault)
@@ -14,6 +14,7 @@ function AccuracyTable({ block }: { block: ModeBlock }) {
       <tbody>
         {METHODS.map(([k, label]) => {
           const m = block[k]
+          if (!m) return null
           return (
             <tr key={k} className={k === 'notlupus' ? 'row-us' : ''}>
               <td>{label}</td><td><b>{pct(m.overall.top1)}</b></td><td>{pct(m.overall.top3)}</td><td>{m.overall.mrr.toFixed(3)}</td>

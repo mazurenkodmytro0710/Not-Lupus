@@ -42,7 +42,7 @@ export interface Truth { id: string; case_id: string; service: string; fault: st
 export interface Metric { n: number; top1: number; top3: number; mrr: number }
 export interface MethodSummary { overall: Metric; per_system: Record<string, Metric>; per_fault: Record<string, Metric> }
 export interface ModeBlock {
-  cpu: MethodSummary; evidence: MethodSummary; notlupus: MethodSummary; fault_type_accuracy: number
+  cpu: MethodSummary; nsigma: MethodSummary; baro: MethodSummary; evidence: MethodSummary; notlupus: MethodSummary; fault_type_accuracy: number
   anti_bias: { n: number; obvious_suspect_correct: number; accepted: number; accepted_correctly: number; rejected: number; rejected_correctly: number; rejected_and_found_true_cause: number }
 }
 export interface RunSummary { split: string; n_cases: number; summary: { layers: string; modes: { all: ModeBlock; restricted: ModeBlock } } }

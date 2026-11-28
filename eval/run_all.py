@@ -6,6 +6,8 @@
 
 Methods (same features, same candidates):
   cpu       naive baseline: highest mean CPU (src/baseline.py logic)
+  nsigma    N-sigma statistical baseline (RCAEval suite, reimplemented: src/engine/baselines.py)
+  baro      BARO RobustScorer (RCAEval suite, reimplemented; change-point step skipped)
   evidence  frozen evidence rule from main (src/evidence.py + src/scoring.py)
   notlupus  evidence rule + engine layers (src/engine/rank.py, DEFAULT_LAYERS)
 
@@ -33,14 +35,16 @@ sys.path.insert(0, str(ROOT))
 
 from src.candidates import load_root_cause_services  # noqa: E402
 from src.engine.fault_type import infer_fault_type  # noqa: E402
-from src.engine.features import case_features  # noqa: E402
+from src.engine.baselines import rank_services  # noqa: E402
+from src.engine.features import DATA, case_features  # noqa: E402
 from src.engine.investigate import DEFAULT_LAYERS, rank_case  # noqa: E402
 from src.engine.rank import Layers  # noqa: E402
 
 SPLITS = {"dev": ROOT / "eval" / "cases_30.json", "holdout": ROOT / "eval" / "cases_holdout.json"}
 OUT = ROOT / "eval" / "results"
 MODES = ("all", "restricted")
-METHODS = ("cpu", "evidence", "notlupus")
+METHODS = ("cpu", "nsigma", "baro", "evidence", "notlupus")
+BASELINES = ("nsigma", "baro")
 
 
 def load_split(split: str) -> list[dict]:
@@ -89,7 +93,22 @@ def load_features(cases: list[dict], workers: int) -> dict[str, dict]:
         return dict(zip(ids, ex.map(_features, ids)))
 
 
-def evaluate(cases: list[dict], feats: dict, root_causes: set[str], layers: Layers) -> dict:
+def _baseline_orders(args: tuple[str, int, list[str]]) -> dict[str, list[str]]:
+    """Full-service ranking per baseline; candidate filtering happens later (order is preserved)."""
+    case_id, inject_time, services = args
+    import pandas as pd
+    metrics = pd.read_parquet(DATA / case_id / "metrics.parquet")
+    return {b: rank_services(metrics, inject_time, services, b) for b in BASELINES}
+
+
+def load_baselines(cases: list[dict], feats: dict, workers: int) -> dict[str, dict]:
+    ids = [c["case_id"] for c in cases]
+    args = [(i, feats[i]["inject_time"], feats[i]["services"]) for i in ids]
+    with ProcessPoolExecutor(max_workers=workers) as ex:
+        return dict(zip(ids, ex.map(_baseline_orders, args)))
+
+
+def evaluate(cases: list[dict], feats: dict, root_causes: set[str], layers: Layers, bases: dict) -> dict:
     rows = {(m, k): [] for m in MODES for k in METHODS}
     for c in cases:
         f, gt = feats[c["case_id"]], c["ground_truth_service"]
@@ -97,7 +116,10 @@ def evaluate(cases: list[dict], feats: dict, root_causes: set[str], layers: Laye
         for mode in MODES:
             cands = candidates_for(f, mode, root_causes)
             r = rank_case(f, cands, layers)
-            orders = {"cpu": cpu_order(f, cands), "evidence": r["base"], "notlupus": r["order"]}
+            keep = set(cands)
+            orders = {"cpu": cpu_order(f, cands),
+                      **{b: [s for s in bases[c["case_id"]][b] if s in keep] for b in BASELINES},
+                      "evidence": r["base"], "notlupus": r["order"]}
             for k, order in orders.items():
                 row = {**meta, "rank": rank_of(order, gt), "prediction": order[0], "top3": order[:3],
                        "n_candidates": len(order)}
@@ -144,11 +166,11 @@ def print_table(res: dict, title: str) -> None:
               f"anti-bias: {block['anti_bias']}")
 
 
-def run_ab(split: str, cases: list[dict], feats: dict, root_causes: set[str]) -> None:
+def run_ab(split: str, cases: list[dict], feats: dict, root_causes: set[str], bases: dict) -> None:
     ab = []
     for c, v, t, o in itertools.product([False, True], repeat=4):
         layers = Layers(corroborate=c, victim=v, trace_promote=t, onset=o)
-        res = report(evaluate(cases, feats, root_causes, layers), layers)
+        res = report(evaluate(cases, feats, root_causes, layers, bases), layers)
         ab.append({"layers": layers.name(), **{m: res["modes"][m]["notlupus"]["overall"] for m in MODES}})
     print(f"\nA/B on {split} ({len(cases)} cases): notlupus overall per layer set")
     for a in ab:
@@ -166,12 +188,13 @@ def main() -> None:
 
     cases = load_split(args.split)
     feats = load_features(cases, args.workers)
+    bases = load_baselines(cases, feats, args.workers)
     root_causes = load_root_cause_services()
     OUT.mkdir(parents=True, exist_ok=True)
     if args.ab:
-        run_ab(args.split, cases, feats, root_causes)
+        run_ab(args.split, cases, feats, root_causes, bases)
 
-    rows = evaluate(cases, feats, root_causes, DEFAULT_LAYERS)
+    rows = evaluate(cases, feats, root_causes, DEFAULT_LAYERS, bases)
     res = report(rows, DEFAULT_LAYERS)
     print_table(res, f"{args.split} ({len(cases)} cases)")
     out = {"split": args.split, "n_cases": len(cases), "summary": res,
