@@ -139,6 +139,7 @@ def main() -> None:
     ap.add_argument("--workers", type=int, default=1)
     ap.add_argument("--conditions", nargs="*", default=list(ALL_CONDITIONS), choices=list(ALL_CONDITIONS))
     ap.add_argument("--aggregate-only", action="store_true")
+    ap.add_argument("--max-tasks", type=int, default=0, help="run at most N pending tasks, then aggregate (0 = all)")
     args = ap.parse_args()
     cases = load_split(args.split)
     gts = {c["case_id"]: c["ground_truth_service"] for c in cases}
@@ -152,6 +153,8 @@ def main() -> None:
 
     if not args.aggregate_only:
         todo = [t for t in task_list(cases, args.conditions) if t not in done]
+        if args.max_tasks:
+            todo = todo[:args.max_tasks]
         print(f"{len(todo)} tasks to run ({len(done)} already in {ckpt.name})", flush=True)
         jobs = [(cid, cond, lv, gts[cid], root_causes) for cid, cond, lv in todo]
         results = map(run_task, jobs) if args.workers <= 1 else \

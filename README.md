@@ -45,8 +45,10 @@ RE2 root-cause services at all, which is why the restricted prior is not our hea
 - Per fault / per system and anti-bias counts: UI dashboard and `eval/results/holdout.json`.
 - **Fault type is an auxiliary signal only**: 67–69 % on holdout (the signature tree was fitted on 30
   dev cases, where it scores 90–93 % — it overfits). The root-cause ranking does not depend on it.
-- Robustness, mild and severe corruption: `eval/results/noise_dev.json`, `eval/results/noise_holdout.json`
-  (see docs/PROGRESS.md).
+- Robustness on holdout (top-1, all services; `eval/results/noise_holdout.json`): clean 90.4 %; every symmetric
+  corruption up to the severe level 90.0–91.6 %; incident start ±240 s 88.7 %; planted false lead 89.5 % (mild,
+  decoy blamed 4.2 %) and **73.2 % (severe, decoy blamed 23.0 %)** — the only place where accuracy clearly drops.
+  The rule from `main` under the same false leads: 56.1 % / 18.8 %.
 
 ## Run it
 

@@ -268,3 +268,27 @@ Frozen engine, no tuning, 90 cases (code-level faults f1–f5, same 3 systems; t
 ## Fault type → auxiliary (done)
 UI: "likely fault type · AUXILIARY · 67–69 % on holdout" tag with tooltip, removed from the evidence-chain
 "cause" box, dashboard tile dashed and labelled "auxiliary; rule fitted on dev, overfits". PITCH/README updated.
+
+## Holdout robustness (done) — `eval/results/noise_holdout.json`
+The first unattended attempt (background, `--workers 1`) was killed again by the OS memory guard after 433 of
+3,346 tasks (free RAM ~1 GB of 7.7 GB; the rest is used by other apps on this machine, not by leftovers of mine).
+Then, per the instruction "run per noise type and merge": `--max-tasks` + `scripts/noise_chunks.sh` (checks free
+RAM before each chunk, stops below 0.8 GB), run in the FOREGROUND in chunks of 60–400 tasks, resuming from the
+JSONL checkpoint. Free RAM stayed 1.0–1.3 GB; all 3,346 tasks finished. Slowest part: inject_jitter on Train
+Ticket (full Drain3 + trace recompute, ~30 s per case).
+
+| top-1, all services | naive | main's rule | **Not Lupus** |
+|---|---|---|---|
+| clean | 48.1 | 79.5 | **90.4** |
+| missing values 20 % / 60 % | 47.7 / 47.7 | 79.5 / 79.5 | **90.0 / 90.0** |
+| logs + traces lost | 48.1 | 90.0 | **90.0** |
+| noise 0.5σ / 3σ | 48.1 / 48.1 | 79.5 / 81.2 | **90.4 / 91.2** |
+| spikes 0.5 % / 5 % | 47.7 / 47.7 | 79.5 / 80.8 | **90.4 / 91.6** |
+| delayed 30 s / 120 s | 47.7 / 47.7 | 79.1 / 78.2 | **90.4 / 90.4** |
+| start time ±60 s / ±240 s | 48.1 / 48.1 | 80.3 / **69.0** | **92.5 / 88.7** |
+| red herring mild (decoy blamed) | 46.4 (14.2) | 56.1 (39.3) | **89.5 (4.2)** |
+| red herring severe (decoy blamed) | 27.6 (41.0) | 18.8 (78.7) | **73.2 (23.0)** |
+Restricted mode follows the same pattern (93.7 clean; 92.5 / 74.1 under mild / severe red herring).
+**Where accuracy starts to fall:** only under a strong asymmetric false lead (−17 pts) and slightly under a
+4-minute start-time error (−1.7 pts). Note that "logs + traces lost" helps main's rule (79.5 → 90.0): its
+false leads come from logs — the same effect layer C removes.

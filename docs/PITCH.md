@@ -27,13 +27,17 @@ Small print on the slide: top-3 94.1 %, MRR 0.931. Our team's first rule: 79.5 %
 
 A fake 2-minute CPU burst + 300 fake `ERROR connection refused` lines on an innocent service:
 
-| fooled by the decoy (dev-30) | our first rule | **Not Lupus** |
+| how often the decoy is blamed | our first rule | **Not Lupus** |
 |---|---|---|
-| mild false lead | 30.0 % | **6.7 %** |
-| severe false lead (6 min, 20× CPU, 3 000 lines) | 66.7 % | **26.7 %** |
+| mild false lead, dev-30 | 30.0 % | **6.7 %** |
+| mild false lead, holdout-239 | 39.3 % | **4.2 %** |
+| severe false lead (6 min, 20× CPU, 3 000 lines), holdout-239 | 78.7 % | **23.0 %** |
 
+Accuracy under the mild false lead (holdout): 56.1 % → **89.5 %**; under the severe one: 18.8 % → **73.2 %**.
 Why: **logs may corroborate a metric signal but cannot accuse on their own** (layer C).
-Holdout robustness table: see the dashboard / `eval/results/noise_holdout.json` (filled from the run).
+Everything else we tried barely moves it (holdout, all services, top-1, clean 90.4 %): 60 % missing cells
+90.0 %, 3σ noise 91.2 %, 5 % spikes 91.6 %, 60 % of services 2 min late 90.4 %, no logs and no traces at all
+90.0 %, incident start off by 4 minutes 88.7 % (our first rule: 69.0 %).
 
 ## Slide 4 — does it generalise? RE3, never seen (accuracy)
 
@@ -91,8 +95,8 @@ the headline uses *all services*. On RE3 the prior is plainly broken: in 21 of 9
 not in the list. We report the restricted numbers (holdout 93.7 %) only for comparability.
 
 **"You get inject_time — isn't that cheating?"** It is the RCAEval protocol: RCA starts after an alert, so
-the incident start is known. With the start off by ±60 s and even ±240 s (a third of the window), dev
-accuracy does not drop (holdout: see the dashboard).
+the incident start is known. With the start off by ±60 s holdout accuracy is 92.5 %, by ±240 s (a third of
+the window) 88.7 % — a 1.7-point drop (our first rule: 79.5 → 69.0 %).
 
 **"Why doesn't an LLM decide?"** A model can invent evidence and its confidence is not calibrated. Ranking
 and confidence are deterministic formulas over measured data; every sentence cites evidence ids that exist
@@ -100,8 +104,9 @@ and confidence are deterministic formulas over measured data; every sentence cit
 
 **"How robust is it really?"** Symmetric corruption — 60 % missing cells, 3σ noise, 5 % spikes, 60 % of
 services 2 minutes late, start time off by 4 minutes — does not move accuracy, because evidence is a ratio
-of 12-minute window means and zero-mean corruption cancels. What does hurt are **asymmetric false signals**:
-a severe planted false lead fools Not Lupus 26.7 % of the time (dev) vs 66.7 % for a rule without layer C.
+of 12-minute window means and zero-mean corruption cancels (holdout: 90.0–91.6 % vs 90.4 % clean). What does
+hurt are **asymmetric false signals**: a severe planted false lead fools Not Lupus 23.0 % of the time on holdout
+(accuracy 73.2 %) vs 78.7 % for a rule without layer C. That is where accuracy starts to fall.
 
 **"Your BARO number looks low."** We checked our reimplementation column-by-column against RCAEval's code
 (0 difference on 8,620 columns). BARO metric-only blames idle databases: their disk I/O has zero spread
