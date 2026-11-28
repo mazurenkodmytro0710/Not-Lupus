@@ -92,7 +92,7 @@ def main() -> None:
 
     out = ROOT / "eval" / "results" / f"noise_{args.split}.json"
     out.write_text(json.dumps({"split": args.split, "n_cases": len(cases), "layers": DEFAULT_LAYERS.name(),
-                               "table": table, "rows": rows}, indent=2) + "\n")
+                               "table": table, "rows": rows}, indent=2) + "\n", encoding="utf-8")
     print(f"Wrote {out.relative_to(ROOT)}")
 
 

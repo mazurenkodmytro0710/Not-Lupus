@@ -21,7 +21,7 @@ def _one(case_id: str) -> str:
 if __name__ == "__main__":
     split = sys.argv[1] if len(sys.argv) > 1 else "holdout"
     name = {"dev": "cases_30.json", "holdout": "cases_holdout.json"}[split]
-    ids = [c["case_id"] for c in json.loads((ROOT / "eval" / name).read_text())]
+    ids = [c["case_id"] for c in json.loads((ROOT / "eval" / name).read_text(encoding="utf-8"))]
     with ProcessPoolExecutor(max_workers=6) as ex:
         for i, _ in enumerate(ex.map(_one, ids), 1):
             if i % 20 == 0:

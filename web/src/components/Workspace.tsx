@@ -65,7 +65,7 @@ export function Workspace({ c, mode }: { c: CaseInfo; mode: string }) {
       {stage >= 1 && (
         <section className="panel incident">
           <h3>1 · Incident</h3>
-          <p>{inv.incident.detected ? `${inv.incident.deviating_services.length}+ services deviate from their own pre-incident baseline: ` : 'No strong deviation detected. '}
+          <p>{inv.incident.detected ? `${inv.incident.n_deviating} of ${inv.incident.n_candidates} services deviate strongly from their own pre-incident baseline (top 10 shown): ` : 'No strong deviation detected. '}
             <span className="muted">{inv.incident.deviating_services.join(', ')}</span></p>
         </section>
       )}

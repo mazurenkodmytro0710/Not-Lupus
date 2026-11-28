@@ -55,7 +55,7 @@ function NoiseBlock({ bundle }: { bundle: EvalBundle }) {
   const keys = ['all/cpu', 'all/evidence', 'all/notlupus', 'restricted/cpu', 'restricted/evidence', 'restricted/notlupus']
   return (
     <section className="panel">
-      <h3>Robustness under controlled corruption <span className="muted small">— {n.split}, {n.n_cases} cases, top-1</span></h3>
+      <h3>Robustness under controlled corruption <span className="muted small">— {n.split}, {n.n_cases} cases, top-1, engine layers {n.layers}</span></h3>
       <table className="tbl">
         <thead><tr><th>condition</th>{keys.map((k) => <th key={k}>{k.replace('notlupus', 'Not Lupus')}</th>)}</tr></thead>
         <tbody>

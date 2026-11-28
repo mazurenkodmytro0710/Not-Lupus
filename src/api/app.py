@@ -63,10 +63,10 @@ def opaque_id(case_id: str) -> str:
 
 @lru_cache(maxsize=1)
 def _registry() -> dict[str, dict]:
-    demo = {d["case_id"]: d for d in (json.loads(DEMO.read_text()) if DEMO.exists() else [])}
+    demo = {d["case_id"]: d for d in (json.loads(DEMO.read_text(encoding="utf-8")) if DEMO.exists() else [])}
     reg = {}
     for split, name in (("dev", "cases_30.json"), ("holdout", "cases_holdout.json")):
-        for c in json.loads((EVAL / name).read_text()):
+        for c in json.loads((EVAL / name).read_text(encoding="utf-8")):
             oid = opaque_id(c["case_id"])
             reg[oid] = {**c, "split": split, "id": oid, "demo": demo.get(c["case_id"])}
     return reg
@@ -121,7 +121,8 @@ def cases() -> list[dict]:
             "demo": bool(c["demo"]),
             "title": c["demo"]["title"] if c["demo"] else f"{SYSTEM_NAMES[c['system']]} incident {oid}"}
            for oid, c in _registry().items()]
-    return sorted(out, key=lambda x: (not x["demo"], x["system"], x["id"]))
+    order = {oid: (c["demo"] or {}).get("order", 99) for oid, c in _registry().items()}
+    return sorted(out, key=lambda x: (not x["demo"], order[x["id"]], x["system"], x["id"]))
 
 
 @app.get("/api/investigate/{oid}")
@@ -162,7 +163,7 @@ def eval_results() -> dict:
     for name in RESULT_FILES:
         path = EVAL / "results" / f"{name}.json"
         if path.exists():
-            d = json.loads(path.read_text())
+            d = json.loads(path.read_text(encoding="utf-8"))
             out[name] = d if isinstance(d, list) else {k: v for k, v in d.items() if k not in ("cases", "rows")}
     return out
 

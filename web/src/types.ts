@@ -21,7 +21,7 @@ export interface Investigation {
   case_id: string; mode: 'all' | 'restricted'; layers: string; red_herring: string | null
   window: { start: number; inject_time: number; end: number }
   sources: { metrics: boolean; logs: boolean; traces: boolean }
-  incident: { detected: boolean; deviating_services: string[]; n_candidates: number }
+  incident: { detected: boolean; deviating_services: string[]; n_deviating: number; n_candidates: number }
   obvious_suspect: { service: string; basis: string; verdict: 'accepted' | 'rejected'; evidence: string[] }
   hypotheses: Hypothesis[]
   ranking: string[]; base_ranking: string[]

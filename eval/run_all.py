@@ -44,7 +44,7 @@ METHODS = ("cpu", "evidence", "notlupus")
 
 
 def load_split(split: str) -> list[dict]:
-    return json.loads(SPLITS[split].read_text())
+    return json.loads(SPLITS[split].read_text(encoding="utf-8"))
 
 
 def candidates_for(f: dict, mode: str, root_causes: set[str]) -> list[str]:
@@ -154,7 +154,7 @@ def run_ab(split: str, cases: list[dict], feats: dict, root_causes: set[str]) ->
     for a in ab:
         print(f"  {a['layers']:<8} " + "  ".join(
             f"{m}: top1 {a[m]['top1']:.1%} top3 {a[m]['top3']:.1%} MRR {a[m]['mrr']:.3f}" for m in MODES))
-    (OUT / f"{split}_ab.json").write_text(json.dumps(ab, indent=2) + "\n")
+    (OUT / f"{split}_ab.json").write_text(json.dumps(ab, indent=2) + "\n", encoding="utf-8")
 
 
 def main() -> None:
@@ -176,7 +176,7 @@ def main() -> None:
     print_table(res, f"{args.split} ({len(cases)} cases)")
     out = {"split": args.split, "n_cases": len(cases), "summary": res,
            "cases": {f"{m}/{k}": rows[(m, k)] for m in MODES for k in METHODS}}
-    (OUT / f"{args.split}.json").write_text(json.dumps(out, indent=2, default=str) + "\n")
+    (OUT / f"{args.split}.json").write_text(json.dumps(out, indent=2, default=str) + "\n", encoding="utf-8")
     print(f"Wrote {(OUT / f'{args.split}.json').relative_to(ROOT)}")
 
 

@@ -27,13 +27,13 @@ def get(client: TestClient, url: str) -> dict:
 
 
 def write(name: str, obj) -> None:
-    (OUT / name).write_text(json.dumps(obj, separators=(",", ":")))
+    (OUT / name).write_text(json.dumps(obj, separators=(",", ":")), encoding="utf-8")
 
 
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     client = TestClient(app)
-    demo = json.loads((ROOT / "eval" / "demo_cases.json").read_text())
+    demo = json.loads((ROOT / "eval" / "demo_cases.json").read_text(encoding="utf-8"))
     demo_ids = {opaque_id(d["case_id"]) for d in demo}
     write("cases.json", [c for c in get(client, "/api/cases") if c["id"] in demo_ids])
     write("eval.json", get(client, "/api/eval"))

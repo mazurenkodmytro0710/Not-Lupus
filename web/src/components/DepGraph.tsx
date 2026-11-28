@@ -61,7 +61,7 @@ export function DepGraph({ inv, onlyDegradedContext = false }: { inv: Investigat
     <section className="panel">
       <h3>Service dependency graph <span className="muted small">— caller → callee from traces; red animated = calls got slower after the incident start</span></h3>
       <div className="graph-box">
-        <ReactFlow nodes={nodes} edges={edges} fitView nodesDraggable proOptions={{ hideAttribution: true }} minZoom={0.2}>
+        <ReactFlow nodes={nodes} edges={edges} fitView nodesDraggable minZoom={0.2}>
           <Background color="#1f2638" gap={22} />
           <Controls showInteractive={false} />
         </ReactFlow>
