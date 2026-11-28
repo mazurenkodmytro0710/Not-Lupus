@@ -1,23 +1,56 @@
 {
   "summary": {
+    "method": "cpu",
     "n_cases": 30,
-    "top1": 0.5333333333333333,
-    "top3": 0.7666666666666667,
+    "top1": 0.5666666666666667,
+    "top3": 0.9,
     "per_system": {
       "ob": {
         "n": 10,
         "top1": 0.2,
-        "top3": 0.8
+        "top3": 0.9
       },
       "ss": {
         "n": 10,
-        "top1": 0.6,
-        "top3": 0.7
+        "top1": 0.7,
+        "top3": 0.9
       },
       "tt": {
         "n": 10,
         "top1": 0.8,
+        "top3": 0.9
+      }
+    },
+    "per_fault": {
+      "cpu": {
+        "n": 5,
+        "top1": 0.6,
+        "top3": 1.0
+      },
+      "delay": {
+        "n": 5,
+        "top1": 0.0,
+        "top3": 0.6
+      },
+      "disk": {
+        "n": 5,
+        "top1": 0.8,
+        "top3": 1.0
+      },
+      "loss": {
+        "n": 5,
+        "top1": 0.4,
         "top3": 0.8
+      },
+      "mem": {
+        "n": 5,
+        "top1": 0.8,
+        "top3": 1.0
+      },
+      "socket": {
+        "n": 5,
+        "top1": 0.8,
+        "top3": 1.0
       }
     }
   },
@@ -31,10 +64,10 @@
       "top3": [
         "currencyservice",
         "checkoutservice",
-        "frontend"
+        "productcatalogservice"
       ],
       "ground_truth_rank": 2,
-      "n_candidates": 11
+      "n_candidates": 5
     },
     {
       "case_id": "re2ob_checkoutservice_delay_2",
@@ -44,11 +77,11 @@
       "prediction": "currencyservice",
       "top3": [
         "currencyservice",
-        "frontend",
-        "productcatalogservice"
+        "productcatalogservice",
+        "recommendationservice"
       ],
-      "ground_truth_rank": 8,
-      "n_candidates": 11
+      "ground_truth_rank": 4,
+      "n_candidates": 5
     },
     {
       "case_id": "re2ob_currencyservice_disk_3",
@@ -58,11 +91,11 @@
       "prediction": "currencyservice",
       "top3": [
         "currencyservice",
-        "frontend",
-        "productcatalogservice"
+        "productcatalogservice",
+        "recommendationservice"
       ],
       "ground_truth_rank": 1,
-      "n_candidates": 11
+      "n_candidates": 5
     },
     {
       "case_id": "re2ob_currencyservice_loss_1",
@@ -72,11 +105,11 @@
       "prediction": "currencyservice",
       "top3": [
         "currencyservice",
-        "frontend",
-        "productcatalogservice"
+        "productcatalogservice",
+        "recommendationservice"
       ],
       "ground_truth_rank": 1,
-      "n_candidates": 11
+      "n_candidates": 5
     },
     {
       "case_id": "re2ob_emailservice_mem_2",
@@ -87,10 +120,10 @@
       "top3": [
         "currencyservice",
         "emailservice",
-        "frontend"
+        "productcatalogservice"
       ],
       "ground_truth_rank": 2,
-      "n_candidates": 11
+      "n_candidates": 5
     },
     {
       "case_id": "re2ob_emailservice_socket_3",
@@ -100,11 +133,11 @@
       "prediction": "currencyservice",
       "top3": [
         "currencyservice",
-        "frontend",
-        "productcatalogservice"
+        "productcatalogservice",
+        "emailservice"
       ],
-      "ground_truth_rank": 4,
-      "n_candidates": 11
+      "ground_truth_rank": 3,
+      "n_candidates": 5
     },
     {
       "case_id": "re2ob_productcatalogservice_cpu_1",
@@ -115,10 +148,10 @@
       "top3": [
         "currencyservice",
         "productcatalogservice",
-        "frontend"
+        "recommendationservice"
       ],
       "ground_truth_rank": 2,
-      "n_candidates": 11
+      "n_candidates": 5
     },
     {
       "case_id": "re2ob_productcatalogservice_delay_2",
@@ -128,11 +161,11 @@
       "prediction": "currencyservice",
       "top3": [
         "currencyservice",
-        "frontend",
-        "productcatalogservice"
+        "productcatalogservice",
+        "recommendationservice"
       ],
-      "ground_truth_rank": 3,
-      "n_candidates": 11
+      "ground_truth_rank": 2,
+      "n_candidates": 5
     },
     {
       "case_id": "re2ob_recommendationservice_disk_3",
@@ -143,10 +176,10 @@
       "top3": [
         "currencyservice",
         "recommendationservice",
-        "frontend"
+        "productcatalogservice"
       ],
       "ground_truth_rank": 2,
-      "n_candidates": 11
+      "n_candidates": 5
     },
     {
       "case_id": "re2ob_recommendationservice_loss_1",
@@ -156,11 +189,11 @@
       "prediction": "currencyservice",
       "top3": [
         "currencyservice",
-        "frontend",
-        "recommendationservice"
+        "recommendationservice",
+        "productcatalogservice"
       ],
-      "ground_truth_rank": 3,
-      "n_candidates": 11
+      "ground_truth_rank": 2,
+      "n_candidates": 5
     },
     {
       "case_id": "re2ss_carts_mem_2",
@@ -170,11 +203,11 @@
       "prediction": "carts",
       "top3": [
         "carts",
-        "carts-db",
-        "front-end"
+        "orders",
+        "user"
       ],
       "ground_truth_rank": 1,
-      "n_candidates": 15
+      "n_candidates": 5
     },
     {
       "case_id": "re2ss_carts_socket_3",
@@ -184,11 +217,11 @@
       "prediction": "carts",
       "top3": [
         "carts",
-        "carts-db",
-        "front-end"
+        "orders",
+        "user"
       ],
       "ground_truth_rank": 1,
-      "n_candidates": 15
+      "n_candidates": 5
     },
     {
       "case_id": "re2ss_catalogue_cpu_1",
@@ -198,25 +231,25 @@
       "prediction": "catalogue",
       "top3": [
         "catalogue",
-        "carts-db",
-        "front-end"
+        "carts",
+        "orders"
       ],
       "ground_truth_rank": 1,
-      "n_candidates": 15
+      "n_candidates": 5
     },
     {
       "case_id": "re2ss_catalogue_delay_2",
       "system": "ss",
       "fault": "delay",
       "ground_truth_service": "catalogue",
-      "prediction": "carts-db",
+      "prediction": "orders",
       "top3": [
-        "carts-db",
-        "front-end",
-        "orders"
+        "orders",
+        "carts",
+        "user"
       ],
-      "ground_truth_rank": 8,
-      "n_candidates": 15
+      "ground_truth_rank": 4,
+      "n_candidates": 5
     },
     {
       "case_id": "re2ss_orders_disk_3",
@@ -226,25 +259,25 @@
       "prediction": "orders",
       "top3": [
         "orders",
-        "front-end",
-        "carts-db"
+        "carts",
+        "user"
       ],
       "ground_truth_rank": 1,
-      "n_candidates": 15
+      "n_candidates": 5
     },
     {
       "case_id": "re2ss_orders_loss_1",
       "system": "ss",
       "fault": "loss",
       "ground_truth_service": "orders",
-      "prediction": "carts-db",
+      "prediction": "carts",
       "top3": [
-        "carts-db",
-        "front-end",
-        "carts"
+        "carts",
+        "orders",
+        "user"
       ],
-      "ground_truth_rank": 4,
-      "n_candidates": 15
+      "ground_truth_rank": 2,
+      "n_candidates": 5
     },
     {
       "case_id": "re2ss_payment_mem_2",
@@ -254,11 +287,11 @@
       "prediction": "payment",
       "top3": [
         "payment",
-        "carts-db",
-        "front-end"
+        "orders",
+        "carts"
       ],
       "ground_truth_rank": 1,
-      "n_candidates": 15
+      "n_candidates": 5
     },
     {
       "case_id": "re2ss_payment_socket_3",
@@ -268,39 +301,39 @@
       "prediction": "payment",
       "top3": [
         "payment",
-        "carts-db",
-        "front-end"
+        "carts",
+        "orders"
       ],
       "ground_truth_rank": 1,
-      "n_candidates": 15
+      "n_candidates": 5
     },
     {
       "case_id": "re2ss_user_cpu_1",
       "system": "ss",
       "fault": "cpu",
       "ground_truth_service": "user",
-      "prediction": "carts-db",
+      "prediction": "user",
       "top3": [
-        "carts-db",
         "user",
-        "front-end"
+        "carts",
+        "orders"
       ],
-      "ground_truth_rank": 2,
-      "n_candidates": 15
+      "ground_truth_rank": 1,
+      "n_candidates": 5
     },
     {
       "case_id": "re2ss_user_delay_2",
       "system": "ss",
       "fault": "delay",
       "ground_truth_service": "user",
-      "prediction": "front-end",
+      "prediction": "carts",
       "top3": [
-        "front-end",
-        "carts-db",
-        "carts"
+        "carts",
+        "orders",
+        "user"
       ],
-      "ground_truth_rank": 6,
-      "n_candidates": 15
+      "ground_truth_rank": 3,
+      "n_candidates": 5
     },
     {
       "case_id": "re2tt_ts-auth-service_disk_3",
@@ -310,11 +343,11 @@
       "prediction": "ts-auth-service",
       "top3": [
         "ts-auth-service",
-        "ts-station-service",
-        "ts-basic-service"
+        "ts-route-service",
+        "ts-train-service"
       ],
       "ground_truth_rank": 1,
-      "n_candidates": 68
+      "n_candidates": 5
     },
     {
       "case_id": "re2tt_ts-auth-service_loss_1",
@@ -324,11 +357,11 @@
       "prediction": "ts-auth-service",
       "top3": [
         "ts-auth-service",
-        "ts-station-service",
-        "ts-basic-service"
+        "ts-route-service",
+        "ts-train-service"
       ],
       "ground_truth_rank": 1,
-      "n_candidates": 68
+      "n_candidates": 5
     },
     {
       "case_id": "re2tt_ts-order-service_mem_2",
@@ -339,10 +372,10 @@
       "top3": [
         "ts-order-service",
         "ts-auth-service",
-        "ts-travel2-service"
+        "ts-travel-service"
       ],
       "ground_truth_rank": 1,
-      "n_candidates": 68
+      "n_candidates": 5
     },
     {
       "case_id": "re2tt_ts-order-service_socket_3",
@@ -353,10 +386,10 @@
       "top3": [
         "ts-order-service",
         "ts-auth-service",
-        "ts-station-service"
+        "ts-route-service"
       ],
       "ground_truth_rank": 1,
-      "n_candidates": 68
+      "n_candidates": 5
     },
     {
       "case_id": "re2tt_ts-route-service_cpu_1",
@@ -367,10 +400,10 @@
       "top3": [
         "ts-route-service",
         "ts-auth-service",
-        "ts-station-service"
+        "ts-train-service"
       ],
       "ground_truth_rank": 1,
-      "n_candidates": 68
+      "n_candidates": 5
     },
     {
       "case_id": "re2tt_ts-route-service_delay_2",
@@ -380,11 +413,11 @@
       "prediction": "ts-auth-service",
       "top3": [
         "ts-auth-service",
-        "ts-station-service",
-        "ts-basic-service"
+        "ts-route-service",
+        "ts-train-service"
       ],
-      "ground_truth_rank": 6,
-      "n_candidates": 68
+      "ground_truth_rank": 2,
+      "n_candidates": 5
     },
     {
       "case_id": "re2tt_ts-train-service_disk_3",
@@ -395,10 +428,10 @@
       "top3": [
         "ts-train-service",
         "ts-auth-service",
-        "ts-station-service"
+        "ts-route-service"
       ],
       "ground_truth_rank": 1,
-      "n_candidates": 68
+      "n_candidates": 5
     },
     {
       "case_id": "re2tt_ts-train-service_loss_1",
@@ -408,11 +441,11 @@
       "prediction": "ts-auth-service",
       "top3": [
         "ts-auth-service",
-        "ts-station-service",
-        "ts-basic-service"
+        "ts-route-service",
+        "ts-travel-service"
       ],
-      "ground_truth_rank": 9,
-      "n_candidates": 68
+      "ground_truth_rank": 4,
+      "n_candidates": 5
     },
     {
       "case_id": "re2tt_ts-travel-service_mem_2",
@@ -423,10 +456,10 @@
       "top3": [
         "ts-travel-service",
         "ts-auth-service",
-        "ts-station-service"
+        "ts-route-service"
       ],
       "ground_truth_rank": 1,
-      "n_candidates": 68
+      "n_candidates": 5
     },
     {
       "case_id": "re2tt_ts-travel-service_socket_3",
@@ -437,10 +470,10 @@
       "top3": [
         "ts-travel-service",
         "ts-auth-service",
-        "ts-station-service"
+        "ts-route-service"
       ],
       "ground_truth_rank": 1,
-      "n_candidates": 68
+      "n_candidates": 5
     }
   ]
 }

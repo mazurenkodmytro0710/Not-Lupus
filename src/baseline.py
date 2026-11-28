@@ -10,18 +10,25 @@ Ranking rule:
   last (after every service with a score).
 - Sort by score descending; ties are broken by service name ascending, so the
   ranking is deterministic.
+- Optional candidate restriction: if `candidates` is given, only `<service>_cpu`
+  columns whose service is in `candidates` are ranked (see src/candidates.py,
+  which derives the 15 RE2 root-cause services from data/cases.parquet).
 """
 
 from __future__ import annotations
+
+from collections.abc import Collection
 
 import pandas as pd
 
 CPU_SUFFIX = "_cpu"
 
 
-def rank_services_by_cpu(metrics: pd.DataFrame) -> list[str]:
+def rank_services_by_cpu(metrics: pd.DataFrame, candidates: Collection[str] | None = None) -> list[str]:
     """Return service names ordered from most to least suspicious."""
     cpu_cols = [c for c in metrics.columns if c.endswith(CPU_SUFFIX)]
+    if candidates is not None:
+        cpu_cols = [c for c in cpu_cols if c[: -len(CPU_SUFFIX)] in candidates]
     means = metrics[cpu_cols].mean(skipna=True)
     scores = pd.DataFrame({
         "service": [c[: -len(CPU_SUFFIX)] for c in cpu_cols],

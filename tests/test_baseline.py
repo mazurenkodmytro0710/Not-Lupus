@@ -26,3 +26,8 @@ def test_no_cpu_columns():
     metrics = pd.DataFrame({"time": [1, 2], "a_mem": [1.0, 2.0]})
     assert rank_services_by_cpu(metrics) == []
     assert predict(metrics) is None
+
+
+def test_candidate_restriction():
+    metrics = pd.DataFrame({"time": [1, 2], "redis_cpu": [9.0, 9.0], "a_cpu": [1.0, 1.0], "b_cpu": [2.0, 2.0]})
+    assert rank_services_by_cpu(metrics, candidates={"a", "b"}) == ["b", "a"]

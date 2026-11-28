@@ -1,0 +1,2015 @@
+{
+  "summary": {
+    "method": "evidence",
+    "n_cases": 30,
+    "top1": 0.9,
+    "top3": 1.0,
+    "per_system": {
+      "ob": {
+        "n": 10,
+        "top1": 0.9,
+        "top3": 1.0
+      },
+      "ss": {
+        "n": 10,
+        "top1": 1.0,
+        "top3": 1.0
+      },
+      "tt": {
+        "n": 10,
+        "top1": 0.8,
+        "top3": 1.0
+      }
+    },
+    "per_fault": {
+      "cpu": {
+        "n": 5,
+        "top1": 1.0,
+        "top3": 1.0
+      },
+      "delay": {
+        "n": 5,
+        "top1": 0.8,
+        "top3": 1.0
+      },
+      "disk": {
+        "n": 5,
+        "top1": 1.0,
+        "top3": 1.0
+      },
+      "loss": {
+        "n": 5,
+        "top1": 0.8,
+        "top3": 1.0
+      },
+      "mem": {
+        "n": 5,
+        "top1": 0.8,
+        "top3": 1.0
+      },
+      "socket": {
+        "n": 5,
+        "top1": 1.0,
+        "top3": 1.0
+      }
+    }
+  },
+  "cases": [
+    {
+      "case_id": "re2ob_checkoutservice_cpu_1",
+      "system": "ob",
+      "fault": "cpu",
+      "ground_truth_service": "checkoutservice",
+      "prediction": "checkoutservice",
+      "top3": [
+        "checkoutservice",
+        "recommendationservice",
+        "emailservice"
+      ],
+      "ground_truth_rank": 1,
+      "n_candidates": 5,
+      "scores": {
+        "checkoutservice": {
+          "score": 41.64906252917331,
+          "metric_score": 41.64906252917331,
+          "log_score": 0.009009009009009009,
+          "top_signal": "metric:cpu"
+        },
+        "recommendationservice": {
+          "score": 7.7272727272727275,
+          "metric_score": 0.0003013353064111954,
+          "log_score": 7.7272727272727275,
+          "top_signal": "log:[Recv ListRecommendations] <*> <*> <*> 'LS4PSXUNUM', '<NUM>VCHSJNUP']"
+        },
+        "emailservice": {
+          "score": 0.032986242889250256,
+          "metric_score": 0.032986242889250256,
+          "log_score": 0.009009009009009009,
+          "top_signal": "metric:cpu"
+        },
+        "currencyservice": {
+          "score": 0.01168028793801082,
+          "metric_score": 0.01168028793801082,
+          "log_score": 0.0,
+          "top_signal": "metric:socket"
+        },
+        "productcatalogservice": {
+          "score": 0.0009650491832427283,
+          "metric_score": 0.0009650491832427283,
+          "log_score": 0.0,
+          "top_signal": "metric:cpu"
+        }
+      },
+      "missing_metrics": {
+        "checkoutservice": [
+          "error",
+          "diskio"
+        ],
+        "currencyservice": [
+          "diskio"
+        ],
+        "emailservice": [
+          "error"
+        ],
+        "productcatalogservice": [
+          "diskio"
+        ],
+        "recommendationservice": [
+          "error"
+        ]
+      },
+      "no_logs": [
+        "productcatalogservice"
+      ]
+    },
+    {
+      "case_id": "re2ob_checkoutservice_delay_2",
+      "system": "ob",
+      "fault": "delay",
+      "ground_truth_service": "checkoutservice",
+      "prediction": "emailservice",
+      "top3": [
+        "emailservice",
+        "checkoutservice",
+        "recommendationservice"
+      ],
+      "ground_truth_rank": 2,
+      "n_candidates": 5,
+      "scores": {
+        "emailservice": {
+          "score": 44.30342372987577,
+          "metric_score": 44.30342372987577,
+          "log_score": 0.0,
+          "top_signal": "metric:latency-90"
+        },
+        "checkoutservice": {
+          "score": 20.914198850919167,
+          "metric_score": 20.914198850919167,
+          "log_score": 0.0,
+          "top_signal": "metric:latency-50"
+        },
+        "recommendationservice": {
+          "score": 0.5714285714285714,
+          "metric_score": 0.0010506723746436018,
+          "log_score": 0.5714285714285714,
+          "top_signal": "log:[Recv ListRecommendations] <*> <*>"
+        },
+        "currencyservice": {
+          "score": 0.09530506992533785,
+          "metric_score": 0.09530506992533785,
+          "log_score": 0.0,
+          "top_signal": "metric:latency-90"
+        },
+        "productcatalogservice": {
+          "score": 0.044140619869171956,
+          "metric_score": 0.044140619869171956,
+          "log_score": 0.0,
+          "top_signal": "metric:latency-50"
+        }
+      },
+      "missing_metrics": {
+        "checkoutservice": [
+          "error",
+          "diskio"
+        ],
+        "currencyservice": [
+          "error"
+        ],
+        "emailservice": [
+          "error"
+        ],
+        "productcatalogservice": [
+          "error"
+        ],
+        "recommendationservice": [
+          "error"
+        ]
+      },
+      "no_logs": [
+        "productcatalogservice"
+      ]
+    },
+    {
+      "case_id": "re2ob_currencyservice_disk_3",
+      "system": "ob",
+      "fault": "disk",
+      "ground_truth_service": "currencyservice",
+      "prediction": "currencyservice",
+      "top3": [
+        "currencyservice",
+        "checkoutservice",
+        "recommendationservice"
+      ],
+      "ground_truth_rank": 1,
+      "n_candidates": 5,
+      "scores": {
+        "currencyservice": {
+          "score": 10642447.790645683,
+          "metric_score": 10642447.790645683,
+          "log_score": 0.0,
+          "top_signal": "metric:diskio"
+        },
+        "checkoutservice": {
+          "score": 2.00915257015916,
+          "metric_score": 2.00915257015916,
+          "log_score": 0.0,
+          "top_signal": "metric:latency-90"
+        },
+        "recommendationservice": {
+          "score": 1.4,
+          "metric_score": 0.05241109811574671,
+          "log_score": 1.4,
+          "top_signal": "log:[Recv ListRecommendations] product_ids=['L9ECAV7KIM', <*> <*> <*>"
+        },
+        "productcatalogservice": {
+          "score": 0.05875499663093381,
+          "metric_score": 0.05875499663093381,
+          "log_score": 0.0,
+          "top_signal": "metric:latency-50"
+        },
+        "emailservice": {
+          "score": 0.0034546290782238244,
+          "metric_score": 0.0034546290782238244,
+          "log_score": 0.0,
+          "top_signal": "metric:latency-90"
+        }
+      },
+      "missing_metrics": {
+        "checkoutservice": [
+          "error",
+          "diskio"
+        ],
+        "currencyservice": [
+          "error"
+        ],
+        "emailservice": [
+          "error"
+        ],
+        "productcatalogservice": [
+          "error"
+        ],
+        "recommendationservice": [
+          "error"
+        ]
+      },
+      "no_logs": [
+        "productcatalogservice"
+      ]
+    },
+    {
+      "case_id": "re2ob_currencyservice_loss_1",
+      "system": "ob",
+      "fault": "loss",
+      "ground_truth_service": "currencyservice",
+      "prediction": "currencyservice",
+      "top3": [
+        "currencyservice",
+        "checkoutservice",
+        "recommendationservice"
+      ],
+      "ground_truth_rank": 1,
+      "n_candidates": 5,
+      "scores": {
+        "currencyservice": {
+          "score": 46.554566079967316,
+          "metric_score": 46.554566079967316,
+          "log_score": 0.5,
+          "top_signal": "metric:latency-90"
+        },
+        "checkoutservice": {
+          "score": 5.439014842840701,
+          "metric_score": 5.439014842840701,
+          "log_score": 0.0,
+          "top_signal": "metric:latency-90"
+        },
+        "recommendationservice": {
+          "score": 4.563227100705933,
+          "metric_score": 4.563227100705933,
+          "log_score": 1.2,
+          "top_signal": "metric:latency-90"
+        },
+        "productcatalogservice": {
+          "score": 0.31132186128695827,
+          "metric_score": 0.31132186128695827,
+          "log_score": 0.0,
+          "top_signal": "metric:latency-50"
+        },
+        "emailservice": {
+          "score": 0.04379918281307729,
+          "metric_score": 0.04379918281307729,
+          "log_score": 0.0,
+          "top_signal": "metric:latency-90"
+        }
+      },
+      "missing_metrics": {
+        "checkoutservice": [
+          "error",
+          "diskio"
+        ],
+        "emailservice": [
+          "error"
+        ],
+        "recommendationservice": [
+          "error"
+        ]
+      },
+      "no_logs": [
+        "productcatalogservice"
+      ]
+    },
+    {
+      "case_id": "re2ob_emailservice_mem_2",
+      "system": "ob",
+      "fault": "mem",
+      "ground_truth_service": "emailservice",
+      "prediction": "emailservice",
+      "top3": [
+        "emailservice",
+        "checkoutservice",
+        "recommendationservice"
+      ],
+      "ground_truth_rank": 1,
+      "n_candidates": 5,
+      "scores": {
+        "emailservice": {
+          "score": 363.2532076437759,
+          "metric_score": 363.2532076437759,
+          "log_score": 0.027439024390243903,
+          "top_signal": "metric:latency-90"
+        },
+        "checkoutservice": {
+          "score": 7.565016669915862,
+          "metric_score": 7.565016669915862,
+          "log_score": 0.027439024390243903,
+          "top_signal": "metric:latency-90"
+        },
+        "recommendationservice": {
+          "score": 1.3,
+          "metric_score": 0.02280869399784073,
+          "log_score": 1.3,
+          "top_signal": "log:[Recv ListRecommendations] <*>"
+        },
+        "currencyservice": {
+          "score": 0.08953366282495505,
+          "metric_score": 0.08953366282495505,
+          "log_score": 0.038861867704280156,
+          "top_signal": "metric:latency-90"
+        },
+        "productcatalogservice": {
+          "score": 0.030472086169340315,
+          "metric_score": 0.030472086169340315,
+          "log_score": 0.0,
+          "top_signal": "metric:latency-50"
+        }
+      },
+      "missing_metrics": {
+        "checkoutservice": [
+          "error"
+        ],
+        "currencyservice": [
+          "error"
+        ],
+        "emailservice": [
+          "error"
+        ],
+        "recommendationservice": [
+          "error"
+        ]
+      },
+      "no_logs": [
+        "productcatalogservice"
+      ]
+    },
+    {
+      "case_id": "re2ob_emailservice_socket_3",
+      "system": "ob",
+      "fault": "socket",
+      "ground_truth_service": "emailservice",
+      "prediction": "emailservice",
+      "top3": [
+        "emailservice",
+        "recommendationservice",
+        "checkoutservice"
+      ],
+      "ground_truth_rank": 1,
+      "n_candidates": 5,
+      "scores": {
+        "emailservice": {
+          "score": 18.29847165438059,
+          "metric_score": 18.29847165438059,
+          "log_score": 0.0,
+          "top_signal": "metric:cpu"
+        },
+        "recommendationservice": {
+          "score": 0.625,
+          "metric_score": 0.015026062991370827,
+          "log_score": 0.625,
+          "top_signal": "log:[Recv ListRecommendations] <*> <*> <*>"
+        },
+        "checkoutservice": {
+          "score": 0.15998009935926152,
+          "metric_score": 0.15998009935926152,
+          "log_score": 0.0,
+          "top_signal": "metric:latency-50"
+        },
+        "currencyservice": {
+          "score": 0.024314613377959343,
+          "metric_score": 0.016361847144644087,
+          "log_score": 0.024314613377959343,
+          "top_signal": "log:conversion request successful"
+        },
+        "productcatalogservice": {
+          "score": 0.0032283818673711122,
+          "metric_score": 0.0032283818673711122,
+          "log_score": 0.0,
+          "top_signal": "metric:mem"
+        }
+      },
+      "missing_metrics": {
+        "checkoutservice": [
+          "error",
+          "diskio"
+        ],
+        "currencyservice": [
+          "error"
+        ],
+        "emailservice": [
+          "error"
+        ],
+        "productcatalogservice": [
+          "error"
+        ],
+        "recommendationservice": [
+          "error"
+        ]
+      },
+      "no_logs": [
+        "productcatalogservice"
+      ]
+    },
+    {
+      "case_id": "re2ob_productcatalogservice_cpu_1",
+      "system": "ob",
+      "fault": "cpu",
+      "ground_truth_service": "productcatalogservice",
+      "prediction": "productcatalogservice",
+      "top3": [
+        "productcatalogservice",
+        "recommendationservice",
+        "emailservice"
+      ],
+      "ground_truth_rank": 1,
+      "n_candidates": 5,
+      "scores": {
+        "productcatalogservice": {
+          "score": 9.134123356761384,
+          "metric_score": 9.134123356761384,
+          "log_score": 0.0,
+          "top_signal": "metric:latency-90"
+        },
+        "recommendationservice": {
+          "score": 4.8971320665062725,
+          "metric_score": 4.8971320665062725,
+          "log_score": 0.31756756756756754,
+          "top_signal": "metric:latency-90"
+        },
+        "emailservice": {
+          "score": 0.09916484049930652,
+          "metric_score": 0.09916484049930652,
+          "log_score": 0.06451612903225806,
+          "top_signal": "metric:workload"
+        },
+        "checkoutservice": {
+          "score": 0.09066659924487608,
+          "metric_score": 0.09066659924487608,
+          "log_score": 0.06774193548387097,
+          "top_signal": "metric:workload"
+        },
+        "currencyservice": {
+          "score": 0.0037993435728985426,
+          "metric_score": 0.0037993435728985426,
+          "log_score": 0.0,
+          "top_signal": "metric:mem"
+        }
+      },
+      "missing_metrics": {
+        "checkoutservice": [
+          "error",
+          "diskio"
+        ],
+        "currencyservice": [
+          "error",
+          "diskio"
+        ],
+        "emailservice": [
+          "error"
+        ],
+        "productcatalogservice": [
+          "error",
+          "diskio"
+        ],
+        "recommendationservice": [
+          "error"
+        ]
+      },
+      "no_logs": [
+        "productcatalogservice"
+      ]
+    },
+    {
+      "case_id": "re2ob_productcatalogservice_delay_2",
+      "system": "ob",
+      "fault": "delay",
+      "ground_truth_service": "productcatalogservice",
+      "prediction": "productcatalogservice",
+      "top3": [
+        "productcatalogservice",
+        "recommendationservice",
+        "checkoutservice"
+      ],
+      "ground_truth_rank": 1,
+      "n_candidates": 5,
+      "scores": {
+        "productcatalogservice": {
+          "score": 47.51407816384782,
+          "metric_score": 47.51407816384782,
+          "log_score": 0.0,
+          "top_signal": "metric:latency-90"
+        },
+        "recommendationservice": {
+          "score": 23.170776790747663,
+          "metric_score": 23.170776790747663,
+          "log_score": 1.0,
+          "top_signal": "metric:latency-90"
+        },
+        "checkoutservice": {
+          "score": 4.1607836031193255,
+          "metric_score": 4.1607836031193255,
+          "log_score": 0.0,
+          "top_signal": "metric:latency-90"
+        },
+        "currencyservice": {
+          "score": 0.006951101931737207,
+          "metric_score": 0.006951101931737207,
+          "log_score": 0.0,
+          "top_signal": "metric:mem"
+        },
+        "emailservice": {
+          "score": 0.0004164856528775318,
+          "metric_score": 0.0004164856528775318,
+          "log_score": 0.0,
+          "top_signal": "metric:mem"
+        }
+      },
+      "missing_metrics": {
+        "checkoutservice": [
+          "error"
+        ],
+        "currencyservice": [
+          "error",
+          "diskio"
+        ],
+        "emailservice": [
+          "error"
+        ],
+        "productcatalogservice": [
+          "error",
+          "diskio"
+        ],
+        "recommendationservice": [
+          "error"
+        ]
+      },
+      "no_logs": [
+        "productcatalogservice"
+      ]
+    },
+    {
+      "case_id": "re2ob_recommendationservice_disk_3",
+      "system": "ob",
+      "fault": "disk",
+      "ground_truth_service": "recommendationservice",
+      "prediction": "recommendationservice",
+      "top3": [
+        "recommendationservice",
+        "checkoutservice",
+        "emailservice"
+      ],
+      "ground_truth_rank": 1,
+      "n_candidates": 5,
+      "scores": {
+        "recommendationservice": {
+          "score": 8741277.619867941,
+          "metric_score": 8741277.619867941,
+          "log_score": 3.7,
+          "top_signal": "metric:diskio"
+        },
+        "checkoutservice": {
+          "score": 0.07507507507507508,
+          "metric_score": 0.062448942441054034,
+          "log_score": 0.07507507507507508,
+          "top_signal": "log:[PlaceOrder] user_id=\"<UUID>\" <*>"
+        },
+        "emailservice": {
+          "score": 0.07507507507507508,
+          "metric_score": 0.05981804399753443,
+          "log_score": 0.07507507507507508,
+          "top_signal": "log:A request to send order confirmation email to someone@example.com has been received."
+        },
+        "currencyservice": {
+          "score": 0.024991097181380203,
+          "metric_score": 0.024991097181380203,
+          "log_score": 0.0,
+          "top_signal": "metric:cpu"
+        },
+        "productcatalogservice": {
+          "score": 0.015077560693751794,
+          "metric_score": 0.015077560693751794,
+          "log_score": 0.0,
+          "top_signal": "metric:latency-50"
+        }
+      },
+      "missing_metrics": {
+        "checkoutservice": [
+          "error"
+        ],
+        "currencyservice": [
+          "error",
+          "diskio"
+        ],
+        "emailservice": [
+          "error"
+        ],
+        "productcatalogservice": [
+          "diskio"
+        ],
+        "recommendationservice": [
+          "error"
+        ]
+      },
+      "no_logs": [
+        "productcatalogservice"
+      ]
+    },
+    {
+      "case_id": "re2ob_recommendationservice_loss_1",
+      "system": "ob",
+      "fault": "loss",
+      "ground_truth_service": "recommendationservice",
+      "prediction": "recommendationservice",
+      "top3": [
+        "recommendationservice",
+        "currencyservice",
+        "productcatalogservice"
+      ],
+      "ground_truth_rank": 1,
+      "n_candidates": 5,
+      "scores": {
+        "recommendationservice": {
+          "score": 803.5851027534999,
+          "metric_score": 803.5851027534999,
+          "log_score": 0.7,
+          "top_signal": "metric:latency-90"
+        },
+        "currencyservice": {
+          "score": 0.823568176720123,
+          "metric_score": 0.823568176720123,
+          "log_score": 0.1,
+          "top_signal": "metric:latency-90"
+        },
+        "productcatalogservice": {
+          "score": 0.7048234608591589,
+          "metric_score": 0.7048234608591589,
+          "log_score": 0.1,
+          "top_signal": "metric:latency-50"
+        },
+        "checkoutservice": {
+          "score": 0.4920055112737499,
+          "metric_score": 0.4920055112737499,
+          "log_score": 0.0,
+          "top_signal": "metric:latency-90"
+        },
+        "emailservice": {
+          "score": 0.03608979214743943,
+          "metric_score": 0.03608979214743943,
+          "log_score": 0.0,
+          "top_signal": "metric:latency-90"
+        }
+      },
+      "missing_metrics": {
+        "checkoutservice": [
+          "error",
+          "diskio"
+        ],
+        "currencyservice": [
+          "diskio"
+        ],
+        "emailservice": [
+          "error"
+        ],
+        "productcatalogservice": [
+          "error",
+          "diskio"
+        ],
+        "recommendationservice": [
+          "error"
+        ]
+      },
+      "no_logs": []
+    },
+    {
+      "case_id": "re2ss_carts_mem_2",
+      "system": "ss",
+      "fault": "mem",
+      "ground_truth_service": "carts",
+      "prediction": "carts",
+      "top3": [
+        "carts",
+        "orders",
+        "payment"
+      ],
+      "ground_truth_rank": 1,
+      "n_candidates": 5,
+      "scores": {
+        "carts": {
+          "score": 57.32398111956951,
+          "metric_score": 57.32398111956951,
+          "log_score": 0.5909090909090909,
+          "top_signal": "metric:cpu"
+        },
+        "orders": {
+          "score": 0.34669880453933666,
+          "metric_score": 0.34669880453933666,
+          "log_score": 0.019337016574585635,
+          "top_signal": "metric:latency-50"
+        },
+        "payment": {
+          "score": 0.1270457697642163,
+          "metric_score": 0.1270457697642163,
+          "log_score": 0.011627906976744186,
+          "top_signal": "metric:socket"
+        },
+        "catalogue": {
+          "score": 0.0337307556313748,
+          "metric_score": 0.0337307556313748,
+          "log_score": 0.020804438280166437,
+          "top_signal": "metric:cpu"
+        },
+        "user": {
+          "score": 0.022191400832177532,
+          "metric_score": 0.016702242304904507,
+          "log_score": 0.022191400832177532,
+          "top_signal": "log:ts=<TS> caller=middlewares.go:<NUM> method=PostAddress street=<NUM> number=<NUM> user=<HEX> took=<NUM>ms"
+        }
+      },
+      "missing_metrics": {
+        "catalogue": [
+          "error",
+          "diskio"
+        ],
+        "orders": [
+          "diskio"
+        ],
+        "payment": [
+          "error",
+          "diskio"
+        ],
+        "user": [
+          "diskio"
+        ]
+      },
+      "no_logs": []
+    },
+    {
+      "case_id": "re2ss_carts_socket_3",
+      "system": "ss",
+      "fault": "socket",
+      "ground_truth_service": "carts",
+      "prediction": "carts",
+      "top3": [
+        "carts",
+        "orders",
+        "catalogue"
+      ],
+      "ground_truth_rank": 1,
+      "n_candidates": 5,
+      "scores": {
+        "carts": {
+          "score": 43.96362257833382,
+          "metric_score": 43.96362257833382,
+          "log_score": 0.1,
+          "top_signal": "metric:cpu"
+        },
+        "orders": {
+          "score": 0.936527642622987,
+          "metric_score": 0.936527642622987,
+          "log_score": 0.043356643356643354,
+          "top_signal": "metric:latency-90"
+        },
+        "catalogue": {
+          "score": 0.6852175218163585,
+          "metric_score": 0.6852175218163585,
+          "log_score": 0.04488078541374474,
+          "top_signal": "metric:latency-90"
+        },
+        "payment": {
+          "score": 0.13584768130690558,
+          "metric_score": 0.13584768130690558,
+          "log_score": 0.02594142259414226,
+          "top_signal": "metric:latency-50"
+        },
+        "user": {
+          "score": 0.04052401746724891,
+          "metric_score": 0.037142719059351015,
+          "log_score": 0.04052401746724891,
+          "top_signal": "log:ts=<TS> caller=middlewares.go:<NUM> <*> <*> <*> took=<NUM>ms"
+        }
+      },
+      "missing_metrics": {
+        "carts": [
+          "error"
+        ],
+        "catalogue": [
+          "error",
+          "diskio"
+        ],
+        "orders": [
+          "error"
+        ],
+        "payment": [
+          "error",
+          "diskio"
+        ],
+        "user": [
+          "error",
+          "diskio"
+        ]
+      },
+      "no_logs": []
+    },
+    {
+      "case_id": "re2ss_catalogue_cpu_1",
+      "system": "ss",
+      "fault": "cpu",
+      "ground_truth_service": "catalogue",
+      "prediction": "catalogue",
+      "top3": [
+        "catalogue",
+        "user",
+        "orders"
+      ],
+      "ground_truth_rank": 1,
+      "n_candidates": 5,
+      "scores": {
+        "catalogue": {
+          "score": 348.9219972856682,
+          "metric_score": 348.9219972856682,
+          "log_score": 0.2624356775300172,
+          "top_signal": "metric:cpu"
+        },
+        "user": {
+          "score": 0.4449664429530201,
+          "metric_score": 0.3269316256966992,
+          "log_score": 0.4449664429530201,
+          "top_signal": "log:ts=<TS> caller=middlewares.go:<NUM> <*> <*> <*> took=<NUM>\u00b5s"
+        },
+        "orders": {
+          "score": 0.3414250425800755,
+          "metric_score": 0.3414250425800755,
+          "log_score": 0.29422066549912435,
+          "top_signal": "metric:workload"
+        },
+        "payment": {
+          "score": 0.33692329724495707,
+          "metric_score": 0.33692329724495707,
+          "log_score": 0.1598477640342531,
+          "top_signal": "metric:workload"
+        },
+        "carts": {
+          "score": 0.3001203519377555,
+          "metric_score": 0.3001203519377555,
+          "log_score": 0.0,
+          "top_signal": "metric:workload"
+        }
+      },
+      "missing_metrics": {
+        "carts": [
+          "error",
+          "diskio"
+        ],
+        "catalogue": [
+          "error",
+          "diskio"
+        ],
+        "orders": [
+          "diskio"
+        ],
+        "payment": [
+          "error",
+          "diskio"
+        ],
+        "user": [
+          "error",
+          "diskio"
+        ]
+      },
+      "no_logs": []
+    },
+    {
+      "case_id": "re2ss_catalogue_delay_2",
+      "system": "ss",
+      "fault": "delay",
+      "ground_truth_service": "catalogue",
+      "prediction": "catalogue",
+      "top3": [
+        "catalogue",
+        "user",
+        "carts"
+      ],
+      "ground_truth_rank": 1,
+      "n_candidates": 5,
+      "scores": {
+        "catalogue": {
+          "score": 205.70883636038135,
+          "metric_score": 205.70883636038135,
+          "log_score": 0.0,
+          "top_signal": "metric:latency-90"
+        },
+        "user": {
+          "score": 0.7857142857142857,
+          "metric_score": 0.008757110143135915,
+          "log_score": 0.7857142857142857,
+          "top_signal": "log:ts=<TS> caller=middlewares.go:<NUM> method=Register <*> <*> took=<NUM>\u00b5s"
+        },
+        "carts": {
+          "score": 0.04573150755240327,
+          "metric_score": 0.04573150755240327,
+          "log_score": 0.0,
+          "top_signal": "metric:cpu"
+        },
+        "payment": {
+          "score": 0.0008564212127422555,
+          "metric_score": 0.0008564212127422555,
+          "log_score": 0.0,
+          "top_signal": "metric:mem"
+        },
+        "orders": {
+          "score": 0.0008085375927702664,
+          "metric_score": 0.0008085375927702664,
+          "log_score": 0.0,
+          "top_signal": "metric:latency-50"
+        }
+      },
+      "missing_metrics": {
+        "carts": [
+          "error",
+          "diskio"
+        ],
+        "catalogue": [
+          "error"
+        ],
+        "orders": [
+          "error",
+          "diskio"
+        ],
+        "payment": [
+          "error",
+          "diskio"
+        ],
+        "user": [
+          "error",
+          "diskio"
+        ]
+      },
+      "no_logs": []
+    },
+    {
+      "case_id": "re2ss_orders_disk_3",
+      "system": "ss",
+      "fault": "disk",
+      "ground_truth_service": "orders",
+      "prediction": "orders",
+      "top3": [
+        "orders",
+        "carts",
+        "user"
+      ],
+      "ground_truth_rank": 1,
+      "n_candidates": 5,
+      "scores": {
+        "orders": {
+          "score": 921498.0339457957,
+          "metric_score": 921498.0339457957,
+          "log_score": 0.012328767123287671,
+          "top_signal": "metric:diskio"
+        },
+        "carts": {
+          "score": 0.45454545454545453,
+          "metric_score": 0.22229352560333324,
+          "log_score": 0.45454545454545453,
+          "top_signal": "log:at <*> ~[na:<NUM>.<NUM>_<NUM>]"
+        },
+        "user": {
+          "score": 0.15510204081632653,
+          "metric_score": 0.01073182217818307,
+          "log_score": 0.15510204081632653,
+          "top_signal": "log:ts=<TS> caller=middlewares.go:<NUM> method=Register <*> <*> took=<NUM>\u00b5s"
+        },
+        "payment": {
+          "score": 0.11345091208709392,
+          "metric_score": 0.11345091208709392,
+          "log_score": 0.00743801652892562,
+          "top_signal": "metric:latency-50"
+        },
+        "catalogue": {
+          "score": 0.02203856749311295,
+          "metric_score": 0.0048456115764433875,
+          "log_score": 0.02203856749311295,
+          "top_signal": "log:ts=<TS> caller=logging.go:<NUM> method=Get <*> <*> err=null took=<NUM>ms"
+        }
+      },
+      "missing_metrics": {
+        "carts": [
+          "error"
+        ],
+        "catalogue": [
+          "error",
+          "diskio"
+        ],
+        "payment": [
+          "error",
+          "diskio"
+        ],
+        "user": [
+          "diskio"
+        ]
+      },
+      "no_logs": []
+    },
+    {
+      "case_id": "re2ss_orders_loss_1",
+      "system": "ss",
+      "fault": "loss",
+      "ground_truth_service": "orders",
+      "prediction": "orders",
+      "top3": [
+        "orders",
+        "user",
+        "carts"
+      ],
+      "ground_truth_rank": 1,
+      "n_candidates": 5,
+      "scores": {
+        "orders": {
+          "score": 101.0,
+          "metric_score": 52.91100869076559,
+          "log_score": 101.0,
+          "top_signal": "log:at <*> ~[na:<NUM>.<NUM>_<NUM>]"
+        },
+        "user": {
+          "score": 0.5163638949440034,
+          "metric_score": 0.5163638949440034,
+          "log_score": 0.11162079510703364,
+          "top_signal": "metric:latency-90"
+        },
+        "carts": {
+          "score": 0.3258646585673046,
+          "metric_score": 0.3258646585673046,
+          "log_score": 0.0,
+          "top_signal": "metric:latency-90"
+        },
+        "payment": {
+          "score": 0.1560332871012482,
+          "metric_score": 0.1560332871012482,
+          "log_score": 0.0,
+          "top_signal": "metric:socket"
+        },
+        "catalogue": {
+          "score": 0.008287292817679558,
+          "metric_score": 0.0040892041707934505,
+          "log_score": 0.008287292817679558,
+          "top_signal": "log:ts=<TS> caller=logging.go:<NUM> method=Get <*> <*> err=null took=<NUM>ms"
+        }
+      },
+      "missing_metrics": {
+        "carts": [
+          "diskio"
+        ],
+        "catalogue": [
+          "diskio"
+        ],
+        "orders": [
+          "diskio"
+        ],
+        "payment": [
+          "error",
+          "diskio"
+        ],
+        "user": [
+          "error",
+          "diskio"
+        ]
+      },
+      "no_logs": []
+    },
+    {
+      "case_id": "re2ss_payment_mem_2",
+      "system": "ss",
+      "fault": "mem",
+      "ground_truth_service": "payment",
+      "prediction": "payment",
+      "top3": [
+        "payment",
+        "orders",
+        "user"
+      ],
+      "ground_truth_rank": 1,
+      "n_candidates": 5,
+      "scores": {
+        "payment": {
+          "score": 357.3863083836401,
+          "metric_score": 357.3863083836401,
+          "log_score": 0.0,
+          "top_signal": "metric:cpu"
+        },
+        "orders": {
+          "score": 3.4736142955283937,
+          "metric_score": 3.4736142955283937,
+          "log_score": 0.0,
+          "top_signal": "metric:latency-90"
+        },
+        "user": {
+          "score": 0.19163133377551236,
+          "metric_score": 0.19163133377551236,
+          "log_score": 0.017806267806267807,
+          "top_signal": "metric:latency-90"
+        },
+        "carts": {
+          "score": 0.08801463668882005,
+          "metric_score": 0.08801463668882005,
+          "log_score": 0.0,
+          "top_signal": "metric:latency-50"
+        },
+        "catalogue": {
+          "score": 0.04854368932038842,
+          "metric_score": 0.04854368932038842,
+          "log_score": 0.0,
+          "top_signal": "metric:socket"
+        }
+      },
+      "missing_metrics": {
+        "carts": [
+          "error",
+          "diskio"
+        ],
+        "catalogue": [
+          "error",
+          "diskio"
+        ],
+        "orders": [
+          "diskio"
+        ],
+        "payment": [
+          "error"
+        ],
+        "user": [
+          "error",
+          "diskio"
+        ]
+      },
+      "no_logs": []
+    },
+    {
+      "case_id": "re2ss_payment_socket_3",
+      "system": "ss",
+      "fault": "socket",
+      "ground_truth_service": "payment",
+      "prediction": "payment",
+      "top3": [
+        "payment",
+        "orders",
+        "carts"
+      ],
+      "ground_truth_rank": 1,
+      "n_candidates": 5,
+      "scores": {
+        "payment": {
+          "score": 364.75687528402335,
+          "metric_score": 364.75687528402335,
+          "log_score": 0.0,
+          "top_signal": "metric:cpu"
+        },
+        "orders": {
+          "score": 2.762697611062722,
+          "metric_score": 2.762697611062722,
+          "log_score": 0.0,
+          "top_signal": "metric:latency-90"
+        },
+        "carts": {
+          "score": 1.0,
+          "metric_score": 0.06361803875309467,
+          "log_score": 1.0,
+          "top_signal": "log:at <*> ~[na:<NUM>.<NUM>_<NUM>]"
+        },
+        "user": {
+          "score": 0.019758860863483663,
+          "metric_score": 0.019758860863483663,
+          "log_score": 0.0,
+          "top_signal": "metric:latency-50"
+        },
+        "catalogue": {
+          "score": 0.006077736888527386,
+          "metric_score": 0.006077736888527386,
+          "log_score": 0.0,
+          "top_signal": "metric:mem"
+        }
+      },
+      "missing_metrics": {
+        "carts": [
+          "error",
+          "diskio"
+        ],
+        "catalogue": [
+          "error",
+          "diskio"
+        ],
+        "orders": [
+          "error",
+          "diskio"
+        ],
+        "payment": [
+          "error"
+        ],
+        "user": [
+          "diskio"
+        ]
+      },
+      "no_logs": []
+    },
+    {
+      "case_id": "re2ss_user_cpu_1",
+      "system": "ss",
+      "fault": "cpu",
+      "ground_truth_service": "user",
+      "prediction": "user",
+      "top3": [
+        "user",
+        "orders",
+        "catalogue"
+      ],
+      "ground_truth_rank": 1,
+      "n_candidates": 5,
+      "scores": {
+        "user": {
+          "score": 22.884856321539548,
+          "metric_score": 22.884856321539548,
+          "log_score": 0.2798499227543589,
+          "top_signal": "metric:cpu"
+        },
+        "orders": {
+          "score": 2.965658515285132,
+          "metric_score": 2.965658515285132,
+          "log_score": 0.29233511586452765,
+          "top_signal": "metric:latency-90"
+        },
+        "catalogue": {
+          "score": 0.33448254819630086,
+          "metric_score": 0.33448254819630086,
+          "log_score": 0.2469775474956822,
+          "top_signal": "metric:cpu"
+        },
+        "carts": {
+          "score": 0.3076923076923077,
+          "metric_score": 0.28784100459683154,
+          "log_score": 0.3076923076923077,
+          "top_signal": "log:at <*> ~[na:<NUM>.<NUM>_<NUM>]"
+        },
+        "payment": {
+          "score": 0.3024470496988238,
+          "metric_score": 0.3024470496988238,
+          "log_score": 0.1575408261287224,
+          "top_signal": "metric:workload"
+        }
+      },
+      "missing_metrics": {
+        "carts": [
+          "diskio"
+        ],
+        "catalogue": [
+          "diskio"
+        ],
+        "orders": [
+          "diskio"
+        ],
+        "payment": [
+          "diskio"
+        ],
+        "user": [
+          "error",
+          "diskio"
+        ]
+      },
+      "no_logs": []
+    },
+    {
+      "case_id": "re2ss_user_delay_2",
+      "system": "ss",
+      "fault": "delay",
+      "ground_truth_service": "user",
+      "prediction": "user",
+      "top3": [
+        "user",
+        "orders",
+        "carts"
+      ],
+      "ground_truth_rank": 1,
+      "n_candidates": 5,
+      "scores": {
+        "user": {
+          "score": 153.2583299763694,
+          "metric_score": 153.2583299763694,
+          "log_score": 0.0,
+          "top_signal": "metric:latency-50"
+        },
+        "orders": {
+          "score": 19.98722484871439,
+          "metric_score": 19.98722484871439,
+          "log_score": 0.0,
+          "top_signal": "metric:latency-50"
+        },
+        "carts": {
+          "score": 0.14814814814814814,
+          "metric_score": 0.060419277714800004,
+          "log_score": 0.14814814814814814,
+          "top_signal": "log:at <*> ~[na:<NUM>.<NUM>_<NUM>]"
+        },
+        "payment": {
+          "score": 0.01144361000861885,
+          "metric_score": 0.01144361000861885,
+          "log_score": 0.0,
+          "top_signal": "metric:mem"
+        },
+        "catalogue": {
+          "score": 0.004486795752366183,
+          "metric_score": 0.004486795752366183,
+          "log_score": 0.0,
+          "top_signal": "metric:mem"
+        }
+      },
+      "missing_metrics": {
+        "carts": [
+          "error"
+        ],
+        "catalogue": [
+          "error",
+          "diskio"
+        ],
+        "orders": [
+          "error",
+          "diskio"
+        ],
+        "payment": [
+          "error",
+          "diskio"
+        ],
+        "user": [
+          "error"
+        ]
+      },
+      "no_logs": []
+    },
+    {
+      "case_id": "re2tt_ts-auth-service_disk_3",
+      "system": "tt",
+      "fault": "disk",
+      "ground_truth_service": "ts-auth-service",
+      "prediction": "ts-auth-service",
+      "top3": [
+        "ts-auth-service",
+        "ts-order-service",
+        "ts-train-service"
+      ],
+      "ground_truth_rank": 1,
+      "n_candidates": 5,
+      "scores": {
+        "ts-auth-service": {
+          "score": 26851.04607601123,
+          "metric_score": 26851.04607601123,
+          "log_score": 0.0,
+          "top_signal": "metric:diskio"
+        },
+        "ts-order-service": {
+          "score": 2.1,
+          "metric_score": 0.01744786654159334,
+          "log_score": 2.1,
+          "top_signal": "log:<TS> INFO <NUM> --- <*> order.service.OrderServiceImpl : Left ticket info is: LeftTicketInfo{soldTickets=[Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou)]}"
+        },
+        "ts-train-service": {
+          "score": 0.9672692848010948,
+          "metric_score": 0.9672692848010948,
+          "log_score": 0.0,
+          "top_signal": "metric:diskio"
+        },
+        "ts-travel-service": {
+          "score": 0.037720409258930276,
+          "metric_score": 0.037720409258930276,
+          "log_score": 0.0,
+          "top_signal": "metric:latency-90"
+        },
+        "ts-route-service": {
+          "score": 0.00398906454641632,
+          "metric_score": 0.00398906454641632,
+          "log_score": 0.0,
+          "top_signal": "metric:latency-50"
+        }
+      },
+      "missing_metrics": {
+        "ts-auth-service": [
+          "error"
+        ],
+        "ts-order-service": [
+          "error"
+        ],
+        "ts-route-service": [
+          "error"
+        ],
+        "ts-train-service": [
+          "error"
+        ]
+      },
+      "no_logs": [
+        "ts-train-service"
+      ]
+    },
+    {
+      "case_id": "re2tt_ts-auth-service_loss_1",
+      "system": "tt",
+      "fault": "loss",
+      "ground_truth_service": "ts-auth-service",
+      "prediction": "ts-order-service",
+      "top3": [
+        "ts-order-service",
+        "ts-auth-service",
+        "ts-travel-service"
+      ],
+      "ground_truth_rank": 2,
+      "n_candidates": 5,
+      "scores": {
+        "ts-order-service": {
+          "score": 1.9,
+          "metric_score": 0.002944481645140006,
+          "log_score": 1.9,
+          "top_signal": "log:<TS> INFO <NUM> --- <*> order.service.OrderServiceImpl : Left ticket info is: LeftTicketInfo{soldTickets=[Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou)]}"
+        },
+        "ts-auth-service": {
+          "score": 1.4624062514381337,
+          "metric_score": 1.4624062514381337,
+          "log_score": 0.1,
+          "top_signal": "metric:diskio"
+        },
+        "ts-travel-service": {
+          "score": 0.047473844923423124,
+          "metric_score": 0.047473844923423124,
+          "log_score": 0.0,
+          "top_signal": "metric:latency-90"
+        },
+        "ts-train-service": {
+          "score": 0.015109846790517167,
+          "metric_score": 0.015109846790517167,
+          "log_score": 0.0,
+          "top_signal": "metric:socket"
+        },
+        "ts-route-service": {
+          "score": 0.012911495505968673,
+          "metric_score": 0.012911495505968673,
+          "log_score": 0.0002480979159775058,
+          "top_signal": "metric:diskio"
+        }
+      },
+      "missing_metrics": {
+        "ts-route-service": [
+          "error"
+        ],
+        "ts-train-service": [
+          "error"
+        ],
+        "ts-travel-service": [
+          "error"
+        ]
+      },
+      "no_logs": [
+        "ts-train-service"
+      ]
+    },
+    {
+      "case_id": "re2tt_ts-order-service_mem_2",
+      "system": "tt",
+      "fault": "mem",
+      "ground_truth_service": "ts-order-service",
+      "prediction": "ts-train-service",
+      "top3": [
+        "ts-train-service",
+        "ts-order-service",
+        "ts-travel-service"
+      ],
+      "ground_truth_rank": 2,
+      "n_candidates": 5,
+      "scores": {
+        "ts-train-service": {
+          "score": 19.918230011121608,
+          "metric_score": 19.918230011121608,
+          "log_score": 0.0,
+          "top_signal": "metric:diskio"
+        },
+        "ts-order-service": {
+          "score": 16.04815618880844,
+          "metric_score": 16.04815618880844,
+          "log_score": 2.3,
+          "top_signal": "metric:diskio"
+        },
+        "ts-travel-service": {
+          "score": 0.14040720030958231,
+          "metric_score": 0.14040720030958231,
+          "log_score": 0.13204225352112675,
+          "top_signal": "metric:workload"
+        },
+        "ts-route-service": {
+          "score": 0.039342524031727284,
+          "metric_score": 0.039342524031727284,
+          "log_score": 0.02568435282189929,
+          "top_signal": "metric:workload"
+        },
+        "ts-auth-service": {
+          "score": 0.030435345913284846,
+          "metric_score": 0.030435345913284846,
+          "log_score": 0.0,
+          "top_signal": "metric:mem"
+        }
+      },
+      "missing_metrics": {
+        "ts-auth-service": [
+          "error"
+        ],
+        "ts-order-service": [
+          "error"
+        ],
+        "ts-route-service": [
+          "error"
+        ],
+        "ts-train-service": [
+          "error"
+        ],
+        "ts-travel-service": [
+          "error"
+        ]
+      },
+      "no_logs": [
+        "ts-train-service"
+      ]
+    },
+    {
+      "case_id": "re2tt_ts-order-service_socket_3",
+      "system": "tt",
+      "fault": "socket",
+      "ground_truth_service": "ts-order-service",
+      "prediction": "ts-order-service",
+      "top3": [
+        "ts-order-service",
+        "ts-travel-service",
+        "ts-route-service"
+      ],
+      "ground_truth_rank": 1,
+      "n_candidates": 5,
+      "scores": {
+        "ts-order-service": {
+          "score": 15.38791035631486,
+          "metric_score": 15.38791035631486,
+          "log_score": 3.4,
+          "top_signal": "metric:cpu"
+        },
+        "ts-travel-service": {
+          "score": 0.17895977761026857,
+          "metric_score": 0.17895977761026857,
+          "log_score": 0.0,
+          "top_signal": "metric:latency-90"
+        },
+        "ts-route-service": {
+          "score": 0.010661494429294491,
+          "metric_score": 0.010661494429294491,
+          "log_score": 0.0009251471825063078,
+          "top_signal": "metric:diskio"
+        },
+        "ts-auth-service": {
+          "score": 0.0061162079510703364,
+          "metric_score": 0.005036738885621093,
+          "log_score": 0.0061162079510703364,
+          "top_signal": "log:<TS> INFO <NUM> --- <*> <*> : <*> <*> <*>"
+        },
+        "ts-train-service": {
+          "score": 0.002491041156745444,
+          "metric_score": 0.002491041156745444,
+          "log_score": 0.0,
+          "top_signal": "metric:cpu"
+        }
+      },
+      "missing_metrics": {
+        "ts-auth-service": [
+          "error"
+        ],
+        "ts-order-service": [
+          "error"
+        ],
+        "ts-route-service": [
+          "error"
+        ],
+        "ts-train-service": [
+          "error"
+        ],
+        "ts-travel-service": [
+          "error"
+        ]
+      },
+      "no_logs": [
+        "ts-train-service"
+      ]
+    },
+    {
+      "case_id": "re2tt_ts-route-service_cpu_1",
+      "system": "tt",
+      "fault": "cpu",
+      "ground_truth_service": "ts-route-service",
+      "prediction": "ts-route-service",
+      "top3": [
+        "ts-route-service",
+        "ts-train-service",
+        "ts-travel-service"
+      ],
+      "ground_truth_rank": 1,
+      "n_candidates": 5,
+      "scores": {
+        "ts-route-service": {
+          "score": 8.985372401249442,
+          "metric_score": 8.985372401249442,
+          "log_score": 2.5,
+          "top_signal": "metric:latency-90"
+        },
+        "ts-train-service": {
+          "score": 2.5,
+          "metric_score": 0.1361363366496277,
+          "log_score": 2.5,
+          "top_signal": "log:at <*> ~[spring-security-web-<NUM>.<NUM>.RELEASE.jar!/:<NUM>.<NUM>.RELEASE]"
+        },
+        "ts-travel-service": {
+          "score": 2.5,
+          "metric_score": 1.1123466673999587,
+          "log_score": 2.5,
+          "top_signal": "log:at <*> ~[spring-security-web-<NUM>.<NUM>.RELEASE.jar!/:<NUM>.<NUM>.RELEASE]"
+        },
+        "ts-order-service": {
+          "score": 2.3,
+          "metric_score": 0.06589971147204281,
+          "log_score": 2.3,
+          "top_signal": "log:<TS> INFO <NUM> --- <*> order.service.OrderServiceImpl : Left ticket info is: LeftTicketInfo{soldTickets=[Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou)]}"
+        },
+        "ts-auth-service": {
+          "score": 0.3659834089647857,
+          "metric_score": 0.3659834089647857,
+          "log_score": 0.1,
+          "top_signal": "metric:latency-90"
+        }
+      },
+      "missing_metrics": {
+        "ts-auth-service": [
+          "error"
+        ],
+        "ts-order-service": [
+          "error"
+        ],
+        "ts-route-service": [
+          "error"
+        ],
+        "ts-train-service": [
+          "error"
+        ]
+      },
+      "no_logs": []
+    },
+    {
+      "case_id": "re2tt_ts-route-service_delay_2",
+      "system": "tt",
+      "fault": "delay",
+      "ground_truth_service": "ts-route-service",
+      "prediction": "ts-route-service",
+      "top3": [
+        "ts-route-service",
+        "ts-travel-service",
+        "ts-order-service"
+      ],
+      "ground_truth_rank": 1,
+      "n_candidates": 5,
+      "scores": {
+        "ts-route-service": {
+          "score": 86.07391350536548,
+          "metric_score": 86.07391350536548,
+          "log_score": 0.4,
+          "top_signal": "metric:latency-90"
+        },
+        "ts-travel-service": {
+          "score": 27.200447134619726,
+          "metric_score": 27.200447134619726,
+          "log_score": 0.0,
+          "top_signal": "metric:latency-50"
+        },
+        "ts-order-service": {
+          "score": 2.3,
+          "metric_score": 0.37719730497858617,
+          "log_score": 2.3,
+          "top_signal": "log:<TS> INFO <NUM> --- <*> order.service.OrderServiceImpl : Left ticket info is: LeftTicketInfo{soldTickets=[Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou)]}"
+        },
+        "ts-train-service": {
+          "score": 0.06715920452338342,
+          "metric_score": 0.06715920452338342,
+          "log_score": 0.0,
+          "top_signal": "metric:latency-50"
+        },
+        "ts-auth-service": {
+          "score": 0.01904740183646582,
+          "metric_score": 0.01904740183646582,
+          "log_score": 0.0,
+          "top_signal": "metric:diskio"
+        }
+      },
+      "missing_metrics": {
+        "ts-auth-service": [
+          "error"
+        ],
+        "ts-order-service": [
+          "error"
+        ],
+        "ts-route-service": [
+          "error"
+        ],
+        "ts-train-service": [
+          "error"
+        ]
+      },
+      "no_logs": [
+        "ts-train-service"
+      ]
+    },
+    {
+      "case_id": "re2tt_ts-train-service_disk_3",
+      "system": "tt",
+      "fault": "disk",
+      "ground_truth_service": "ts-train-service",
+      "prediction": "ts-train-service",
+      "top3": [
+        "ts-train-service",
+        "ts-order-service",
+        "ts-travel-service"
+      ],
+      "ground_truth_rank": 1,
+      "n_candidates": 5,
+      "scores": {
+        "ts-train-service": {
+          "score": 32277.04799137767,
+          "metric_score": 32277.04799137767,
+          "log_score": 0.0,
+          "top_signal": "metric:diskio"
+        },
+        "ts-order-service": {
+          "score": 2.3,
+          "metric_score": 1.277344298498963,
+          "log_score": 2.3,
+          "top_signal": "log:<TS> INFO <NUM> --- <*> order.service.OrderServiceImpl : Left ticket info is: LeftTicketInfo{soldTickets=[Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou), Ticket(seatNo=<NUM>, startStation=shanghai, destStation=suzhou)]}"
+        },
+        "ts-travel-service": {
+          "score": 1.0004882073679833,
+          "metric_score": 1.0004882073679833,
+          "log_score": 0.08214285714285714,
+          "top_signal": "metric:diskio"
+        },
+        "ts-auth-service": {
+          "score": 0.7715414099769194,
+          "metric_score": 0.7715414099769194,
+          "log_score": 0.0,
+          "top_signal": "metric:diskio"
+        },
+        "ts-route-service": {
+          "score": 0.034429172522323505,
+          "metric_score": 0.034429172522323505,
+          "log_score": 0.0,
+          "top_signal": "metric:latency-90"
+        }
+      },
+      "missing_metrics": {
+        "ts-auth-service": [
+          "error"
+        ],
+        "ts-route-service": [
+          "error"
+        ],
+        "ts-train-service": [
+          "error"
+        ],
+        "ts-travel-service": [
+          "error"
+        ]
+      },
+      "no_logs": [
+        "ts-train-service"
+      ]
+    },
+    {
+      "case_id": "re2tt_ts-train-service_loss_1",
+      "system": "tt",
+      "fault": "loss",
+      "ground_truth_service": "ts-train-service",
+      "prediction": "ts-train-service",
+      "top3": [
+        "ts-train-service",
+        "ts-travel-service",
+        "ts-order-service"
+      ],
+      "ground_truth_rank": 1,
+      "n_candidates": 5,
+      "scores": {
+        "ts-train-service": {
+          "score": 19.16903988283481,
+          "metric_score": 19.16903988283481,
+          "log_score": 2.5,
+          "top_signal": "metric:latency-90"
+        },
+        "ts-travel-service": {
+          "score": 5.0,
+          "metric_score": 1.2170944311299274,
+          "log_score": 5.0,
+          "top_signal": "log:at <*> ~[spring-security-web-<NUM>.<NUM>.RELEASE.jar!/:<NUM>.<NUM>.RELEASE]"
+        },
+        "ts-order-service": {
+          "score": 2.5,
+          "metric_score": 0.164696403473288,
+          "log_score": 2.5,
+          "top_signal": "log:at <*> ~[spring-security-web-<NUM>.<NUM>.RELEASE.jar!/:<NUM>.<NUM>.RELEASE]"
+        },
+        "ts-route-service": {
+          "score": 0.035767066381589926,
+          "metric_score": 0.035767066381589926,
+          "log_score": 0.0,
+          "top_signal": "metric:diskio"
+        },
+        "ts-auth-service": {
+          "score": 0.03020727902533293,
+          "metric_score": 0.03020727902533293,
+          "log_score": 0.0,
+          "top_signal": "metric:latency-50"
+        }
+      },
+      "missing_metrics": {
+        "ts-auth-service": [
+          "error"
+        ],
+        "ts-order-service": [
+          "error"
+        ],
+        "ts-route-service": [
+          "error"
+        ],
+        "ts-train-service": [
+          "error"
+        ]
+      },
+      "no_logs": []
+    },
+    {
+      "case_id": "re2tt_ts-travel-service_mem_2",
+      "system": "tt",
+      "fault": "mem",
+      "ground_truth_service": "ts-travel-service",
+      "prediction": "ts-travel-service",
+      "top3": [
+        "ts-travel-service",
+        "ts-route-service",
+        "ts-train-service"
+      ],
+      "ground_truth_rank": 1,
+      "n_candidates": 5,
+      "scores": {
+        "ts-travel-service": {
+          "score": 72.18052393714277,
+          "metric_score": 72.18052393714277,
+          "log_score": 0.040837696335078534,
+          "top_signal": "metric:diskio"
+        },
+        "ts-route-service": {
+          "score": 22.51556149748956,
+          "metric_score": 22.51556149748956,
+          "log_score": 2.5,
+          "top_signal": "metric:diskio"
+        },
+        "ts-train-service": {
+          "score": 21.263236043040017,
+          "metric_score": 21.263236043040017,
+          "log_score": 2.5,
+          "top_signal": "metric:diskio"
+        },
+        "ts-order-service": {
+          "score": 20.778215003138133,
+          "metric_score": 20.778215003138133,
+          "log_score": 1.9,
+          "top_signal": "metric:diskio"
+        },
+        "ts-auth-service": {
+          "score": 0.01545650632119202,
+          "metric_score": 0.01545650632119202,
+          "log_score": 0.0,
+          "top_signal": "metric:latency-50"
+        }
+      },
+      "missing_metrics": {
+        "ts-auth-service": [
+          "error"
+        ],
+        "ts-order-service": [
+          "error"
+        ],
+        "ts-route-service": [
+          "error"
+        ],
+        "ts-train-service": [
+          "error"
+        ],
+        "ts-travel-service": [
+          "error"
+        ]
+      },
+      "no_logs": []
+    },
+    {
+      "case_id": "re2tt_ts-travel-service_socket_3",
+      "system": "tt",
+      "fault": "socket",
+      "ground_truth_service": "ts-travel-service",
+      "prediction": "ts-travel-service",
+      "top3": [
+        "ts-travel-service",
+        "ts-order-service",
+        "ts-route-service"
+      ],
+      "ground_truth_rank": 1,
+      "n_candidates": 5,
+      "scores": {
+        "ts-travel-service": {
+          "score": 8.930009891796669,
+          "metric_score": 8.930009891796669,
+          "log_score": 0.10825439783491204,
+          "top_signal": "metric:cpu"
+        },
+        "ts-order-service": {
+          "score": 0.5263157894736842,
+          "metric_score": 0.04747409405145661,
+          "log_score": 0.5263157894736842,
+          "top_signal": "log:<TS> INFO <NUM> --- <*> <*> : [Order <*> <*> <*>"
+        },
+        "ts-route-service": {
+          "score": 0.14147860549907823,
+          "metric_score": 0.14147860549907823,
+          "log_score": 0.0,
+          "top_signal": "metric:latency-50"
+        },
+        "ts-train-service": {
+          "score": 0.061426730296348105,
+          "metric_score": 0.061426730296348105,
+          "log_score": 0.0,
+          "top_signal": "metric:latency-50"
+        },
+        "ts-auth-service": {
+          "score": 0.008730822406584873,
+          "metric_score": 0.008730822406584873,
+          "log_score": 0.0,
+          "top_signal": "metric:mem"
+        }
+      },
+      "missing_metrics": {
+        "ts-auth-service": [
+          "error"
+        ],
+        "ts-order-service": [
+          "error"
+        ],
+        "ts-route-service": [
+          "error"
+        ],
+        "ts-train-service": [
+          "error"
+        ],
+        "ts-travel-service": [
+          "error"
+        ]
+      },
+      "no_logs": [
+        "ts-train-service"
+      ]
+    }
+  ]
+}
