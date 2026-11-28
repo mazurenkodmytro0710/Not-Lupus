@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="uk">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -109,13 +109,13 @@
 </head>
 <body>
 <header class="top">
-  <h1 class="brand">Not Lupus<small>HouseOps: відкинути очевидного підозрюваного доказами</small></h1>
-  <nav class="cases" id="cases" aria-label="Вибір кейсу"></nav>
-  <p class="replay">replay of saved results: відтворення збережених результатів, модель зараз не викликається</p>
+  <h1 class="brand">Not Lupus<small>HouseOps: reject the obvious suspect with evidence</small></h1>
+  <nav class="cases" id="cases" aria-label="Choose a case"></nav>
+  <p class="replay">Replay of saved results: the model is not being called now</p>
 </header>
 
 <main id="app" aria-live="polite">
-  <noscript>Для демо потрібен JavaScript.</noscript>
+  <noscript>The demo needs JavaScript.</noscript>
 </main>
 
 <script src="data/cases_demo.js"></script>
@@ -126,12 +126,12 @@
   const app = document.getElementById("app");
   const nav = document.getElementById("cases");
   if (!DATA || !DATA.cases || !DATA.cases.length) {
-    app.textContent = "Дані демо не знайдено. Запустіть python -m src.export_demo, щоб створити demo/data/cases_demo.js.";
+    app.textContent = "Demo data not found. Run python -m src.export_demo to create demo/data/cases_demo.js.";
     return;
   }
 
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  const VERDICT = { rejected: "відхилено", accepted: "прийнято", kept: "залишено" };
+  const VERDICT = { rejected: "rejected", accepted: "accepted", kept: "kept" };
   const groupOf = (c) => (c.source.indexOf("holdout") >= 0 ? "holdout" : "dev-13");
 
   // 3 significant digits; thousands written out with a space (1 250, not 1.25e+3).
@@ -150,7 +150,7 @@
   function chart(series, color, title) {
     const W = 560, H = 150, L = 8, R = 8, T = 12, B = 22;
     const pts = series.t.map((t, i) => [t, series.v[i]]).filter((p) => p[1] !== null);
-    if (!pts.length) return '<p class="reason-note">Немає даних для графіка.</p>';
+    if (!pts.length) return '<p class="reason-note">No data for this chart.</p>';
     const t0 = series.t[0], t1 = series.t[series.t.length - 1];
     let lo = Math.min(...pts.map((p) => p[1])), hi = Math.max(...pts.map((p) => p[1]));
     if (hi === lo) { hi += 1; lo -= 1; }
@@ -170,9 +170,9 @@
       '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + (H - B) + '" y2="' + (H - B) + '" stroke="#C9D3D9"/>' +
       '<path d="' + d + '" fill="none" stroke="' + color + '" stroke-width="2" stroke-linejoin="round"/>' +
       '<line x1="' + xi + '" x2="' + xi + '" y1="' + (T - 6) + '" y2="' + (H - B) + '" stroke="#C0392B" stroke-width="2" stroke-dasharray="4 3"/>' +
-      '<text x="' + (xi + 6) + '" y="' + (T + 4) + '" font-size="12" fill="#C0392B">початок інциденту</text>' +
-      '<text x="' + L + '" y="' + (H - 6) + '" font-size="11" fill="#6B7A86">' + Math.round(t0 / 60) + " хв</text>" +
-      '<text x="' + (W - R) + '" y="' + (H - 6) + '" font-size="11" fill="#6B7A86" text-anchor="end">+' + Math.round(t1 / 60) + " хв</text>" +
+      '<text x="' + (xi + 6) + '" y="' + (T + 4) + '" font-size="12" fill="#C0392B">incident start</text>' +
+      '<text x="' + L + '" y="' + (H - 6) + '" font-size="11" fill="#6B7A86">' + Math.round(t0 / 60) + " min</text>" +
+      '<text x="' + (W - R) + '" y="' + (H - 6) + '" font-size="11" fill="#6B7A86" text-anchor="end">+' + Math.round(t1 / 60) + " min</text>" +
       '<text x="' + (W - R) + '" y="' + (T + 4) + '" font-size="11" fill="#6B7A86" text-anchor="end">max ' + esc(fmt(hi - pad, series.metric)) + "</text>" +
       "</svg>";
   }
@@ -180,7 +180,7 @@
   function figure(series, color) {
     const title = series.service + ": " + series.metric;
     return '<figure class="chart">' + chart(series, color, title) + "<figcaption>" + esc(title) +
-      ", середнє за " + DATA.bucket_seconds + " с</figcaption></figure>";
+      ", mean over " + DATA.bucket_seconds + " s</figcaption></figure>";
   }
 
   function evLine(c, id) {
@@ -213,53 +213,53 @@
     const osEvidence = os.evidence.map((id) => "<li>" + esc(evLine(c, id)) + "</li>").join("");
 
     app.innerHTML =
-      '<p class="case-title">Кейс <strong>' + esc(c.case_name) + "</strong>, " + groupOf(c) +
-        ", модель бачила його як " + esc(c.opaque_id) + "</p>" +
+      '<p class="case-title">Case <strong>' + esc(c.case_name) + "</strong>, " + groupOf(c) +
+        ", the model saw it as " + esc(c.opaque_id) + "</p>" +
       '<p class="why">' + esc(c.why) + "</p>" +
       '<div class="board">' +
         '<section class="panel" aria-labelledby="h-suspect">' +
-          '<h2 id="h-suspect">Очевидний підозрюваний</h2>' +
+          '<h2 id="h-suspect">Obvious suspect</h2>' +
           '<div class="name ' + os.verdict + '">' + esc(os.service) + "</div>" +
-          '<p>Найвищий середній CPU серед ' + c.candidates.length + " кандидатів. Вердикт агента: " +
+          '<p>Highest mean CPU among ' + c.candidates.length + " candidates. Agent's verdict: " +
             '<span class="verdict ' + os.verdict + '">' + VERDICT[os.verdict] + "</span>" +
-            (os.service === c.label.service ? ' <span class="ok">(це справжня причина)</span>' : ' <span class="bad">(це не причина)</span>') + "</p>" +
+            (os.service === c.label.service ? ' <span class="ok">(this is the true cause)</span>' : ' <span class="bad">(this is not the cause)</span>') + "</p>" +
           figure(c.series.suspect_cpu, "#6B7A86") +
           '<blockquote class="reason">' + esc(os.reason) + "</blockquote>" +
-          '<p class="reason-note">Пояснення агента, мовою моделі. Докази:</p>' +
+          '<p class="reason-note">Explanation by the agent, in the words of the model. Evidence:</p>' +
           '<ul class="reason-note">' + osEvidence + "</ul>" +
         "</section>" +
         '<section class="panel" aria-labelledby="h-root">' +
-          '<h2 id="h-root">Справжня причина</h2>' +
+          '<h2 id="h-root">True cause</h2>' +
           '<div class="name accepted">' + esc(c.root_service) + "</div>" +
           '<dl class="facts">' +
             "<dt>confidence</dt><dd><span class=\"meter\"><span style=\"width:" + Math.round(c.confidence * 100) + '%"></span></span>' + Math.round(c.confidence * 100) + "%</dd>" +
-            "<dt>мітка датасету</dt><dd>" + esc(c.label.service) + ", " + esc(c.label.fault) + " " +
-              (rootOk ? '<span class="ok">сервіс збігається</span>' : '<span class="bad">сервіс не збігається</span>') + "</dd>" +
-            "<dt>fault type агента</dt><dd>" + esc(c.fault_type) + " " +
-              (faultOk ? '<span class="ok">збігається</span>' : '<span class="bad">не збігається з міткою</span>') + "</dd>" +
+            "<dt>dataset label</dt><dd>" + esc(c.label.service) + ", " + esc(c.label.fault) + " " +
+              (rootOk ? '<span class="ok">service matches</span>' : '<span class="bad">service does not match</span>') + "</dd>" +
+            "<dt>agent's fault type</dt><dd>" + esc(c.fault_type) + " " +
+              (faultOk ? '<span class="ok">matches</span>' : '<span class="bad">does not match the label</span>') + "</dd>" +
           "</dl>" +
           figure(sig, "#2D6E6A") +
           (sig.metric !== "latency-90" ? figure(lat, "#1F2E3B") : "") +
-          '<h2 style="margin-top:14px">Ланцюжок доказів</h2>' +
+          '<h2 style="margin-top:14px">Evidence chain</h2>' +
           '<ol class="chain">' + chain + "</ol>" +
         "</section>" +
       "</div>" +
       '<section class="panel ddx" aria-labelledby="h-ddx">' +
-        '<h2 id="h-ddx">Диференційний діагноз</h2>' +
+        '<h2 id="h-ddx">Differential diagnosis</h2>' +
         "<ul>" + hyps + "</ul>" +
-        '<p class="rule-line">Правило каже: <strong>' + esc(c.rule.prediction) + "</strong> " +
-          (ruleOk ? '<span class="ok">правильно</span>' : '<span class="bad">помилка, справжня причина в нього на ' + c.rule.ground_truth_rank + "-му місці</span>") +
-          ". Агент: <strong>" + esc(c.root_service) + "</strong> " +
-          (rootOk ? '<span class="ok">правильно</span>' : '<span class="bad">помилка</span>') + ".</p>" +
+        '<p class="rule-line">The rule says: <strong>' + esc(c.rule.prediction) + "</strong> " +
+          (ruleOk ? '<span class="ok">correct</span>' : '<span class="bad">wrong, it ranks the true cause at position ' + c.rule.ground_truth_rank + "</span>") +
+          ". Agent: <strong>" + esc(c.root_service) + "</strong> " +
+          (rootOk ? '<span class="ok">correct</span>' : '<span class="bad">wrong</span>') + ".</p>" +
       "</section>" +
-      "<footer>Джерело: " + esc(c.source) + ". " + esc(DATA.note) + ". Пояснення та гіпотези агента наведено мовою моделі (англійською).</footer>";
+      "<footer>Source: " + esc(c.source) + ". " + esc(DATA.note) + ". Agent explanations and hypotheses are quoted in the model's own language (English).</footer>";
   }
 
   DATA.cases.forEach((c, i) => {
     const b = document.createElement("button");
     b.type = "button";
     b.innerHTML = esc(c.label.service) + "<small>" + esc(c.label.fault) + ", " + groupOf(c) + "</small>";
-    b.title = c.case_name + " (клавіша " + (i + 1) + ")";
+    b.title = c.case_name + " (key " + (i + 1) + ")";
     b.addEventListener("click", () => render(i));
     nav.appendChild(b);
   });

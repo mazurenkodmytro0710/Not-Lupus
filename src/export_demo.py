@@ -37,11 +37,11 @@ OUT_DIR = ROOT / "demo" / "data"
 # (case, results file, why it is in the demo)
 CASES = [
     ("re2tt_ts-auth-service_loss_1", "results_agent_dev13_v3.json",
-     "Правило помилилось (2-ге місце), агент знайшов причину."),
+     "The rule was wrong (true cause ranked 2nd); the agent found the cause."),
     ("re2tt_ts-order-service_mem_2", "results_agent_dev13_v3.json",
-     "Правило помилилось через diskio сусіда, агент знайшов причину."),
+     "The rule was misled by a neighbour's diskio; the agent found the cause."),
     ("re2tt_ts-order-service_loss_1", "results_agent_holdout30_v2.json",
-     "Holdout: агент відхилив очевидного підозрюваного, правило помилилось."),
+     "Holdout: the agent rejected the obvious suspect; the rule was wrong."),
 ]
 BUCKET_S = 10
 
@@ -69,9 +69,9 @@ def evidence_line(it: dict, n_candidates: int) -> str:
                 f"(rel_change {int(round(it['rel_change'] * 100)):+d}%)")
     if it["kind"] == "log":
         t = it["template"] if len(it["template"]) <= 90 else it["template"][:89] + "…"
-        return f"{s}: log template «{t}», рядків до/після {it['before']} → {it['after']}"
+        return f"{s}: log template «{t}», lines before/after {it['before']} → {it['after']}"
     if it["kind"] == "mean_cpu":
-        return f"{s}: середній CPU за вікно {_fmt(it['value'])} (місце {it['rank']} з {n_candidates})"
+        return f"{s}: mean CPU over the window {_fmt(it['value'])} (rank {it['rank']} of {n_candidates})"
     raise ValueError(f"unknown evidence kind {it['kind']!r}")
 
 
