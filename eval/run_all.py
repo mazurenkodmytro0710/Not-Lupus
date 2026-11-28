@@ -191,7 +191,7 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--split", choices=list(SPLITS), default="dev")
     ap.add_argument("--ab", action="store_true", help="A/B every layer combination")
-    ap.add_argument("--workers", type=int, default=6)
+    ap.add_argument("--workers", type=int, default=2)  # low default: 7.7 GB RAM machines get the job killed at 6
     args = ap.parse_args()
 
     cases = load_split(args.split)

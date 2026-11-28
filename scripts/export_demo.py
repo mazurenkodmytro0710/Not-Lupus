@@ -3,7 +3,7 @@
 Uses the real API through FastAPI's TestClient, so offline files are byte-for-byte what the live
 engine returns. Red-herring variants: top-3 alternative suspects per demo case (mode "all").
 
-Usage: python scripts/export_demo.py
+Usage: python scripts/export_demo.py [--eval-only]
 """
 import json
 import sys
@@ -37,6 +37,9 @@ def main() -> None:
     demo_ids = {opaque_id(d["case_id"]) for d in demo}
     write("cases.json", [c for c in get(client, "/api/cases") if c["id"] in demo_ids])
     write("eval.json", get(client, "/api/eval"))
+    if "--eval-only" in sys.argv:  # investigations are unchanged while the engine is frozen
+        print("refreshed cases.json and eval.json only")
+        return
     for d in demo:
         oid = opaque_id(d["case_id"])
         for mode in ("all", "restricted"):
