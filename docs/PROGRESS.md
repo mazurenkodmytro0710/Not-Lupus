@@ -156,3 +156,46 @@ Known dev miss kept visible: OB checkout delay_2 → emailservice (callee inside
 - Done: NSigma + BARO (reimplemented from the papers, marked as such), Red Herring mode, noise robustness.
 - Not done: LLM paraphrase of the explanation (deterministic templates already cite evidence ids;
   skipped to keep the demo dependency-free). `src/house_agent.py` from main is untouched and still usable.
+
+## Verification before freeze
+- `pytest`: 58 passed; coverage of new code (`src/engine`, `src/api`) **93 %**.
+- **Clean run from scratch** in a fresh clone of the pushed branch (scratchpad), fresh venv:
+  `python tasks.py setup` → Python 3.11.18 (first attempt got the machine's Python 3.14 because `uv` was
+  only installed as a module → fixed `tasks.py` to find `python -m uv`), `python tasks.py test` (58 passed),
+  `python tasks.py eval` with **no feature cache** (cold) → dev summary **identical** to the committed one,
+  `python tasks.py demo` → UI + API on :8000, LIVE ENGINE, dashboard with holdout block, demo cases render,
+  0 console messages. RE2 case folders were linked (junctions) instead of re-downloading 2.8 GB.
+- Offline mode (API stopped): OFFLINE badge, 5 demo cases, Red Herring from precomputed files works.
+- **Not done:** `eval/noise.py --split holdout` was killed by the OS-level memory guard after ~1 h and not
+  restarted (instruction from the harness: do not restart memory-killed jobs unattended). Robustness numbers
+  are dev-30 only. To run it later: `python eval/noise.py --split holdout --workers 2` (fewer workers = less RAM).
+  The Vite dev server was killed the same way (irrelevant: `tasks.py demo` serves the built UI).
+
+# FINAL SUMMARY (tag `v-demo`)
+
+**Numbers (holdout, 239 unseen cases, single run after freezing):**
+- top-1 all services (no prior): **Not Lupus 90.4 %** vs main's rule 79.5 %, N-Sigma 74.5 %, naive CPU 48.1 %,
+  BARO 23.0 %. Top-3 94.1 %, MRR 0.931.
+- top-1 restricted (label prior, like main): **93.7 %** vs main 88.3 %, N-Sigma 90.8 %, BARO 82.0 %, naive 55.2 %.
+  Top-3 98.7 %, MRR 0.964. → requirement "not worse than 88 %" met.
+- Anti-bias (all): kept the obvious suspect 103× — always correctly; overturned it 136× and found the true
+  cause 113×.
+- Fault type: 67–69 % (dev 90–93 % — overfit, said openly).
+- Robustness (dev-30): mild corruptions → no change; red herring → fooled 6.7 % vs 30 % for main's rule.
+
+**What works:** engine (evidence rule + layers C, T; hypotheses with devil's-advocate checks, deterministic
+confidence, evidence ids, explanation), `eval/run_all.py`, `eval/noise.py`, FastAPI, React UI (dashboard,
+workspace with replay, hypothesis board, React Flow graph, timeline, evidence panel, final diagnosis chain,
+ground-truth reveal, Red Herring mode, Naive vs Not Lupus), offline fallback, 58 tests, one-command run.
+
+**Not done:** LLM paraphrase (P2, deliberately skipped); holdout robustness run (memory); severity sweep of
+the corruptions; RCAEval package baselines (ours are reimplementations); RE1/RE3 generalisation.
+
+**Run the demo:** `python tasks.py setup` → (optional `python tasks.py data`) → `python tasks.py demo` →
+http://127.0.0.1:8000. Without data: offline badge, 5 prepared cases. Script: docs/PITCH.md.
+
+**Pitch risks:** (1) "restricted" uses a label-derived prior → lead with the all-services number;
+(2) fault-type accuracy is mediocre on holdout → don't oversell it; (3) robustness only on dev and only mild
+corruption → say so; (4) one known failure pattern: network delay on a caller makes its callee look guilty
+(dev checkout delay_2); (5) Chrome extension could not drive the browser on this machine — screenshots were
+taken with the DevTools browser; rehearse the live demo on the presenting laptop.

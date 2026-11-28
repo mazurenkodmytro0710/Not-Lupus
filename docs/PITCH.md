@@ -39,7 +39,8 @@ Anti-bias on holdout (all services): when Not Lupus keeps the obvious suspect it
 103/103 times; it overturned it 136 times and found the true cause in 113 of them.
 Robustness (dev-30): under a planted red herring the base rule is fooled 30 % of the time,
 Not Lupus 6.7 %. Missing values, noise, outliers, delayed series, ±60 s jitter: no loss
-(see honest caveat below). Holdout robustness: `eval/results/noise_holdout.json`.
+(see honest caveat below). Robustness was measured on dev-30 only — the holdout robustness run
+was stopped by the machine (low memory) and not repeated.
 
 ## 3:30–4:15 · How (technical execution 20 %)
 - Evidence pack: each service vs **its own** pre-incident baseline (metrics + Drain3 log templates).
