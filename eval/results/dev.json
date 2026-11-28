@@ -344,7 +344,8 @@
           "rejected": 16,
           "rejected_correctly": 14,
           "rejected_and_found_true_cause": 13
-        }
+        },
+        "gt_not_in_candidates": 0
       },
       "restricted": {
         "cpu": {
@@ -686,7 +687,8 @@
           "rejected": 13,
           "rejected_correctly": 13,
           "rejected_and_found_true_cause": 12
-        }
+        },
+        "gt_not_in_candidates": 0
       }
     }
   },
@@ -2395,6 +2397,7 @@
         "n_candidates": 12,
         "fault_pred": "cpu",
         "fault_ok": true,
+        "gt_in_candidates": true,
         "obvious": "currencyservice",
         "layer_log": {
           "trace_locus": null,
@@ -2428,6 +2431,7 @@
         "n_candidates": 12,
         "fault_pred": "delay",
         "fault_ok": true,
+        "gt_in_candidates": true,
         "obvious": "currencyservice",
         "layer_log": {
           "trace_locus": {
@@ -2466,6 +2470,7 @@
         "n_candidates": 12,
         "fault_pred": "disk",
         "fault_ok": true,
+        "gt_in_candidates": true,
         "obvious": "currencyservice",
         "layer_log": {
           "trace_locus": {
@@ -2504,6 +2509,7 @@
         "n_candidates": 12,
         "fault_pred": "loss",
         "fault_ok": true,
+        "gt_in_candidates": true,
         "obvious": "currencyservice",
         "layer_log": {
           "trace_locus": {
@@ -2536,6 +2542,7 @@
         "n_candidates": 12,
         "fault_pred": "mem",
         "fault_ok": true,
+        "gt_in_candidates": true,
         "obvious": "currencyservice",
         "layer_log": {
           "trace_locus": {
@@ -2570,6 +2577,7 @@
         "n_candidates": 12,
         "fault_pred": "socket",
         "fault_ok": true,
+        "gt_in_candidates": true,
         "obvious": "currencyservice",
         "layer_log": {
           "trace_locus": null,
@@ -2603,6 +2611,7 @@
         "n_candidates": 12,
         "fault_pred": "cpu",
         "fault_ok": true,
+        "gt_in_candidates": true,
         "obvious": "currencyservice",
         "layer_log": {
           "trace_locus": {
@@ -2632,6 +2641,7 @@
         "n_candidates": 12,
         "fault_pred": "delay",
         "fault_ok": true,
+        "gt_in_candidates": true,
         "obvious": "currencyservice",
         "layer_log": {
           "trace_locus": {
@@ -2661,6 +2671,7 @@
         "n_candidates": 12,
         "fault_pred": "disk",
         "fault_ok": true,
+        "gt_in_candidates": true,
         "obvious": "currencyservice",
         "layer_log": {
           "trace_locus": {
@@ -2690,6 +2701,7 @@
         "n_candidates": 12,
         "fault_pred": "loss",
         "fault_ok": true,
+        "gt_in_candidates": true,
         "obvious": "currencyservice",
         "layer_log": {
           "trace_locus": {
@@ -2725,6 +2737,7 @@
         "n_candidates": 15,
         "fault_pred": "mem",
         "fault_ok": true,
+        "gt_in_candidates": true,
         "obvious": "carts",
         "layer_log": {
           "trace_locus": null,
@@ -2753,6 +2766,7 @@
         "n_candidates": 15,
         "fault_pred": "socket",
         "fault_ok": true,
+        "gt_in_candidates": true,
         "obvious": "carts",
         "layer_log": {
           "trace_locus": null,
@@ -2775,6 +2789,7 @@
         "n_candidates": 15,
         "fault_pred": "cpu",
         "fault_ok": true,
+        "gt_in_candidates": true,
         "obvious": "catalogue",
         "layer_log": {
           "trace_locus": null,
@@ -2797,6 +2812,7 @@
         "n_candidates": 15,
         "fault_pred": "delay",
         "fault_ok": true,
+        "gt_in_candidates": true,
         "obvious": "carts-db",
         "layer_log": {
           "trace_locus": null,
@@ -2825,6 +2841,7 @@
         "n_candidates": 15,
         "fault_pred": "disk",
         "fault_ok": true,
+        "gt_in_candidates": true,
         "obvious": "orders",
         "layer_log": {
           "trace_locus": null,
@@ -2863,6 +2880,7 @@
         "n_candidates": 15,
         "fault_pred": "loss",
         "fault_ok": true,
+        "gt_in_candidates": true,
         "obvious": "carts-db",
         "layer_log": {
           "trace_locus": null,
@@ -2896,6 +2914,7 @@
         "n_candidates": 15,
         "fault_pred": "mem",
         "fault_ok": true,
+        "gt_in_candidates": true,
         "obvious": "payment",
         "layer_log": {
           "trace_locus": null,
@@ -2918,6 +2937,7 @@
         "n_candidates": 15,
         "fault_pred": "socket",
         "fault_ok": true,
+        "gt_in_candidates": true,
         "obvious": "payment",
         "layer_log": {
           "trace_locus": null,
@@ -2951,6 +2971,7 @@
         "n_candidates": 15,
         "fault_pred": "cpu",
         "fault_ok": true,
+        "gt_in_candidates": true,
         "obvious": "carts-db",
         "layer_log": {
           "trace_locus": null,
@@ -2979,6 +3000,7 @@
         "n_candidates": 15,
         "fault_pred": "delay",
         "fault_ok": true,
+        "gt_in_candidates": true,
         "obvious": "front-end",
         "layer_log": {
           "trace_locus": null,
@@ -3001,6 +3023,7 @@
         "n_candidates": 68,
         "fault_pred": "disk",
         "fault_ok": true,
+        "gt_in_candidates": true,
         "obvious": "ts-auth-service",
         "layer_log": {
           "trace_locus": null,
@@ -3039,6 +3062,7 @@
         "n_candidates": 68,
         "fault_pred": "cpu",
         "fault_ok": false,
+        "gt_in_candidates": true,
         "obvious": "ts-auth-service",
         "layer_log": {
           "trace_locus": null,
@@ -3077,6 +3101,7 @@
         "n_candidates": 68,
         "fault_pred": "delay",
         "fault_ok": false,
+        "gt_in_candidates": true,
         "obvious": "ts-order-service",
         "layer_log": {
           "trace_locus": {
@@ -3106,6 +3131,7 @@
         "n_candidates": 68,
         "fault_pred": "socket",
         "fault_ok": true,
+        "gt_in_candidates": true,
         "obvious": "ts-order-service",
         "layer_log": {
           "trace_locus": {
@@ -3146,6 +3172,7 @@
         "n_candidates": 68,
         "fault_pred": "cpu",
         "fault_ok": true,
+        "gt_in_candidates": true,
         "obvious": "ts-route-service",
         "layer_log": {
           "trace_locus": {
@@ -3190,6 +3217,7 @@
         "n_candidates": 68,
         "fault_pred": "delay",
         "fault_ok": true,
+        "gt_in_candidates": true,
         "obvious": "ts-auth-service",
         "layer_log": {
           "trace_locus": {
@@ -3224,6 +3252,7 @@
         "n_candidates": 68,
         "fault_pred": "disk",
         "fault_ok": true,
+        "gt_in_candidates": true,
         "obvious": "ts-train-service",
         "layer_log": {
           "trace_locus": {
@@ -3263,6 +3292,7 @@
         "n_candidates": 68,
         "fault_pred": "delay",
         "fault_ok": false,
+        "gt_in_candidates": true,
         "obvious": "ts-auth-service",
         "layer_log": {
           "trace_locus": {
@@ -3307,6 +3337,7 @@
         "n_candidates": 68,
         "fault_pred": "mem",
         "fault_ok": true,
+        "gt_in_candidates": true,
         "obvious": "ts-travel-service",
         "layer_log": {
           "trace_locus": {
@@ -3340,6 +3371,7 @@
         "n_candidates": 68,
         "fault_pred": "socket",
         "fault_ok": true,
+        "gt_in_candidates": true,
         "obvious": "ts-travel-service",
         "layer_log": {
           "trace_locus": null,
@@ -5063,6 +5095,7 @@
         "n_candidates": 5,
         "fault_pred": "cpu",
         "fault_ok": true,
+        "gt_in_candidates": true,
         "obvious": "currencyservice",
         "layer_log": {
           "trace_locus": null,
@@ -5091,6 +5124,7 @@
         "n_candidates": 5,
         "fault_pred": "delay",
         "fault_ok": true,
+        "gt_in_candidates": true,
         "obvious": "currencyservice",
         "layer_log": {
           "trace_locus": {
@@ -5129,6 +5163,7 @@
         "n_candidates": 5,
         "fault_pred": "disk",
         "fault_ok": true,
+        "gt_in_candidates": true,
         "obvious": "currencyservice",
         "layer_log": {
           "trace_locus": {
@@ -5167,6 +5202,7 @@
         "n_candidates": 5,
         "fault_pred": "loss",
         "fault_ok": true,
+        "gt_in_candidates": true,
         "obvious": "currencyservice",
         "layer_log": {
           "trace_locus": {
@@ -5199,6 +5235,7 @@
         "n_candidates": 5,
         "fault_pred": "mem",
         "fault_ok": true,
+        "gt_in_candidates": true,
         "obvious": "currencyservice",
         "layer_log": {
           "trace_locus": {
@@ -5233,6 +5270,7 @@
         "n_candidates": 5,
         "fault_pred": "socket",
         "fault_ok": true,
+        "gt_in_candidates": true,
         "obvious": "currencyservice",
         "layer_log": {
           "trace_locus": null,
@@ -5261,6 +5299,7 @@
         "n_candidates": 5,
         "fault_pred": "cpu",
         "fault_ok": true,
+        "gt_in_candidates": true,
         "obvious": "currencyservice",
         "layer_log": {
           "trace_locus": {
@@ -5290,6 +5329,7 @@
         "n_candidates": 5,
         "fault_pred": "delay",
         "fault_ok": true,
+        "gt_in_candidates": true,
         "obvious": "currencyservice",
         "layer_log": {
           "trace_locus": {
@@ -5319,6 +5359,7 @@
         "n_candidates": 5,
         "fault_pred": "disk",
         "fault_ok": true,
+        "gt_in_candidates": true,
         "obvious": "currencyservice",
         "layer_log": {
           "trace_locus": {
@@ -5348,6 +5389,7 @@
         "n_candidates": 5,
         "fault_pred": "loss",
         "fault_ok": true,
+        "gt_in_candidates": true,
         "obvious": "currencyservice",
         "layer_log": {
           "trace_locus": {
@@ -5377,6 +5419,7 @@
         "n_candidates": 5,
         "fault_pred": "mem",
         "fault_ok": true,
+        "gt_in_candidates": true,
         "obvious": "carts",
         "layer_log": {
           "trace_locus": null,
@@ -5399,6 +5442,7 @@
         "n_candidates": 5,
         "fault_pred": "socket",
         "fault_ok": true,
+        "gt_in_candidates": true,
         "obvious": "carts",
         "layer_log": {
           "trace_locus": null,
@@ -5421,6 +5465,7 @@
         "n_candidates": 5,
         "fault_pred": "cpu",
         "fault_ok": true,
+        "gt_in_candidates": true,
         "obvious": "catalogue",
         "layer_log": {
           "trace_locus": null,
@@ -5443,6 +5488,7 @@
         "n_candidates": 5,
         "fault_pred": "delay",
         "fault_ok": true,
+        "gt_in_candidates": true,
         "obvious": "orders",
         "layer_log": {
           "trace_locus": null,
@@ -5471,6 +5517,7 @@
         "n_candidates": 5,
         "fault_pred": "disk",
         "fault_ok": true,
+        "gt_in_candidates": true,
         "obvious": "orders",
         "layer_log": {
           "trace_locus": null,
@@ -5509,6 +5556,7 @@
         "n_candidates": 5,
         "fault_pred": "loss",
         "fault_ok": true,
+        "gt_in_candidates": true,
         "obvious": "carts",
         "layer_log": {
           "trace_locus": null,
@@ -5537,6 +5585,7 @@
         "n_candidates": 5,
         "fault_pred": "mem",
         "fault_ok": true,
+        "gt_in_candidates": true,
         "obvious": "payment",
         "layer_log": {
           "trace_locus": null,
@@ -5559,6 +5608,7 @@
         "n_candidates": 5,
         "fault_pred": "socket",
         "fault_ok": true,
+        "gt_in_candidates": true,
         "obvious": "payment",
         "layer_log": {
           "trace_locus": null,
@@ -5587,6 +5637,7 @@
         "n_candidates": 5,
         "fault_pred": "cpu",
         "fault_ok": true,
+        "gt_in_candidates": true,
         "obvious": "user",
         "layer_log": {
           "trace_locus": null,
@@ -5609,6 +5660,7 @@
         "n_candidates": 5,
         "fault_pred": "delay",
         "fault_ok": true,
+        "gt_in_candidates": true,
         "obvious": "carts",
         "layer_log": {
           "trace_locus": null,
@@ -5637,6 +5689,7 @@
         "n_candidates": 5,
         "fault_pred": "disk",
         "fault_ok": true,
+        "gt_in_candidates": true,
         "obvious": "ts-auth-service",
         "layer_log": {
           "trace_locus": null,
@@ -5665,6 +5718,7 @@
         "n_candidates": 5,
         "fault_pred": "delay",
         "fault_ok": false,
+        "gt_in_candidates": true,
         "obvious": "ts-auth-service",
         "layer_log": {
           "trace_locus": null,
@@ -5693,6 +5747,7 @@
         "n_candidates": 5,
         "fault_pred": "mem",
         "fault_ok": true,
+        "gt_in_candidates": true,
         "obvious": "ts-order-service",
         "layer_log": {
           "trace_locus": {
@@ -5732,6 +5787,7 @@
         "n_candidates": 5,
         "fault_pred": "socket",
         "fault_ok": true,
+        "gt_in_candidates": true,
         "obvious": "ts-order-service",
         "layer_log": {
           "trace_locus": {
@@ -5761,6 +5817,7 @@
         "n_candidates": 5,
         "fault_pred": "cpu",
         "fault_ok": true,
+        "gt_in_candidates": true,
         "obvious": "ts-route-service",
         "layer_log": {
           "trace_locus": {
@@ -5805,6 +5862,7 @@
         "n_candidates": 5,
         "fault_pred": "delay",
         "fault_ok": true,
+        "gt_in_candidates": true,
         "obvious": "ts-auth-service",
         "layer_log": {
           "trace_locus": {
@@ -5839,6 +5897,7 @@
         "n_candidates": 5,
         "fault_pred": "disk",
         "fault_ok": true,
+        "gt_in_candidates": true,
         "obvious": "ts-train-service",
         "layer_log": {
           "trace_locus": {
@@ -5867,6 +5926,7 @@
         "n_candidates": 5,
         "fault_pred": "delay",
         "fault_ok": false,
+        "gt_in_candidates": true,
         "obvious": "ts-auth-service",
         "layer_log": {
           "trace_locus": {
@@ -5906,6 +5966,7 @@
         "n_candidates": 5,
         "fault_pred": "mem",
         "fault_ok": true,
+        "gt_in_candidates": true,
         "obvious": "ts-travel-service",
         "layer_log": {
           "trace_locus": {
@@ -5939,6 +6000,7 @@
         "n_candidates": 5,
         "fault_pred": "socket",
         "fault_ok": true,
+        "gt_in_candidates": true,
         "obvious": "ts-travel-service",
         "layer_log": {
           "trace_locus": null,

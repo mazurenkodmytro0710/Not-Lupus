@@ -292,3 +292,45 @@ Restricted mode follows the same pattern (93.7 clean; 92.5 / 74.1 under mild / s
 **Where accuracy starts to fall:** only under a strong asymmetric false lead (−17 pts) and slightly under a
 4-minute start-time error (−1.7 pts). Note that "logs + traces lost" helps main's rule (79.5 → 90.0): its
 false leads come from logs — the same effect layer C removes.
+
+## Clean run from scratch, session 2 (done)
+Fresh clone of the pushed branch (295c874) in the scratchpad (`fresh2`; the old clone with junctions was left
+alone so nothing could be deleted through a junction): `python tasks.py setup` → Python 3.11.18, exit 0;
+`test` → **100 passed**; `eval` (cold, no feature cache, RE2 + RE3 folders linked) → dev summary identical to the
+committed one except a newly added field (`gt_not_in_candidates`; all numbers equal) → committed dev.json
+replaced with the fresh output; `demo` → LIVE ENGINE, dashboard shows holdout / RE3 / dev / robustness blocks,
+three demo investigations computed cold, AUXILIARY fault-type tag present, 0 console messages.
+`eval/run_all.py` default workers lowered 6 → 2 (this 7.7 GB machine kills big process pools).
+
+# FINAL SUMMARY, session 2 (tag `v-demo-2`)
+
+**Accuracy (top-1, all services = no prior; frozen engine):**
+- RE2 holdout (239): **Not Lupus 90.4 %** vs naive 48.1 %, N-Sigma 82.0 %, main's rule 79.5 %, BARO 31.8 %.
+  Restricted: 93.7 % (N-Sigma 91.6, main 88.3, BARO 87.4, naive 55.2).
+- RE3 out-of-distribution (90, code-level faults, never seen): **Not Lupus 83.3 % (top-3 100 %)** vs naive 60.0,
+  N-Sigma 67.8, main's rule 44.4, BARO 15.6. Drop vs RE2 explained (different fault family; Sock Shop without
+  traces 67 %); layer C carries the generalisation (49/50 base misses were log-only accusations).
+- Anti-bias (holdout): kept the obvious suspect 103× → 103 correct; overturned it 136× → true cause 113×.
+- Robustness (holdout): symmetric corruption up to the severe level 90.0–91.6 %; start time ±240 s 88.7 %;
+  red herring mild 89.5 % (decoy blamed 4.2 % vs 39.3 % for main's rule), severe **73.2 %** (23.0 % vs 78.7 %) —
+  the only clear drop.
+- Fault type: auxiliary only (67–69 % holdout), labelled as such in UI/PITCH/README.
+
+**Done this session:** merge with main (no conflicts beyond .gitignore, 100 tests), BARO/N-Sigma verified
+against RCAEval code (bugs fixed; 0 score difference on 8,620 columns), severe noise level + fast resumable
+harness, holdout robustness complete, RE3 table in eval/Dashboard/PITCH, fault type demoted to auxiliary,
+PITCH v2 (headline 90.4 vs 48.1, anti-bias slide, red herring slide, RE3 slide, screenshot backup plan),
+4 backup screenshots in docs/img/, clean run from scratch.
+
+**Not done / caveats:** multi-source BARO (`mmbaro`) not reimplemented; RE1 not used (teammate reserved it for
+tuning); no LLM paraphrase; robustness on RE3 not measured; the two holdout-robustness background attempts
+were killed by the OS memory guard — the final table was produced in guarded foreground chunks (same code,
+same seeds, checkpoint in `eval/results/noise_holdout.jsonl`).
+
+**Run the demo:** `python tasks.py setup` → `python tasks.py demo` → http://127.0.0.1:8000 (works without the
+dataset: offline bundle). Backup: `docs/img/{dashboard,investigation,herring,compare}.jpeg`, order in PITCH.
+
+**Pitch risks:** lead with all-services numbers (restricted prior is label-derived and breaks on RE3);
+BARO is metric-only — do not compare with the paper; fault type is auxiliary; severe red herring still
+fools us 23 % of the time — say it; rehearse on the presenting laptop (this machine has 7.7 GB RAM and the
+Chrome extension could not drive the browser here).
