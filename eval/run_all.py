@@ -146,8 +146,8 @@ def print_table(res: dict, title: str) -> None:
 
 def run_ab(split: str, cases: list[dict], feats: dict, root_causes: set[str]) -> None:
     ab = []
-    for v, t, o in itertools.product([False, True], repeat=3):
-        layers = Layers(victim=v, trace_promote=t, onset=o)
+    for c, v, t, o in itertools.product([False, True], repeat=4):
+        layers = Layers(corroborate=c, victim=v, trace_promote=t, onset=o)
         res = report(evaluate(cases, feats, root_causes, layers), layers)
         ab.append({"layers": layers.name(), **{m: res["modes"][m]["notlupus"]["overall"] for m in MODES}})
     print(f"\nA/B on {split} ({len(cases)} cases): notlupus overall per layer set")

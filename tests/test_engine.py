@@ -196,3 +196,17 @@ def test_confidence_is_deterministic_and_bounded():
     c1, parts = confidence("a", ["a", "b"], scores, checks)
     assert c1 == confidence("a", ["a", "b"], scores, checks)[0]
     assert parts["separation"] == 0.9 and parts["agreement"] == pytest.approx(0.667, abs=1e-3)
+
+
+def test_corroboration_caps_log_only_accusation():
+    from src.engine.rank import apply_corroboration, corroborated_score
+    infos = {"loud": {"score": 30.0, "metric_score": 0.1, "log_score": 30.0},
+             "real": {"score": 8.0, "metric_score": 8.0, "log_score": 0.0}}
+    assert corroborated_score(infos["loud"]) == pytest.approx(0.2)
+    order, capped = apply_corroboration(["loud", "real"], infos)
+    assert order == ["real", "loud"] and capped[0]["service"] == "loud"
+
+
+def test_corroboration_keeps_log_signal_backed_by_metrics():
+    from src.engine.rank import corroborated_score
+    assert corroborated_score({"score": 5.0, "metric_score": 3.0, "log_score": 5.0}) == 5.0

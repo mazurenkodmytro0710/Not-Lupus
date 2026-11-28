@@ -1,0 +1,17 @@
+[
+  {"case_id": "re2ob_emailservice_mem_2", "order": 1,
+   "title": "Boutique checkout is slow — CPU points at currency",
+   "story": "Naive CPU blames currencyservice (busiest all along). Traces show frontend -> checkout -> email: callers slowed only because their callee did. Not Lupus rejects currency (already high before, did not change), marks checkout and frontend as victims and finds emailservice (memory fault)."},
+  {"case_id": "re2tt_ts-route-service_delay_2", "order": 2,
+   "title": "Train Ticket: 60+ services, everything is slow",
+   "story": "Obvious suspect ts-auth-service (highest CPU, unchanged). ts-travel / ts-travel2 are slower but their callees explain it. A log storm in ts-order-other-service is capped as an uncorroborated false lead. Root: ts-route-service, network delay."},
+  {"case_id": "re2ob_productcatalogservice_delay_2", "order": 3,
+   "title": "Boutique product pages crawl",
+   "story": "Network delay on a leaf service: its own spans stay flat, the slowdown shows up in recommendationservice and frontend. Not Lupus localises it to productcatalogservice."},
+  {"case_id": "re2tt_ts-train-service_disk_3", "order": 4,
+   "title": "Train Ticket: when the obvious suspect IS guilty",
+   "story": "Anti-bias is not contrarianism: the obvious suspect ts-train-service really changed (disk I/O exploded) and Not Lupus keeps it."},
+  {"case_id": "re2ss_user_cpu_1", "order": 5,
+   "title": "Sock Shop: no traces at all",
+   "story": "Sock Shop has no traces in RE2. Naive CPU blames carts-db; metrics and logs alone identify the user service (CPU fault). No graph is drawn because none can be proven."}
+]

@@ -2,7 +2,7 @@
   "split": "dev",
   "n_cases": 30,
   "summary": {
-    "layers": "T",
+    "layers": "C+T",
     "modes": {
       "all": {
         "cpu": {
@@ -140,9 +140,9 @@
         "notlupus": {
           "overall": {
             "n": 30,
-            "top1": 0.8666666666666667,
-            "top3": 0.9333333333333333,
-            "mrr": 0.8988888888888888
+            "top1": 0.9,
+            "top3": 0.9666666666666667,
+            "mrr": 0.9311111111111111
           },
           "per_system": {
             "ob": {
@@ -159,9 +159,9 @@
             },
             "tt": {
               "n": 10,
-              "top1": 0.7,
-              "top3": 0.8,
-              "mrr": 0.7633333333333333
+              "top1": 0.8,
+              "top3": 0.9,
+              "mrr": 0.86
             }
           },
           "per_fault": {
@@ -186,8 +186,8 @@
             "loss": {
               "n": 5,
               "top1": 0.8,
-              "top3": 0.8,
-              "mrr": 0.8400000000000001
+              "top3": 1.0,
+              "mrr": 0.9
             },
             "mem": {
               "n": 5,
@@ -197,19 +197,19 @@
             },
             "socket": {
               "n": 5,
-              "top1": 0.8,
+              "top1": 1.0,
               "top3": 1.0,
-              "mrr": 0.8666666666666666
+              "mrr": 1.0
             }
           }
         },
-        "fault_type_accuracy": 0.8666666666666667,
+        "fault_type_accuracy": 0.9,
         "anti_bias": {
           "n": 30,
           "obvious_suspect_correct": 16,
-          "accepted": 13,
-          "accepted_correctly": 13,
-          "rejected": 17,
+          "accepted": 14,
+          "accepted_correctly": 14,
+          "rejected": 16,
           "rejected_correctly": 14,
           "rejected_and_found_true_cause": 13
         }
@@ -350,9 +350,9 @@
         "notlupus": {
           "overall": {
             "n": 30,
-            "top1": 0.9333333333333333,
+            "top1": 0.9666666666666667,
             "top3": 1.0,
-            "mrr": 0.9666666666666667
+            "mrr": 0.9833333333333333
           },
           "per_system": {
             "ob": {
@@ -369,9 +369,9 @@
             },
             "tt": {
               "n": 10,
-              "top1": 0.9,
+              "top1": 1.0,
               "top3": 1.0,
-              "mrr": 0.95
+              "mrr": 1.0
             }
           },
           "per_fault": {
@@ -395,9 +395,9 @@
             },
             "loss": {
               "n": 5,
-              "top1": 0.8,
+              "top1": 1.0,
               "top3": 1.0,
-              "mrr": 0.9
+              "mrr": 1.0
             },
             "mem": {
               "n": 5,
@@ -417,9 +417,9 @@
         "anti_bias": {
           "n": 30,
           "obvious_suspect_correct": 17,
-          "accepted": 16,
-          "accepted_correctly": 16,
-          "rejected": 14,
+          "accepted": 17,
+          "accepted_correctly": 17,
+          "rejected": 13,
           "rejected_correctly": 13,
           "rejected_and_found_true_cause": 12
         }
@@ -1281,8 +1281,8 @@
         "prediction": "checkoutservice",
         "top3": [
           "checkoutservice",
-          "recommendationservice",
-          "paymentservice"
+          "paymentservice",
+          "emailservice"
         ],
         "n_candidates": 12,
         "fault_pred": "cpu",
@@ -1290,6 +1290,18 @@
         "obvious": "currencyservice",
         "layer_log": {
           "trace_locus": null,
+          "log_capped": [
+            {
+              "service": "recommendationservice",
+              "log_score": 7.7272727272727275,
+              "metric_score": 0.0003013353064111954
+            },
+            {
+              "service": "frontend",
+              "log_score": 0.03877221324717286,
+              "metric_score": 0.01487010421194461
+            }
+          ],
           "trace_promote": null
         }
       },
@@ -1321,6 +1333,13 @@
               "productcatalogservice"
             ]
           },
+          "log_capped": [
+            {
+              "service": "recommendationservice",
+              "log_score": 0.5714285714285714,
+              "metric_score": 0.0010506723746436018
+            }
+          ],
           "trace_promote": null
         }
       },
@@ -1352,6 +1371,13 @@
               "productcatalogservice"
             ]
           },
+          "log_capped": [
+            {
+              "service": "recommendationservice",
+              "log_score": 1.4,
+              "metric_score": 0.05241109811574671
+            }
+          ],
           "trace_promote": null
         }
       },
@@ -1383,6 +1409,7 @@
               "productcatalogservice"
             ]
           },
+          "log_capped": [],
           "trace_promote": null
         }
       },
@@ -1396,7 +1423,7 @@
         "top3": [
           "emailservice",
           "checkoutservice",
-          "recommendationservice"
+          "frontend"
         ],
         "n_candidates": 12,
         "fault_pred": "mem",
@@ -1410,6 +1437,13 @@
               "emailservice"
             ]
           },
+          "log_capped": [
+            {
+              "service": "recommendationservice",
+              "log_score": 1.3,
+              "metric_score": 0.02280869399784073
+            }
+          ],
           "trace_promote": null
         }
       },
@@ -1422,8 +1456,8 @@
         "prediction": "emailservice",
         "top3": [
           "emailservice",
-          "recommendationservice",
-          "redis"
+          "checkoutservice",
+          "paymentservice"
         ],
         "n_candidates": 12,
         "fault_pred": "socket",
@@ -1431,6 +1465,18 @@
         "obvious": "currencyservice",
         "layer_log": {
           "trace_locus": null,
+          "log_capped": [
+            {
+              "service": "recommendationservice",
+              "log_score": 0.625,
+              "metric_score": 0.015026062991370827
+            },
+            {
+              "service": "redis",
+              "log_score": 0.2,
+              "metric_score": 0.00024005118940568555
+            }
+          ],
           "trace_promote": null
         }
       },
@@ -1459,6 +1505,7 @@
               "recommendationservice"
             ]
           },
+          "log_capped": [],
           "trace_promote": null
         }
       },
@@ -1487,6 +1534,7 @@
               "recommendationservice"
             ]
           },
+          "log_capped": [],
           "trace_promote": null
         }
       },
@@ -1515,6 +1563,7 @@
               "recommendationservice"
             ]
           },
+          "log_capped": [],
           "trace_promote": null
         }
       },
@@ -1543,6 +1592,13 @@
               "recommendationservice"
             ]
           },
+          "log_capped": [
+            {
+              "service": "frontend",
+              "log_score": 206.1,
+              "metric_score": 6.923295065841562
+            }
+          ],
           "trace_promote": null
         }
       },
@@ -1555,8 +1611,8 @@
         "prediction": "carts",
         "top3": [
           "carts",
-          "front-end",
-          "orders"
+          "orders",
+          "front-end"
         ],
         "n_candidates": 15,
         "fault_pred": "mem",
@@ -1564,6 +1620,13 @@
         "obvious": "carts",
         "layer_log": {
           "trace_locus": null,
+          "log_capped": [
+            {
+              "service": "front-end",
+              "log_score": 0.4225352112676056,
+              "metric_score": 0.14802723077625082
+            }
+          ],
           "trace_promote": null
         }
       },
@@ -1585,6 +1648,7 @@
         "obvious": "carts",
         "layer_log": {
           "trace_locus": null,
+          "log_capped": [],
           "trace_promote": null
         }
       },
@@ -1606,6 +1670,7 @@
         "obvious": "catalogue",
         "layer_log": {
           "trace_locus": null,
+          "log_capped": [],
           "trace_promote": null
         }
       },
@@ -1619,7 +1684,7 @@
         "top3": [
           "catalogue",
           "front-end",
-          "user"
+          "session-db"
         ],
         "n_candidates": 15,
         "fault_pred": "delay",
@@ -1627,6 +1692,13 @@
         "obvious": "carts-db",
         "layer_log": {
           "trace_locus": null,
+          "log_capped": [
+            {
+              "service": "user",
+              "log_score": 0.7857142857142857,
+              "metric_score": 0.008757110143135915
+            }
+          ],
           "trace_promote": null
         }
       },
@@ -1640,7 +1712,7 @@
         "top3": [
           "orders",
           "carts",
-          "front-end"
+          "session-db"
         ],
         "n_candidates": 15,
         "fault_pred": "disk",
@@ -1648,6 +1720,23 @@
         "obvious": "orders",
         "layer_log": {
           "trace_locus": null,
+          "log_capped": [
+            {
+              "service": "carts",
+              "log_score": 0.45454545454545453,
+              "metric_score": 0.22229352560333324
+            },
+            {
+              "service": "front-end",
+              "log_score": 0.31746031746031744,
+              "metric_score": 0.01716546923375241
+            },
+            {
+              "service": "user",
+              "log_score": 0.15510204081632653,
+              "metric_score": 0.01073182217818307
+            }
+          ],
           "trace_promote": null
         }
       },
@@ -1660,8 +1749,8 @@
         "prediction": "orders",
         "top3": [
           "orders",
-          "front-end",
-          "shipping"
+          "shipping",
+          "front-end"
         ],
         "n_candidates": 15,
         "fault_pred": "loss",
@@ -1669,6 +1758,18 @@
         "obvious": "carts-db",
         "layer_log": {
           "trace_locus": null,
+          "log_capped": [
+            {
+              "service": "front-end",
+              "log_score": 5.7,
+              "metric_score": 0.6171502787177916
+            },
+            {
+              "service": "orders-db",
+              "log_score": 0.4,
+              "metric_score": 0.11178918169209436
+            }
+          ],
           "trace_promote": null
         }
       },
@@ -1690,6 +1791,7 @@
         "obvious": "payment",
         "layer_log": {
           "trace_locus": null,
+          "log_capped": [],
           "trace_promote": null
         }
       },
@@ -1703,7 +1805,7 @@
         "top3": [
           "payment",
           "orders",
-          "carts"
+          "shipping"
         ],
         "n_candidates": 15,
         "fault_pred": "socket",
@@ -1711,6 +1813,18 @@
         "obvious": "payment",
         "layer_log": {
           "trace_locus": null,
+          "log_capped": [
+            {
+              "service": "carts",
+              "log_score": 1.0,
+              "metric_score": 0.06361803875309467
+            },
+            {
+              "service": "front-end",
+              "log_score": 0.24358974358974358,
+              "metric_score": 0.08054470336906405
+            }
+          ],
           "trace_promote": null
         }
       },
@@ -1724,7 +1838,7 @@
         "top3": [
           "user",
           "orders",
-          "carts-db"
+          "front-end"
         ],
         "n_candidates": 15,
         "fault_pred": "cpu",
@@ -1732,6 +1846,13 @@
         "obvious": "carts-db",
         "layer_log": {
           "trace_locus": null,
+          "log_capped": [
+            {
+              "service": "carts-db",
+              "log_score": 1.8431372549019607,
+              "metric_score": 0.36043034505257693
+            }
+          ],
           "trace_promote": null
         }
       },
@@ -1753,6 +1874,7 @@
         "obvious": "front-end",
         "layer_log": {
           "trace_locus": null,
+          "log_capped": [],
           "trace_promote": null
         }
       },
@@ -1765,8 +1887,8 @@
         "prediction": "ts-auth-service",
         "top3": [
           "ts-auth-service",
-          "ts-order-other-service",
-          "ts-seat-service"
+          "ts-seat-service",
+          "ts-route-plan-service"
         ],
         "n_candidates": 68,
         "fault_pred": "disk",
@@ -1774,6 +1896,23 @@
         "obvious": "ts-auth-service",
         "layer_log": {
           "trace_locus": null,
+          "log_capped": [
+            {
+              "service": "ts-order-other-service",
+              "log_score": 8.9,
+              "metric_score": 0.2621043990909714
+            },
+            {
+              "service": "ts-seat-service",
+              "log_score": 8.4,
+              "metric_score": 1.101745884588942
+            },
+            {
+              "service": "ts-order-service",
+              "log_score": 2.1,
+              "metric_score": 0.01744786654159334
+            }
+          ],
           "trace_promote": null
         }
       },
@@ -1782,19 +1921,36 @@
         "system": "tt",
         "fault": "loss",
         "ground_truth": "ts-auth-service",
-        "rank": 5,
-        "prediction": "ts-order-other-service",
+        "rank": 2,
+        "prediction": "ts-price-service",
         "top3": [
-          "ts-order-other-service",
-          "ts-seat-service",
-          "ts-order-service"
+          "ts-price-service",
+          "ts-auth-service",
+          "ts-ticketinfo-service"
         ],
         "n_candidates": 68,
-        "fault_pred": "delay",
+        "fault_pred": "cpu",
         "fault_ok": false,
         "obvious": "ts-auth-service",
         "layer_log": {
           "trace_locus": null,
+          "log_capped": [
+            {
+              "service": "ts-order-other-service",
+              "log_score": 13.5,
+              "metric_score": 0.13754035900231268
+            },
+            {
+              "service": "ts-seat-service",
+              "log_score": 13.4,
+              "metric_score": 0.07524611530288985
+            },
+            {
+              "service": "ts-order-service",
+              "log_score": 1.9,
+              "metric_score": 0.002944481645140006
+            }
+          ],
           "trace_promote": null
         }
       },
@@ -1823,6 +1979,7 @@
               "ts-station-service"
             ]
           },
+          "log_capped": [],
           "trace_promote": null
         }
       },
@@ -1835,8 +1992,8 @@
         "prediction": "ts-order-service",
         "top3": [
           "ts-order-service",
-          "ts-order-other-service",
-          "ts-seat-service"
+          "ts-security-service",
+          "ts-preserve-service"
         ],
         "n_candidates": 68,
         "fault_pred": "socket",
@@ -1851,6 +2008,18 @@
               "ts-station-service"
             ]
           },
+          "log_capped": [
+            {
+              "service": "ts-order-other-service",
+              "log_score": 7.5,
+              "metric_score": 0.13013710718719443
+            },
+            {
+              "service": "ts-seat-service",
+              "log_score": 7.4,
+              "metric_score": 0.4247156136204289
+            }
+          ],
           "trace_promote": null
         }
       },
@@ -1863,8 +2032,8 @@
         "prediction": "ts-route-service",
         "top3": [
           "ts-route-service",
-          "ts-order-other-service",
-          "ts-seat-service"
+          "ts-basic-service",
+          "ts-travel-service"
         ],
         "n_candidates": 68,
         "fault_pred": "cpu",
@@ -1878,16 +2047,24 @@
               "ts-route-service"
             ]
           },
-          "trace_promote": {
-            "service": "ts-route-service",
-            "from_rank": 3,
-            "over": "ts-order-other-service",
-            "deepest_slow": "ts-route-service",
-            "self_degradation": 17.387474674009038,
-            "locus": [
-              "ts-route-service"
-            ]
-          }
+          "log_capped": [
+            {
+              "service": "ts-order-other-service",
+              "log_score": 10.7,
+              "metric_score": 0.2633456774926156
+            },
+            {
+              "service": "ts-seat-service",
+              "log_score": 10.0,
+              "metric_score": 0.6753938203759758
+            },
+            {
+              "service": "ts-ticketinfo-service",
+              "log_score": 2.5,
+              "metric_score": 0.7925235785930389
+            }
+          ],
+          "trace_promote": null
         }
       },
       {
@@ -1914,6 +2091,13 @@
               "ts-route-service"
             ]
           },
+          "log_capped": [
+            {
+              "service": "ts-order-other-service",
+              "log_score": 13.7,
+              "metric_score": 0.1906829111899546
+            }
+          ],
           "trace_promote": null
         }
       },
@@ -1926,8 +2110,8 @@
         "prediction": "ts-train-service",
         "top3": [
           "ts-train-service",
-          "ts-order-other-service",
-          "ts-seat-service"
+          "ts-inside-payment-service",
+          "ts-order-service"
         ],
         "n_candidates": 68,
         "fault_pred": "disk",
@@ -1941,6 +2125,18 @@
               "ts-train-service"
             ]
           },
+          "log_capped": [
+            {
+              "service": "ts-order-other-service",
+              "log_score": 16.5,
+              "metric_score": 0.28532731860187893
+            },
+            {
+              "service": "ts-seat-service",
+              "log_score": 16.4,
+              "metric_score": 0.46352711623240045
+            }
+          ],
           "trace_promote": null
         }
       },
@@ -1953,8 +2149,8 @@
         "prediction": "ts-train-service",
         "top3": [
           "ts-train-service",
-          "ts-order-other-service",
-          "ts-seat-service"
+          "ts-seat-service",
+          "ts-admin-travel-service"
         ],
         "n_candidates": 68,
         "fault_pred": "delay",
@@ -1968,16 +2164,24 @@
               "ts-train-service"
             ]
           },
-          "trace_promote": {
-            "service": "ts-train-service",
-            "from_rank": 3,
-            "over": "ts-order-other-service",
-            "deepest_slow": "ts-train-service",
-            "self_degradation": 44.03741990602307,
-            "locus": [
-              "ts-train-service"
-            ]
-          }
+          "log_capped": [
+            {
+              "service": "ts-order-other-service",
+              "log_score": 23.9,
+              "metric_score": 0.12056778709654195
+            },
+            {
+              "service": "ts-seat-service",
+              "log_score": 23.8,
+              "metric_score": 3.1802226583704107
+            },
+            {
+              "service": "ts-travel-service",
+              "log_score": 5.0,
+              "metric_score": 1.2170944311299274
+            }
+          ],
+          "trace_promote": null
         }
       },
       {
@@ -2009,6 +2213,7 @@
               "ts-travel-service"
             ]
           },
+          "log_capped": [],
           "trace_promote": null
         }
       },
@@ -2017,19 +2222,31 @@
         "system": "tt",
         "fault": "socket",
         "ground_truth": "ts-travel-service",
-        "rank": 3,
-        "prediction": "ts-order-other-service",
+        "rank": 1,
+        "prediction": "ts-travel-service",
         "top3": [
-          "ts-order-other-service",
+          "ts-travel-service",
           "ts-seat-service",
-          "ts-travel-service"
+          "ts-preserve-service"
         ],
         "n_candidates": 68,
-        "fault_pred": "delay",
-        "fault_ok": false,
+        "fault_pred": "socket",
+        "fault_ok": true,
         "obvious": "ts-travel-service",
         "layer_log": {
           "trace_locus": null,
+          "log_capped": [
+            {
+              "service": "ts-order-other-service",
+              "log_score": 11.9,
+              "metric_score": 0.5830699955284206
+            },
+            {
+              "service": "ts-seat-service",
+              "log_score": 11.0,
+              "metric_score": 2.139179702513054
+            }
+          ],
           "trace_promote": null
         }
       }
@@ -2888,8 +3105,8 @@
         "prediction": "checkoutservice",
         "top3": [
           "checkoutservice",
-          "recommendationservice",
-          "emailservice"
+          "emailservice",
+          "currencyservice"
         ],
         "n_candidates": 5,
         "fault_pred": "cpu",
@@ -2897,6 +3114,13 @@
         "obvious": "currencyservice",
         "layer_log": {
           "trace_locus": null,
+          "log_capped": [
+            {
+              "service": "recommendationservice",
+              "log_score": 7.7272727272727275,
+              "metric_score": 0.0003013353064111954
+            }
+          ],
           "trace_promote": null
         }
       },
@@ -2910,7 +3134,7 @@
         "top3": [
           "emailservice",
           "checkoutservice",
-          "recommendationservice"
+          "currencyservice"
         ],
         "n_candidates": 5,
         "fault_pred": "delay",
@@ -2928,6 +3152,13 @@
               "productcatalogservice"
             ]
           },
+          "log_capped": [
+            {
+              "service": "recommendationservice",
+              "log_score": 0.5714285714285714,
+              "metric_score": 0.0010506723746436018
+            }
+          ],
           "trace_promote": null
         }
       },
@@ -2959,6 +3190,13 @@
               "productcatalogservice"
             ]
           },
+          "log_capped": [
+            {
+              "service": "recommendationservice",
+              "log_score": 1.4,
+              "metric_score": 0.05241109811574671
+            }
+          ],
           "trace_promote": null
         }
       },
@@ -2990,6 +3228,7 @@
               "productcatalogservice"
             ]
           },
+          "log_capped": [],
           "trace_promote": null
         }
       },
@@ -3003,7 +3242,7 @@
         "top3": [
           "emailservice",
           "checkoutservice",
-          "recommendationservice"
+          "currencyservice"
         ],
         "n_candidates": 5,
         "fault_pred": "mem",
@@ -3017,6 +3256,13 @@
               "emailservice"
             ]
           },
+          "log_capped": [
+            {
+              "service": "recommendationservice",
+              "log_score": 1.3,
+              "metric_score": 0.02280869399784073
+            }
+          ],
           "trace_promote": null
         }
       },
@@ -3029,8 +3275,8 @@
         "prediction": "emailservice",
         "top3": [
           "emailservice",
-          "recommendationservice",
-          "checkoutservice"
+          "checkoutservice",
+          "recommendationservice"
         ],
         "n_candidates": 5,
         "fault_pred": "socket",
@@ -3038,6 +3284,13 @@
         "obvious": "currencyservice",
         "layer_log": {
           "trace_locus": null,
+          "log_capped": [
+            {
+              "service": "recommendationservice",
+              "log_score": 0.625,
+              "metric_score": 0.015026062991370827
+            }
+          ],
           "trace_promote": null
         }
       },
@@ -3066,6 +3319,7 @@
               "recommendationservice"
             ]
           },
+          "log_capped": [],
           "trace_promote": null
         }
       },
@@ -3094,6 +3348,7 @@
               "recommendationservice"
             ]
           },
+          "log_capped": [],
           "trace_promote": null
         }
       },
@@ -3122,6 +3377,7 @@
               "recommendationservice"
             ]
           },
+          "log_capped": [],
           "trace_promote": null
         }
       },
@@ -3150,6 +3406,7 @@
               "recommendationservice"
             ]
           },
+          "log_capped": [],
           "trace_promote": null
         }
       },
@@ -3171,6 +3428,7 @@
         "obvious": "carts",
         "layer_log": {
           "trace_locus": null,
+          "log_capped": [],
           "trace_promote": null
         }
       },
@@ -3192,6 +3450,7 @@
         "obvious": "carts",
         "layer_log": {
           "trace_locus": null,
+          "log_capped": [],
           "trace_promote": null
         }
       },
@@ -3213,6 +3472,7 @@
         "obvious": "catalogue",
         "layer_log": {
           "trace_locus": null,
+          "log_capped": [],
           "trace_promote": null
         }
       },
@@ -3225,8 +3485,8 @@
         "prediction": "catalogue",
         "top3": [
           "catalogue",
-          "user",
-          "carts"
+          "carts",
+          "user"
         ],
         "n_candidates": 5,
         "fault_pred": "delay",
@@ -3234,6 +3494,13 @@
         "obvious": "orders",
         "layer_log": {
           "trace_locus": null,
+          "log_capped": [
+            {
+              "service": "user",
+              "log_score": 0.7857142857142857,
+              "metric_score": 0.008757110143135915
+            }
+          ],
           "trace_promote": null
         }
       },
@@ -3247,7 +3514,7 @@
         "top3": [
           "orders",
           "carts",
-          "user"
+          "payment"
         ],
         "n_candidates": 5,
         "fault_pred": "disk",
@@ -3255,6 +3522,23 @@
         "obvious": "orders",
         "layer_log": {
           "trace_locus": null,
+          "log_capped": [
+            {
+              "service": "carts",
+              "log_score": 0.45454545454545453,
+              "metric_score": 0.22229352560333324
+            },
+            {
+              "service": "user",
+              "log_score": 0.15510204081632653,
+              "metric_score": 0.01073182217818307
+            },
+            {
+              "service": "catalogue",
+              "log_score": 0.02203856749311295,
+              "metric_score": 0.0048456115764433875
+            }
+          ],
           "trace_promote": null
         }
       },
@@ -3276,6 +3560,13 @@
         "obvious": "carts",
         "layer_log": {
           "trace_locus": null,
+          "log_capped": [
+            {
+              "service": "catalogue",
+              "log_score": 0.008287292817679558,
+              "metric_score": 0.0040892041707934505
+            }
+          ],
           "trace_promote": null
         }
       },
@@ -3297,6 +3588,7 @@
         "obvious": "payment",
         "layer_log": {
           "trace_locus": null,
+          "log_capped": [],
           "trace_promote": null
         }
       },
@@ -3318,6 +3610,13 @@
         "obvious": "payment",
         "layer_log": {
           "trace_locus": null,
+          "log_capped": [
+            {
+              "service": "carts",
+              "log_score": 1.0,
+              "metric_score": 0.06361803875309467
+            }
+          ],
           "trace_promote": null
         }
       },
@@ -3339,6 +3638,7 @@
         "obvious": "user",
         "layer_log": {
           "trace_locus": null,
+          "log_capped": [],
           "trace_promote": null
         }
       },
@@ -3360,6 +3660,13 @@
         "obvious": "carts",
         "layer_log": {
           "trace_locus": null,
+          "log_capped": [
+            {
+              "service": "carts",
+              "log_score": 0.14814814814814814,
+              "metric_score": 0.060419277714800004
+            }
+          ],
           "trace_promote": null
         }
       },
@@ -3372,8 +3679,8 @@
         "prediction": "ts-auth-service",
         "top3": [
           "ts-auth-service",
-          "ts-order-service",
-          "ts-train-service"
+          "ts-train-service",
+          "ts-travel-service"
         ],
         "n_candidates": 5,
         "fault_pred": "disk",
@@ -3381,6 +3688,13 @@
         "obvious": "ts-auth-service",
         "layer_log": {
           "trace_locus": null,
+          "log_capped": [
+            {
+              "service": "ts-order-service",
+              "log_score": 2.1,
+              "metric_score": 0.01744786654159334
+            }
+          ],
           "trace_promote": null
         }
       },
@@ -3389,12 +3703,12 @@
         "system": "tt",
         "fault": "loss",
         "ground_truth": "ts-auth-service",
-        "rank": 2,
-        "prediction": "ts-order-service",
+        "rank": 1,
+        "prediction": "ts-auth-service",
         "top3": [
-          "ts-order-service",
           "ts-auth-service",
-          "ts-travel-service"
+          "ts-travel-service",
+          "ts-train-service"
         ],
         "n_candidates": 5,
         "fault_pred": "delay",
@@ -3402,6 +3716,13 @@
         "obvious": "ts-auth-service",
         "layer_log": {
           "trace_locus": null,
+          "log_capped": [
+            {
+              "service": "ts-order-service",
+              "log_score": 1.9,
+              "metric_score": 0.002944481645140006
+            }
+          ],
           "trace_promote": null
         }
       },
@@ -3430,6 +3751,7 @@
               "ts-station-service"
             ]
           },
+          "log_capped": [],
           "trace_promote": {
             "service": "ts-order-service",
             "from_rank": 2,
@@ -3468,6 +3790,7 @@
               "ts-station-service"
             ]
           },
+          "log_capped": [],
           "trace_promote": null
         }
       },
@@ -3480,8 +3803,8 @@
         "prediction": "ts-route-service",
         "top3": [
           "ts-route-service",
-          "ts-train-service",
-          "ts-travel-service"
+          "ts-travel-service",
+          "ts-auth-service"
         ],
         "n_candidates": 5,
         "fault_pred": "cpu",
@@ -3495,6 +3818,23 @@
               "ts-route-service"
             ]
           },
+          "log_capped": [
+            {
+              "service": "ts-train-service",
+              "log_score": 2.5,
+              "metric_score": 0.1361363366496277
+            },
+            {
+              "service": "ts-travel-service",
+              "log_score": 2.5,
+              "metric_score": 1.1123466673999587
+            },
+            {
+              "service": "ts-order-service",
+              "log_score": 2.3,
+              "metric_score": 0.06589971147204281
+            }
+          ],
           "trace_promote": null
         }
       },
@@ -3522,6 +3862,13 @@
               "ts-route-service"
             ]
           },
+          "log_capped": [
+            {
+              "service": "ts-order-service",
+              "log_score": 2.3,
+              "metric_score": 0.37719730497858617
+            }
+          ],
           "trace_promote": null
         }
       },
@@ -3549,6 +3896,7 @@
               "ts-train-service"
             ]
           },
+          "log_capped": [],
           "trace_promote": null
         }
       },
@@ -3576,6 +3924,18 @@
               "ts-train-service"
             ]
           },
+          "log_capped": [
+            {
+              "service": "ts-travel-service",
+              "log_score": 5.0,
+              "metric_score": 1.2170944311299274
+            },
+            {
+              "service": "ts-order-service",
+              "log_score": 2.5,
+              "metric_score": 0.164696403473288
+            }
+          ],
           "trace_promote": null
         }
       },
@@ -3608,6 +3968,7 @@
               "ts-travel-service"
             ]
           },
+          "log_capped": [],
           "trace_promote": null
         }
       },
@@ -3620,8 +3981,8 @@
         "prediction": "ts-travel-service",
         "top3": [
           "ts-travel-service",
-          "ts-order-service",
-          "ts-route-service"
+          "ts-route-service",
+          "ts-order-service"
         ],
         "n_candidates": 5,
         "fault_pred": "socket",
@@ -3629,6 +3990,13 @@
         "obvious": "ts-travel-service",
         "layer_log": {
           "trace_locus": null,
+          "log_capped": [
+            {
+              "service": "ts-order-service",
+              "log_score": 0.5263157894736842,
+              "metric_score": 0.04747409405145661
+            }
+          ],
           "trace_promote": null
         }
       }

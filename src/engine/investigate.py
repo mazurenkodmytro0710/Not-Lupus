@@ -19,7 +19,7 @@ from src.engine.rank import PROMOTE, Layers, rerank, trace_locus
 from src.engine.traces import service_trace_summary
 from src.scoring import score_service
 
-DEFAULT_LAYERS = Layers(victim=False, trace_promote=True, onset=False)  # dev A/B: only T helps, see docs/PROGRESS.md
+DEFAULT_LAYERS = Layers(corroborate=True, victim=False, trace_promote=True, onset=False)  # dev A/B winner, see docs/PROGRESS.md
 N_HYPOTHESES = 4
 ALREADY_HIGH = 0.2      # obvious suspect: CPU rel change below this = "it was already high"
 DETECT_MIN = 0.5        # a candidate "deviates" when its frozen score is >= this
@@ -187,7 +187,7 @@ def rank_case(f: dict, candidates: list[str], layers: Layers) -> dict:
     for e in f["edges"]:
         callees.setdefault(e["caller"], set()).add(e["callee"])
     locus = trace_locus(trace_all, callees)
-    order, log = rerank(base, {s: v["score"] for s, v in scores.items()}, trace, f["onsets"], layers, locus)
+    order, log = rerank(base, {s: v["score"] for s, v in scores.items()}, trace, f["onsets"], layers, locus, scores)
     return {"candidates": candidates, "scores": scores, "base": base, "trace": trace, "order": order, "log": log}
 
 

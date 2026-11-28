@@ -5,6 +5,9 @@ be A/B-tested on dev-30 (see docs/PROGRESS.md for which flags are on and why).
 All thresholds were fixed before the first dev run.
 
 Layers
+- corroborate (C): a service accused only by log growth is ranked by
+  max(metric, min(log, 2 x metric)); logs corroborate metric evidence but cannot accuse alone
+  (retry storms in callers and fake error bursts are the main false leads on dev).
 - victim (V): a service with a DEGRADED trace edge to a candidate callee that is ranked
   below it is moved directly below that callee ("it is slow because what it calls is slow").
 - trace_promote (T): traces localise the fault to the deepest self-degraded service S plus its
@@ -19,6 +22,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 
 PROMOTE = 1.0
+LOG_CORROBORATION = 2.0  # layer C: a log signal can at most multiply the metric signal by this
 TOP_K = 3
 ONSET_RATIO = 1.5
 ONSET_GAP_S = 30.0
@@ -29,10 +33,25 @@ class Layers:
     victim: bool = False
     trace_promote: bool = False
     onset: bool = False
+    corroborate: bool = False
 
     def name(self) -> str:
-        on = [k for k, v in (("V", self.victim), ("T", self.trace_promote), ("O", self.onset)) if v]
+        flags = (("C", self.corroborate), ("V", self.victim), ("T", self.trace_promote), ("O", self.onset))
+        on = [k for k, v in flags if v]
         return "base" if not on else "+".join(on)
+
+
+def corroborated_score(info: dict) -> float:
+    """Layer C: logs corroborate but cannot accuse alone. score = max(metric, min(log, 2 * metric))."""
+    m, lg = info["metric_score"], info["log_score"]
+    return max(m, min(lg, LOG_CORROBORATION * m))
+
+
+def apply_corroboration(order: list[str], infos: dict[str, dict]) -> tuple[list[str], list[dict]]:
+    new = sorted(order, key=lambda s: (-corroborated_score(infos[s]), s))
+    capped = [{"service": s, "log_score": infos[s]["log_score"], "metric_score": infos[s]["metric_score"]}
+              for s in order[:5] if corroborated_score(infos[s]) < infos[s]["score"]]
+    return new, capped
 
 
 def apply_victim(order: list[str], trace: dict[str, dict]) -> tuple[list[str], list[dict]]:
@@ -96,8 +115,11 @@ def apply_onset(order: list[str], scores: dict[str, float], onsets: dict[str, di
 
 
 def rerank(base_order: list[str], scores: dict[str, float], trace: dict[str, dict],
-           onsets: dict[str, dict], layers: Layers, locus: dict | None = None) -> tuple[list[str], dict]:
+           onsets: dict[str, dict], layers: Layers, locus: dict | None = None,
+           infos: dict[str, dict] | None = None) -> tuple[list[str], dict]:
     order, log = list(base_order), {"trace_locus": locus}
+    if layers.corroborate and infos:
+        order, log["log_capped"] = apply_corroboration(order, infos)
     if layers.victim and trace:
         order, log["victim_moves"] = apply_victim(order, trace)
     if layers.trace_promote:
