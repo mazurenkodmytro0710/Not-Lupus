@@ -1,0 +1,145 @@
+{
+  "model": "deepseek-v4.1-flash",
+  "mode": "tools",
+  "prompt_version": "house_v1",
+  "case_token_cap": 40000,
+  "team_budget_tokens": 100000000,
+  "total": {
+    "input_tokens": 77549,
+    "output_tokens": 44007,
+    "total_tokens": 121556,
+    "requests": 17
+  },
+  "cases": [
+    {
+      "case_id": "re2ob_checkoutservice_cpu_1",
+      "group": "dev10",
+      "attempts": 1,
+      "last_finish_reason": "tool_calls",
+      "input_tokens": 4064,
+      "output_tokens": 1745,
+      "requests": 1,
+      "total_tokens": 5809
+    },
+    {
+      "case_id": "re2ss_carts_mem_2",
+      "group": "dev10",
+      "attempts": 2,
+      "last_finish_reason": "tool_calls",
+      "input_tokens": 9018,
+      "output_tokens": 5347,
+      "requests": 2,
+      "total_tokens": 14365
+    },
+    {
+      "case_id": "re2tt_ts-auth-service_disk_3",
+      "group": "dev10",
+      "attempts": 1,
+      "last_finish_reason": "tool_calls",
+      "input_tokens": 4546,
+      "output_tokens": 2289,
+      "requests": 1,
+      "total_tokens": 6835
+    },
+    {
+      "case_id": "re2ob_currencyservice_loss_1",
+      "group": "dev10",
+      "attempts": 2,
+      "last_finish_reason": "tool_calls",
+      "input_tokens": 9633,
+      "output_tokens": 5926,
+      "requests": 2,
+      "total_tokens": 15559
+    },
+    {
+      "case_id": "re2ss_catalogue_delay_2",
+      "group": "dev10",
+      "attempts": 1,
+      "last_finish_reason": "tool_calls",
+      "input_tokens": 4038,
+      "output_tokens": 2268,
+      "requests": 1,
+      "total_tokens": 6306
+    },
+    {
+      "case_id": "re2tt_ts-order-service_socket_3",
+      "group": "dev10",
+      "attempts": 2,
+      "last_finish_reason": "tool_calls",
+      "input_tokens": 9949,
+      "output_tokens": 5496,
+      "requests": 2,
+      "total_tokens": 15445
+    },
+    {
+      "case_id": "re2ob_emailservice_mem_2",
+      "group": "dev10",
+      "attempts": 1,
+      "last_finish_reason": "tool_calls",
+      "input_tokens": 4116,
+      "output_tokens": 1972,
+      "requests": 1,
+      "total_tokens": 6088
+    },
+    {
+      "case_id": "re2ss_orders_disk_3",
+      "group": "dev10",
+      "attempts": 1,
+      "last_finish_reason": "tool_calls",
+      "input_tokens": 4142,
+      "output_tokens": 2281,
+      "requests": 1,
+      "total_tokens": 6423
+    },
+    {
+      "case_id": "re2tt_ts-route-service_cpu_1",
+      "group": "dev10",
+      "attempts": 1,
+      "last_finish_reason": "tool_calls",
+      "input_tokens": 5082,
+      "output_tokens": 2752,
+      "requests": 1,
+      "total_tokens": 7834
+    },
+    {
+      "case_id": "re2ob_productcatalogservice_delay_2",
+      "group": "dev10",
+      "attempts": 1,
+      "last_finish_reason": "tool_calls",
+      "input_tokens": 4000,
+      "output_tokens": 2070,
+      "requests": 1,
+      "total_tokens": 6070
+    },
+    {
+      "case_id": "re2ob_checkoutservice_delay_2",
+      "group": "dev_misses",
+      "attempts": 0,
+      "last_finish_reason": null,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "requests": 0,
+      "total_tokens": 0
+    },
+    {
+      "case_id": "re2tt_ts-auth-service_loss_1",
+      "group": "dev_misses",
+      "attempts": 2,
+      "last_finish_reason": "tool_calls",
+      "input_tokens": 9730,
+      "output_tokens": 6416,
+      "requests": 2,
+      "total_tokens": 16146
+    },
+    {
+      "case_id": "re2tt_ts-order-service_mem_2",
+      "group": "dev_misses",
+      "attempts": 2,
+      "last_finish_reason": "tool_calls",
+      "input_tokens": 9231,
+      "output_tokens": 5445,
+      "requests": 2,
+      "total_tokens": 14676
+    }
+  ]
+}

@@ -2,3 +2,6 @@ pandas
 pyarrow
 pytest
 drain3
+openai
+python-dotenv
+jsonschema
