@@ -383,3 +383,31 @@ that root cause and ranking equal a direct `investigate()` call and that the ser
 - Screenshots: `docs/img/simple-overview.jpeg`, `simple-investigation.jpeg`, `simple-compare.jpeg`.
 - Docs: `docs/DEMO_CHECKLIST.md` (new; demo in Simple view, Expert only for questions), PITCH demo + backup
   sections rewritten, README points to the Simple screenshot.
+
+---
+# Session 4 — final checks (tag `v-final`)
+
+## Provenance: RE2 holdout and RE3 ran on the same, unchanged engine (verified)
+- Engine frozen at commit **`1c245aa`** (`eval/FROZEN_NOTLUPUS.md`, sha256 of 9 files: engine `src/engine/
+  {rank,investigate,fault_type,traces,onset,features}.py` + base rule `src/{scoring,evidence,candidates}.py`).
+- `git diff 1c245aa HEAD -- <those files> src/loader.py` is **empty**; the last commit touching each of them
+  is `1c245aa` or older. All 9 sha256 hashes of HEAD equal the frozen ones (re-checked at `84d5291`).
+- Holdout results were written at `1facb4d` (first run) / `f0db629` (baseline fix), RE3 at `e7197ac` — all
+  after the freeze, all with the identical engine. Later commits changed only the eval harness (new split,
+  baselines, worker default), the API (added field) and the UI.
+- **Re-run on the final code (`84d5291`)**: summaries identical and every per-case rank and prediction
+  identical for both splits (holdout Not Lupus all-services top-1 0.904; RE3 0.833). The re-run files are
+  the committed ones from now on (they only add the newer `gt_not_in_candidates` field).
+
+Reproduce (needs `python tasks.py data` and RE3, ~0.3 GB):
+```bash
+git checkout v-final
+python tasks.py setup
+python tasks.py data                                   # RE2
+python -c "from huggingface_hub import snapshot_download as s; s('phamquiluan/RCAEval', repo_type='dataset', local_dir='data', allow_patterns=['re3*/*'])"
+python eval/run_all.py --split holdout                  # RE2 holdout, 239 cases
+python eval/run_all.py --split re3                      # RE3, 90 cases (out of distribution)
+for f in src/engine/rank.py src/engine/investigate.py src/engine/fault_type.py src/engine/traces.py \
+         src/engine/onset.py src/engine/features.py src/scoring.py src/evidence.py src/candidates.py; do
+  git show HEAD:$f | sha256sum; done                    # compare with eval/FROZEN_NOTLUPUS.md
+```
