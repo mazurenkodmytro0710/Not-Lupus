@@ -2124,13 +2124,2015 @@
           ]
         }
       ]
+    },
+    "re3_agent": {
+      "timestamp": "2026-11-28T17:07:45+01:00",
+      "suite": "RE3",
+      "model": "deepseek-v4.1-flash",
+      "mode": "tools",
+      "prompt_version": "house_v1",
+      "max_output_tokens": 8192,
+      "case_token_cap": 40000,
+      "empty_responses_counted": true,
+      "over_budget_not_run": [
+        "re3tt_ts-auth-service_f1_1",
+        "re3tt_ts-auth-service_f1_2",
+        "re3tt_ts-auth-service_f1_3",
+        "re3tt_ts-auth-service_f2_1",
+        "re3tt_ts-auth-service_f2_2",
+        "re3tt_ts-auth-service_f2_3",
+        "re3tt_ts-auth-service_f3_1",
+        "re3tt_ts-auth-service_f3_2",
+        "re3tt_ts-auth-service_f3_3",
+        "re3tt_ts-auth-service_f4_1",
+        "re3tt_ts-auth-service_f4_2",
+        "re3tt_ts-auth-service_f4_3",
+        "re3tt_ts-route-service_f1_1",
+        "re3tt_ts-route-service_f1_2",
+        "re3tt_ts-route-service_f1_3",
+        "re3tt_ts-route-service_f2_1",
+        "re3tt_ts-route-service_f2_2",
+        "re3tt_ts-route-service_f2_3",
+        "re3tt_ts-route-service_f3_1",
+        "re3tt_ts-route-service_f3_2",
+        "re3tt_ts-route-service_f3_3",
+        "re3tt_ts-route-service_f3_4",
+        "re3tt_ts-route-service_f3_5",
+        "re3tt_ts-route-service_f3_6",
+        "re3tt_ts-route-service_f4_1",
+        "re3tt_ts-route-service_f4_2",
+        "re3tt_ts-route-service_f4_3"
+      ],
+      "total": {
+        "input_tokens": 1069845,
+        "output_tokens": 660867,
+        "total_tokens": 1730712,
+        "requests": 116
+      },
+      "cases": [
+        {
+          "case_id": "re3ob_adservice_f3_1",
+          "opaque_id": "case_01",
+          "suite": "RE3",
+          "over_budget": false,
+          "est_input_tokens": 7061,
+          "input_tokens": 15084,
+          "output_tokens": 3722,
+          "total_tokens": 18806,
+          "requests": 2,
+          "calls": [
+            {
+              "attempt": 1,
+              "finish_reason": "tool_calls",
+              "input_tokens": 6889,
+              "output_tokens": 2398,
+              "usage_reported": true
+            },
+            {
+              "attempt": 2,
+              "finish_reason": "tool_calls",
+              "input_tokens": 8195,
+              "output_tokens": 1324,
+              "usage_reported": true
+            }
+          ]
+        },
+        {
+          "case_id": "re3ob_adservice_f3_2",
+          "opaque_id": "case_02",
+          "suite": "RE3",
+          "over_budget": false,
+          "est_input_tokens": 7118,
+          "input_tokens": 15058,
+          "output_tokens": 7956,
+          "total_tokens": 23014,
+          "requests": 2,
+          "calls": [
+            {
+              "attempt": 1,
+              "finish_reason": "tool_calls",
+              "input_tokens": 6927,
+              "output_tokens": 6392,
+              "usage_reported": true
+            },
+            {
+              "attempt": 2,
+              "finish_reason": "tool_calls",
+              "input_tokens": 8131,
+              "output_tokens": 1564,
+              "usage_reported": true
+            }
+          ]
+        },
+        {
+          "case_id": "re3ob_adservice_f3_3",
+          "opaque_id": "case_03",
+          "suite": "RE3",
+          "over_budget": false,
+          "est_input_tokens": 7124,
+          "input_tokens": 22235,
+          "output_tokens": 11287,
+          "total_tokens": 33522,
+          "requests": 3,
+          "calls": [
+            {
+              "attempt": 1,
+              "finish_reason": "length",
+              "input_tokens": 6946,
+              "output_tokens": 8192,
+              "usage_reported": true
+            },
+            {
+              "attempt": 2,
+              "finish_reason": "tool_calls",
+              "input_tokens": 6973,
+              "output_tokens": 1748,
+              "usage_reported": true
+            },
+            {
+              "attempt": 3,
+              "finish_reason": "tool_calls",
+              "input_tokens": 8316,
+              "output_tokens": 1347,
+              "usage_reported": true
+            }
+          ]
+        },
+        {
+          "case_id": "re3ob_adservice_f4_1",
+          "opaque_id": "case_04",
+          "suite": "RE3",
+          "over_budget": false,
+          "est_input_tokens": 7089,
+          "input_tokens": 15337,
+          "output_tokens": 3657,
+          "total_tokens": 18994,
+          "requests": 2,
+          "calls": [
+            {
+              "attempt": 1,
+              "finish_reason": "tool_calls",
+              "input_tokens": 6921,
+              "output_tokens": 2154,
+              "usage_reported": true
+            },
+            {
+              "attempt": 2,
+              "finish_reason": "tool_calls",
+              "input_tokens": 8416,
+              "output_tokens": 1503,
+              "usage_reported": true
+            }
+          ]
+        },
+        {
+          "case_id": "re3ob_adservice_f4_2",
+          "opaque_id": "case_05",
+          "suite": "RE3",
+          "over_budget": false,
+          "est_input_tokens": 7149,
+          "input_tokens": 6947,
+          "output_tokens": 3104,
+          "total_tokens": 10051,
+          "requests": 1,
+          "calls": [
+            {
+              "attempt": 1,
+              "finish_reason": "tool_calls",
+              "input_tokens": 6947,
+              "output_tokens": 3104,
+              "usage_reported": true
+            }
+          ]
+        },
+        {
+          "case_id": "re3ob_adservice_f4_3",
+          "opaque_id": "case_06",
+          "suite": "RE3",
+          "over_budget": false,
+          "est_input_tokens": 7109,
+          "input_tokens": 6913,
+          "output_tokens": 2340,
+          "total_tokens": 9253,
+          "requests": 1,
+          "calls": [
+            {
+              "attempt": 1,
+              "finish_reason": "tool_calls",
+              "input_tokens": 6913,
+              "output_tokens": 2340,
+              "usage_reported": true
+            }
+          ]
+        },
+        {
+          "case_id": "re3ob_adservice_f5_1",
+          "opaque_id": "case_07",
+          "suite": "RE3",
+          "over_budget": false,
+          "est_input_tokens": 7234,
+          "input_tokens": 7042,
+          "output_tokens": 2453,
+          "total_tokens": 9495,
+          "requests": 1,
+          "calls": [
+            {
+              "attempt": 1,
+              "finish_reason": "tool_calls",
+              "input_tokens": 7042,
+              "output_tokens": 2453,
+              "usage_reported": true
+            }
+          ]
+        },
+        {
+          "case_id": "re3ob_adservice_f5_2",
+          "opaque_id": "case_08",
+          "suite": "RE3",
+          "over_budget": false,
+          "est_input_tokens": 7186,
+          "input_tokens": 6991,
+          "output_tokens": 2425,
+          "total_tokens": 9416,
+          "requests": 1,
+          "calls": [
+            {
+              "attempt": 1,
+              "finish_reason": "tool_calls",
+              "input_tokens": 6991,
+              "output_tokens": 2425,
+              "usage_reported": true
+            }
+          ]
+        },
+        {
+          "case_id": "re3ob_adservice_f5_3",
+          "opaque_id": "case_09",
+          "suite": "RE3",
+          "over_budget": false,
+          "est_input_tokens": 7196,
+          "input_tokens": 15477,
+          "output_tokens": 3815,
+          "total_tokens": 19292,
+          "requests": 2,
+          "calls": [
+            {
+              "attempt": 1,
+              "finish_reason": "tool_calls",
+              "input_tokens": 6993,
+              "output_tokens": 2278,
+              "usage_reported": true
+            },
+            {
+              "attempt": 2,
+              "finish_reason": "tool_calls",
+              "input_tokens": 8484,
+              "output_tokens": 1537,
+              "usage_reported": true
+            }
+          ]
+        },
+        {
+          "case_id": "re3ob_cartservice_f1_1",
+          "opaque_id": "case_10",
+          "suite": "RE3",
+          "over_budget": false,
+          "est_input_tokens": 7197,
+          "input_tokens": 22106,
+          "output_tokens": 12199,
+          "total_tokens": 34305,
+          "requests": 3,
+          "calls": [
+            {
+              "attempt": 1,
+              "finish_reason": "length",
+              "input_tokens": 7010,
+              "output_tokens": 8192,
+              "usage_reported": true
+            },
+            {
+              "attempt": 2,
+              "finish_reason": "tool_calls",
+              "input_tokens": 7037,
+              "output_tokens": 2959,
+              "usage_reported": true
+            },
+            {
+              "attempt": 3,
+              "finish_reason": "tool_calls",
+              "input_tokens": 8059,
+              "output_tokens": 1048,
+              "usage_reported": true
+            }
+          ]
+        },
+        {
+          "case_id": "re3ob_cartservice_f1_2",
+          "opaque_id": "case_11",
+          "suite": "RE3",
+          "over_budget": false,
+          "est_input_tokens": 7164,
+          "input_tokens": 22232,
+          "output_tokens": 11451,
+          "total_tokens": 33683,
+          "requests": 3,
+          "calls": [
+            {
+              "attempt": 1,
+              "finish_reason": "length",
+              "input_tokens": 6984,
+              "output_tokens": 8192,
+              "usage_reported": true
+            },
+            {
+              "attempt": 2,
+              "finish_reason": "tool_calls",
+              "input_tokens": 7011,
+              "output_tokens": 2053,
+              "usage_reported": true
+            },
+            {
+              "attempt": 3,
+              "finish_reason": "tool_calls",
+              "input_tokens": 8237,
+              "output_tokens": 1206,
+              "usage_reported": true
+            }
+          ]
+        },
+        {
+          "case_id": "re3ob_cartservice_f1_3",
+          "opaque_id": "case_12",
+          "suite": "RE3",
+          "over_budget": false,
+          "est_input_tokens": 7152,
+          "input_tokens": 15261,
+          "output_tokens": 7221,
+          "total_tokens": 22482,
+          "requests": 2,
+          "calls": [
+            {
+              "attempt": 1,
+              "finish_reason": "tool_calls",
+              "input_tokens": 6968,
+              "output_tokens": 5786,
+              "usage_reported": true
+            },
+            {
+              "attempt": 2,
+              "finish_reason": "tool_calls",
+              "input_tokens": 8293,
+              "output_tokens": 1435,
+              "usage_reported": true
+            }
+          ]
+        },
+        {
+          "case_id": "re3ob_currencyservice_f1_1",
+          "opaque_id": "case_13",
+          "suite": "RE3",
+          "over_budget": false,
+          "est_input_tokens": 7110,
+          "input_tokens": 15137,
+          "output_tokens": 8106,
+          "total_tokens": 23243,
+          "requests": 2,
+          "calls": [
+            {
+              "attempt": 1,
+              "finish_reason": "tool_calls",
+              "input_tokens": 6939,
+              "output_tokens": 6755,
+              "usage_reported": true
+            },
+            {
+              "attempt": 2,
+              "finish_reason": "tool_calls",
+              "input_tokens": 8198,
+              "output_tokens": 1351,
+              "usage_reported": true
+            }
+          ]
+        },
+        {
+          "case_id": "re3ob_currencyservice_f1_2",
+          "opaque_id": "case_14",
+          "suite": "RE3",
+          "over_budget": false,
+          "est_input_tokens": 7107,
+          "input_tokens": 13903,
+          "output_tokens": 16384,
+          "total_tokens": 30287,
+          "requests": 2,
+          "calls": [
+            {
+              "attempt": 1,
+              "finish_reason": "length",
+              "input_tokens": 6938,
+              "output_tokens": 8192,
+              "usage_reported": true
+            },
+            {
+              "attempt": 2,
+              "finish_reason": "length",
+              "input_tokens": 6965,
+              "output_tokens": 8192,
+              "usage_reported": true
+            }
+          ]
+        },
+        {
+          "case_id": "re3ob_currencyservice_f1_3",
+          "opaque_id": "case_15",
+          "suite": "RE3",
+          "over_budget": false,
+          "est_input_tokens": 7109,
+          "input_tokens": 6938,
+          "output_tokens": 6975,
+          "total_tokens": 13913,
+          "requests": 1,
+          "calls": [
+            {
+              "attempt": 1,
+              "finish_reason": "tool_calls",
+              "input_tokens": 6938,
+              "output_tokens": 6975,
+              "usage_reported": true
+            }
+          ]
+        },
+        {
+          "case_id": "re3ob_emailservice_f1_1",
+          "opaque_id": "case_16",
+          "suite": "RE3",
+          "over_budget": false,
+          "est_input_tokens": 7219,
+          "input_tokens": 14037,
+          "output_tokens": 10303,
+          "total_tokens": 24340,
+          "requests": 2,
+          "calls": [
+            {
+              "attempt": 1,
+              "finish_reason": "length",
+              "input_tokens": 7005,
+              "output_tokens": 8192,
+              "usage_reported": true
+            },
+            {
+              "attempt": 2,
+              "finish_reason": "tool_calls",
+              "input_tokens": 7032,
+              "output_tokens": 2111,
+              "usage_reported": true
+            }
+          ]
+        },
+        {
+          "case_id": "re3ob_emailservice_f1_2",
+          "opaque_id": "case_17",
+          "suite": "RE3",
+          "over_budget": false,
+          "est_input_tokens": 7342,
+          "input_tokens": 15584,
+          "output_tokens": 8502,
+          "total_tokens": 24086,
+          "requests": 2,
+          "calls": [
+            {
+              "attempt": 1,
+              "finish_reason": "tool_calls",
+              "input_tokens": 7112,
+              "output_tokens": 7167,
+              "usage_reported": true
+            },
+            {
+              "attempt": 2,
+              "finish_reason": "tool_calls",
+              "input_tokens": 8472,
+              "output_tokens": 1335,
+              "usage_reported": true
+            }
+          ]
+        },
+        {
+          "case_id": "re3ob_emailservice_f1_3",
+          "opaque_id": "case_18",
+          "suite": "RE3",
+          "over_budget": false,
+          "est_input_tokens": 7229,
+          "input_tokens": 14035,
+          "output_tokens": 11040,
+          "total_tokens": 25075,
+          "requests": 2,
+          "calls": [
+            {
+              "attempt": 1,
+              "finish_reason": "length",
+              "input_tokens": 7004,
+              "output_tokens": 8192,
+              "usage_reported": true
+            },
+            {
+              "attempt": 2,
+              "finish_reason": "tool_calls",
+              "input_tokens": 7031,
+              "output_tokens": 2848,
+              "usage_reported": true
+            }
+          ]
+        },
+        {
+          "case_id": "re3ob_emailservice_f2_1",
+          "opaque_id": "case_19",
+          "suite": "RE3",
+          "over_budget": false,
+          "est_input_tokens": 7366,
+          "input_tokens": 7137,
+          "output_tokens": 4318,
+          "total_tokens": 11455,
+          "requests": 1,
+          "calls": [
+            {
+              "attempt": 1,
+              "finish_reason": "tool_calls",
+              "input_tokens": 7137,
+              "output_tokens": 4318,
+              "usage_reported": true
+            }
+          ]
+        },
+        {
+          "case_id": "re3ob_emailservice_f2_2",
+          "opaque_id": "case_20",
+          "suite": "RE3",
+          "over_budget": false,
+          "est_input_tokens": 7357,
+          "input_tokens": 14267,
+          "output_tokens": 10784,
+          "total_tokens": 25051,
+          "requests": 2,
+          "calls": [
+            {
+              "attempt": 1,
+              "finish_reason": "length",
+              "input_tokens": 7120,
+              "output_tokens": 8192,
+              "usage_reported": true
+            },
+            {
+              "attempt": 2,
+              "finish_reason": "tool_calls",
+              "input_tokens": 7147,
+              "output_tokens": 2592,
+              "usage_reported": true
+            }
+          ]
+        },
+        {
+          "case_id": "re3ob_emailservice_f2_3",
+          "opaque_id": "case_21",
+          "suite": "RE3",
+          "over_budget": false,
+          "est_input_tokens": 7226,
+          "input_tokens": 14021,
+          "output_tokens": 10867,
+          "total_tokens": 24888,
+          "requests": 2,
+          "calls": [
+            {
+              "attempt": 1,
+              "finish_reason": "length",
+              "input_tokens": 6997,
+              "output_tokens": 8192,
+              "usage_reported": true
+            },
+            {
+              "attempt": 2,
+              "finish_reason": "tool_calls",
+              "input_tokens": 7024,
+              "output_tokens": 2675,
+              "usage_reported": true
+            }
+          ]
+        },
+        {
+          "case_id": "re3ob_emailservice_f3_1",
+          "opaque_id": "case_22",
+          "suite": "RE3",
+          "over_budget": false,
+          "est_input_tokens": 7179,
+          "input_tokens": 6969,
+          "output_tokens": 3229,
+          "total_tokens": 10198,
+          "requests": 1,
+          "calls": [
+            {
+              "attempt": 1,
+              "finish_reason": "tool_calls",
+              "input_tokens": 6969,
+              "output_tokens": 3229,
+              "usage_reported": true
+            }
+          ]
+        },
+        {
+          "case_id": "re3ob_emailservice_f3_2",
+          "opaque_id": "case_23",
+          "suite": "RE3",
+          "over_budget": false,
+          "est_input_tokens": 7175,
+          "input_tokens": 6979,
+          "output_tokens": 4549,
+          "total_tokens": 11528,
+          "requests": 1,
+          "calls": [
+            {
+              "attempt": 1,
+              "finish_reason": "tool_calls",
+              "input_tokens": 6979,
+              "output_tokens": 4549,
+              "usage_reported": true
+            }
+          ]
+        },
+        {
+          "case_id": "re3ob_emailservice_f3_3",
+          "opaque_id": "case_24",
+          "suite": "RE3",
+          "over_budget": false,
+          "est_input_tokens": 7152,
+          "input_tokens": 6944,
+          "output_tokens": 3480,
+          "total_tokens": 10424,
+          "requests": 1,
+          "calls": [
+            {
+              "attempt": 1,
+              "finish_reason": "tool_calls",
+              "input_tokens": 6944,
+              "output_tokens": 3480,
+              "usage_reported": true
+            }
+          ]
+        },
+        {
+          "case_id": "re3ob_emailservice_f4_1",
+          "opaque_id": "case_25",
+          "suite": "RE3",
+          "over_budget": false,
+          "est_input_tokens": 7157,
+          "input_tokens": 14956,
+          "output_tokens": 7871,
+          "total_tokens": 22827,
+          "requests": 2,
+          "calls": [
+            {
+              "attempt": 1,
+              "finish_reason": "tool_calls",
+              "input_tokens": 6936,
+              "output_tokens": 6706,
+              "usage_reported": true
+            },
+            {
+              "attempt": 2,
+              "finish_reason": "tool_calls",
+              "input_tokens": 8020,
+              "output_tokens": 1165,
+              "usage_reported": true
+            }
+          ]
+        },
+        {
+          "case_id": "re3ob_emailservice_f4_2",
+          "opaque_id": "case_26",
+          "suite": "RE3",
+          "over_budget": false,
+          "est_input_tokens": 7171,
+          "input_tokens": 13959,
+          "output_tokens": 10521,
+          "total_tokens": 24480,
+          "requests": 2,
+          "calls": [
+            {
+              "attempt": 1,
+              "finish_reason": "length",
+              "input_tokens": 6966,
+              "output_tokens": 8192,
+              "usage_reported": true
+            },
+            {
+              "attempt": 2,
+              "finish_reason": "tool_calls",
+              "input_tokens": 6993,
+              "output_tokens": 2329,
+              "usage_reported": true
+            }
+          ]
+        },
+        {
+          "case_id": "re3ob_emailservice_f4_3",
+          "opaque_id": "case_27",
+          "suite": "RE3",
+          "over_budget": false,
+          "est_input_tokens": 7198,
+          "input_tokens": 15318,
+          "output_tokens": 4262,
+          "total_tokens": 19580,
+          "requests": 2,
+          "calls": [
+            {
+              "attempt": 1,
+              "finish_reason": "tool_calls",
+              "input_tokens": 7006,
+              "output_tokens": 2933,
+              "usage_reported": true
+            },
+            {
+              "attempt": 2,
+              "finish_reason": "tool_calls",
+              "input_tokens": 8312,
+              "output_tokens": 1329,
+              "usage_reported": true
+            }
+          ]
+        },
+        {
+          "case_id": "re3ob_emailservice_f5_1",
+          "opaque_id": "case_28",
+          "suite": "RE3",
+          "over_budget": false,
+          "est_input_tokens": 7343,
+          "input_tokens": 14237,
+          "output_tokens": 10662,
+          "total_tokens": 24899,
+          "requests": 2,
+          "calls": [
+            {
+              "attempt": 1,
+              "finish_reason": "length",
+              "input_tokens": 7105,
+              "output_tokens": 8192,
+              "usage_reported": true
+            },
+            {
+              "attempt": 2,
+              "finish_reason": "tool_calls",
+              "input_tokens": 7132,
+              "output_tokens": 2470,
+              "usage_reported": true
+            }
+          ]
+        },
+        {
+          "case_id": "re3ob_emailservice_f5_2",
+          "opaque_id": "case_29",
+          "suite": "RE3",
+          "over_budget": false,
+          "est_input_tokens": 7343,
+          "input_tokens": 14235,
+          "output_tokens": 12115,
+          "total_tokens": 26350,
+          "requests": 2,
+          "calls": [
+            {
+              "attempt": 1,
+              "finish_reason": "length",
+              "input_tokens": 7104,
+              "output_tokens": 8192,
+              "usage_reported": true
+            },
+            {
+              "attempt": 2,
+              "finish_reason": "tool_calls",
+              "input_tokens": 7131,
+              "output_tokens": 3923,
+              "usage_reported": true
+            }
+          ]
+        },
+        {
+          "case_id": "re3ob_emailservice_f5_3",
+          "opaque_id": "case_30",
+          "suite": "RE3",
+          "over_budget": false,
+          "est_input_tokens": 7343,
+          "input_tokens": 7097,
+          "output_tokens": 2847,
+          "total_tokens": 9944,
+          "requests": 1,
+          "calls": [
+            {
+              "attempt": 1,
+              "finish_reason": "tool_calls",
+              "input_tokens": 7097,
+              "output_tokens": 2847,
+              "usage_reported": true
+            }
+          ]
+        },
+        {
+          "case_id": "re3ss_carts_f1_1",
+          "opaque_id": "case_31",
+          "suite": "RE3",
+          "over_budget": false,
+          "est_input_tokens": 9546,
+          "input_tokens": 19887,
+          "output_tokens": 16384,
+          "total_tokens": 36271,
+          "requests": 2,
+          "calls": [
+            {
+              "attempt": 1,
+              "finish_reason": "length",
+              "input_tokens": 9930,
+              "output_tokens": 8192,
+              "usage_reported": true
+            },
+            {
+              "attempt": 2,
+              "finish_reason": "length",
+              "input_tokens": 9957,
+              "output_tokens": 8192,
+              "usage_reported": true
+            }
+          ]
+        },
+        {
+          "case_id": "re3ss_carts_f1_2",
+          "opaque_id": "case_32",
+          "suite": "RE3",
+          "over_budget": false,
+          "est_input_tokens": 8501,
+          "input_tokens": 17549,
+          "output_tokens": 13516,
+          "total_tokens": 31065,
+          "requests": 2,
+          "calls": [
+            {
+              "attempt": 1,
+              "finish_reason": "length",
+              "input_tokens": 8761,
+              "output_tokens": 8192,
+              "usage_reported": true
+            },
+            {
+              "attempt": 2,
+              "finish_reason": "tool_calls",
+              "input_tokens": 8788,
+              "output_tokens": 5324,
+              "usage_reported": true
+            }
+          ]
+        },
+        {
+          "case_id": "re3ss_carts_f1_3",
+          "opaque_id": "case_33",
+          "suite": "RE3",
+          "over_budget": false,
+          "est_input_tokens": 9600,
+          "input_tokens": 19937,
+          "output_tokens": 16384,
+          "total_tokens": 36321,
+          "requests": 2,
+          "calls": [
+            {
+              "attempt": 1,
+              "finish_reason": "length",
+              "input_tokens": 9955,
+              "output_tokens": 8192,
+              "usage_reported": true
+            },
+            {
+              "attempt": 2,
+              "finish_reason": "length",
+              "input_tokens": 9982,
+              "output_tokens": 8192,
+              "usage_reported": true
+            }
+          ]
+        },
+        {
+          "case_id": "re3ss_carts_f1_4",
+          "opaque_id": "case_34",
+          "suite": "RE3",
+          "over_budget": false,
+          "est_input_tokens": 9688,
+          "input_tokens": 20239,
+          "output_tokens": 11890,
+          "total_tokens": 32129,
+          "requests": 2,
+          "calls": [
+            {
+              "attempt": 1,
+              "finish_reason": "length",
+              "input_tokens": 10106,
+              "output_tokens": 8192,
+              "usage_reported": true
+            },
+            {
+              "attempt": 2,
+              "finish_reason": "tool_calls",
+              "input_tokens": 10133,
+              "output_tokens": 3698,
+              "usage_reported": true
+            }
+          ]
+        },
+        {
+          "case_id": "re3ss_carts_f3_1",
+          "opaque_id": "case_35",
+          "suite": "RE3",
+          "over_budget": false,
+          "est_input_tokens": 8399,
+          "input_tokens": 17247,
+          "output_tokens": 16384,
+          "total_tokens": 33631,
+          "requests": 2,
+          "calls": [
+            {
+              "attempt": 1,
+              "finish_reason": "length",
+              "input_tokens": 8610,
+              "output_tokens": 8192,
+              "usage_reported": true
+            },
+            {
+              "attempt": 2,
+              "finish_reason": "length",
+              "input_tokens": 8637,
+              "output_tokens": 8192,
+              "usage_reported": true
+            }
+          ]
+        },
+        {
+          "case_id": "re3ss_carts_f3_2",
+          "opaque_id": "case_36",
+          "suite": "RE3",
+          "over_budget": false,
+          "est_input_tokens": 8520,
+          "input_tokens": 17429,
+          "output_tokens": 16384,
+          "total_tokens": 33813,
+          "requests": 2,
+          "calls": [
+            {
+              "attempt": 1,
+              "finish_reason": "length",
+              "input_tokens": 8701,
+              "output_tokens": 8192,
+              "usage_reported": true
+            },
+            {
+              "attempt": 2,
+              "finish_reason": "length",
+              "input_tokens": 8728,
+              "output_tokens": 8192,
+              "usage_reported": true
+            }
+          ]
+        },
+        {
+          "case_id": "re3ss_carts_f3_3",
+          "opaque_id": "case_37",
+          "suite": "RE3",
+          "over_budget": false,
+          "est_input_tokens": 8446,
+          "input_tokens": 17337,
+          "output_tokens": 16384,
+          "total_tokens": 33721,
+          "requests": 2,
+          "calls": [
+            {
+              "attempt": 1,
+              "finish_reason": "length",
+              "input_tokens": 8655,
+              "output_tokens": 8192,
+              "usage_reported": true
+            },
+            {
+              "attempt": 2,
+              "finish_reason": "length",
+              "input_tokens": 8682,
+              "output_tokens": 8192,
+              "usage_reported": true
+            }
+          ]
+        },
+        {
+          "case_id": "re3ss_carts_f3_4",
+          "opaque_id": "case_38",
+          "suite": "RE3",
+          "over_budget": false,
+          "est_input_tokens": 8538,
+          "input_tokens": 17551,
+          "output_tokens": 16384,
+          "total_tokens": 33935,
+          "requests": 2,
+          "calls": [
+            {
+              "attempt": 1,
+              "finish_reason": "length",
+              "input_tokens": 8762,
+              "output_tokens": 8192,
+              "usage_reported": true
+            },
+            {
+              "attempt": 2,
+              "finish_reason": "length",
+              "input_tokens": 8789,
+              "output_tokens": 8192,
+              "usage_reported": true
+            }
+          ]
+        },
+        {
+          "case_id": "re3ss_carts_f4_1",
+          "opaque_id": "case_39",
+          "suite": "RE3",
+          "over_budget": false,
+          "est_input_tokens": 8722,
+          "input_tokens": 17987,
+          "output_tokens": 14961,
+          "total_tokens": 32948,
+          "requests": 2,
+          "calls": [
+            {
+              "attempt": 1,
+              "finish_reason": "length",
+              "input_tokens": 8980,
+              "output_tokens": 8192,
+              "usage_reported": true
+            },
+            {
+              "attempt": 2,
+              "finish_reason": "tool_calls",
+              "input_tokens": 9007,
+              "output_tokens": 6769,
+              "usage_reported": true
+            }
+          ]
+        },
+        {
+          "case_id": "re3ss_carts_f4_2",
+          "opaque_id": "case_40",
+          "suite": "RE3",
+          "over_budget": false,
+          "est_input_tokens": 8607,
+          "input_tokens": 17783,
+          "output_tokens": 13256,
+          "total_tokens": 31039,
+          "requests": 2,
+          "calls": [
+            {
+              "attempt": 1,
+              "finish_reason": "length",
+              "input_tokens": 8878,
+              "output_tokens": 8192,
+              "usage_reported": true
+            },
+            {
+              "attempt": 2,
+              "finish_reason": "tool_calls",
+              "input_tokens": 8905,
+              "output_tokens": 5064,
+              "usage_reported": true
+            }
+          ]
+        },
+        {
+          "case_id": "re3ss_carts_f4_3",
+          "opaque_id": "case_41",
+          "suite": "RE3",
+          "over_budget": false,
+          "est_input_tokens": 8757,
+          "input_tokens": 18031,
+          "output_tokens": 16384,
+          "total_tokens": 34415,
+          "requests": 2,
+          "calls": [
+            {
+              "attempt": 1,
+              "finish_reason": "length",
+              "input_tokens": 9002,
+              "output_tokens": 8192,
+              "usage_reported": true
+            },
+            {
+              "attempt": 2,
+              "finish_reason": "length",
+              "input_tokens": 9029,
+              "output_tokens": 8192,
+              "usage_reported": true
+            }
+          ]
+        },
+        {
+          "case_id": "re3ss_carts_f4_4",
+          "opaque_id": "case_42",
+          "suite": "RE3",
+          "over_budget": false,
+          "est_input_tokens": 8728,
+          "input_tokens": 17991,
+          "output_tokens": 16384,
+          "total_tokens": 34375,
+          "requests": 2,
+          "calls": [
+            {
+              "attempt": 1,
+              "finish_reason": "length",
+              "input_tokens": 8982,
+              "output_tokens": 8192,
+              "usage_reported": true
+            },
+            {
+              "attempt": 2,
+              "finish_reason": "length",
+              "input_tokens": 9009,
+              "output_tokens": 8192,
+              "usage_reported": true
+            }
+          ]
+        },
+        {
+          "case_id": "re3ss_front-end_f1_1",
+          "opaque_id": "case_43",
+          "suite": "RE3",
+          "over_budget": false,
+          "est_input_tokens": 8496,
+          "input_tokens": 17563,
+          "output_tokens": 15117,
+          "total_tokens": 32680,
+          "requests": 2,
+          "calls": [
+            {
+              "attempt": 1,
+              "finish_reason": "length",
+              "input_tokens": 8768,
+              "output_tokens": 8192,
+              "usage_reported": true
+            },
+            {
+              "attempt": 2,
+              "finish_reason": "tool_calls",
+              "input_tokens": 8795,
+              "output_tokens": 6925,
+              "usage_reported": true
+            }
+          ]
+        },
+        {
+          "case_id": "re3ss_front-end_f1_2",
+          "opaque_id": "case_44",
+          "suite": "RE3",
+          "over_budget": false,
+          "est_input_tokens": 8468,
+          "input_tokens": 18590,
+          "output_tokens": 9220,
+          "total_tokens": 27810,
+          "requests": 2,
+          "calls": [
+            {
+              "attempt": 1,
+              "finish_reason": "tool_calls",
+              "input_tokens": 8709,
+              "output_tokens": 8038,
+              "usage_reported": true
+            },
+            {
+              "attempt": 2,
+              "finish_reason": "tool_calls",
+              "input_tokens": 9881,
+              "output_tokens": 1182,
+              "usage_reported": true
+            }
+          ]
+        },
+        {
+          "case_id": "re3ss_front-end_f1_3",
+          "opaque_id": "case_45",
+          "suite": "RE3",
+          "over_budget": false,
+          "est_input_tokens": 8517,
+          "input_tokens": 17553,
+          "output_tokens": 16384,
+          "total_tokens": 33937,
+          "requests": 2,
+          "calls": [
+            {
+              "attempt": 1,
+              "finish_reason": "length",
+              "input_tokens": 8763,
+              "output_tokens": 8192,
+              "usage_reported": true
+            },
+            {
+              "attempt": 2,
+              "finish_reason": "length",
+              "input_tokens": 8790,
+              "output_tokens": 8192,
+              "usage_reported": true
+            }
+          ]
+        },
+        {
+          "case_id": "re3ss_front-end_f2_1",
+          "opaque_id": "case_46",
+          "suite": "RE3",
+          "over_budget": false,
+          "est_input_tokens": 8241,
+          "input_tokens": 17033,
+          "output_tokens": 11555,
+          "total_tokens": 28588,
+          "requests": 2,
+          "calls": [
+            {
+              "attempt": 1,
+              "finish_reason": "length",
+              "input_tokens": 8503,
+              "output_tokens": 8192,
+              "usage_reported": true
+            },
+            {
+              "attempt": 2,
+              "finish_reason": "tool_calls",
+              "input_tokens": 8530,
+              "output_tokens": 3363,
+              "usage_reported": true
+            }
+          ]
+        },
+        {
+          "case_id": "re3ss_front-end_f2_2",
+          "opaque_id": "case_47",
+          "suite": "RE3",
+          "over_budget": false,
+          "est_input_tokens": 8395,
+          "input_tokens": 17363,
+          "output_tokens": 13454,
+          "total_tokens": 30817,
+          "requests": 2,
+          "calls": [
+            {
+              "attempt": 1,
+              "finish_reason": "length",
+              "input_tokens": 8668,
+              "output_tokens": 8192,
+              "usage_reported": true
+            },
+            {
+              "attempt": 2,
+              "finish_reason": "tool_calls",
+              "input_tokens": 8695,
+              "output_tokens": 5262,
+              "usage_reported": true
+            }
+          ]
+        },
+        {
+          "case_id": "re3ss_front-end_f2_3",
+          "opaque_id": "case_48",
+          "suite": "RE3",
+          "over_budget": false,
+          "est_input_tokens": 8292,
+          "input_tokens": 17125,
+          "output_tokens": 16384,
+          "total_tokens": 33509,
+          "requests": 2,
+          "calls": [
+            {
+              "attempt": 1,
+              "finish_reason": "length",
+              "input_tokens": 8549,
+              "output_tokens": 8192,
+              "usage_reported": true
+            },
+            {
+              "attempt": 2,
+              "finish_reason": "length",
+              "input_tokens": 8576,
+              "output_tokens": 8192,
+              "usage_reported": true
+            }
+          ]
+        },
+        {
+          "case_id": "re3ss_front-end_f3_1",
+          "opaque_id": "case_49",
+          "suite": "RE3",
+          "over_budget": false,
+          "est_input_tokens": 9338,
+          "input_tokens": 9727,
+          "output_tokens": 3743,
+          "total_tokens": 13470,
+          "requests": 1,
+          "calls": [
+            {
+              "attempt": 1,
+              "finish_reason": "tool_calls",
+              "input_tokens": 9727,
+              "output_tokens": 3743,
+              "usage_reported": true
+            }
+          ]
+        },
+        {
+          "case_id": "re3ss_front-end_f3_2",
+          "opaque_id": "case_50",
+          "suite": "RE3",
+          "over_budget": false,
+          "est_input_tokens": 7857,
+          "input_tokens": 25619,
+          "output_tokens": 13758,
+          "total_tokens": 39377,
+          "requests": 3,
+          "calls": [
+            {
+              "attempt": 1,
+              "finish_reason": "length",
+              "input_tokens": 8126,
+              "output_tokens": 8192,
+              "usage_reported": true
+            },
+            {
+              "attempt": 2,
+              "finish_reason": "tool_calls",
+              "input_tokens": 8153,
+              "output_tokens": 4368,
+              "usage_reported": true
+            },
+            {
+              "attempt": 3,
+              "finish_reason": "tool_calls",
+              "input_tokens": 9340,
+              "output_tokens": 1198,
+              "usage_reported": true
+            }
+          ]
+        },
+        {
+          "case_id": "re3ss_front-end_f3_3",
+          "opaque_id": "case_51",
+          "suite": "RE3",
+          "over_budget": false,
+          "est_input_tokens": 8211,
+          "input_tokens": 8531,
+          "output_tokens": 3685,
+          "total_tokens": 12216,
+          "requests": 1,
+          "calls": [
+            {
+              "attempt": 1,
+              "finish_reason": "tool_calls",
+              "input_tokens": 8531,
+              "output_tokens": 3685,
+              "usage_reported": true
+            }
+          ]
+        },
+        {
+          "case_id": "re3ss_orders_f1_1",
+          "opaque_id": "case_52",
+          "suite": "RE3",
+          "over_budget": false,
+          "est_input_tokens": 8597,
+          "input_tokens": 8818,
+          "output_tokens": 3367,
+          "total_tokens": 12185,
+          "requests": 1,
+          "calls": [
+            {
+              "attempt": 1,
+              "finish_reason": "tool_calls",
+              "input_tokens": 8818,
+              "output_tokens": 3367,
+              "usage_reported": true
+            }
+          ]
+        },
+        {
+          "case_id": "re3ss_orders_f1_2",
+          "opaque_id": "case_53",
+          "suite": "RE3",
+          "over_budget": false,
+          "est_input_tokens": 8543,
+          "input_tokens": 17489,
+          "output_tokens": 15916,
+          "total_tokens": 33405,
+          "requests": 2,
+          "calls": [
+            {
+              "attempt": 1,
+              "finish_reason": "length",
+              "input_tokens": 8731,
+              "output_tokens": 8192,
+              "usage_reported": true
+            },
+            {
+              "attempt": 2,
+              "finish_reason": "tool_calls",
+              "input_tokens": 8758,
+              "output_tokens": 7724,
+              "usage_reported": true
+            }
+          ]
+        },
+        {
+          "case_id": "re3ss_orders_f1_3",
+          "opaque_id": "case_54",
+          "suite": "RE3",
+          "over_budget": false,
+          "est_input_tokens": 8683,
+          "input_tokens": 8912,
+          "output_tokens": 3263,
+          "total_tokens": 12175,
+          "requests": 1,
+          "calls": [
+            {
+              "attempt": 1,
+              "finish_reason": "tool_calls",
+              "input_tokens": 8912,
+              "output_tokens": 3263,
+              "usage_reported": true
+            }
+          ]
+        },
+        {
+          "case_id": "re3ss_orders_f3_1",
+          "opaque_id": "case_55",
+          "suite": "RE3",
+          "over_budget": false,
+          "est_input_tokens": 8303,
+          "input_tokens": 17169,
+          "output_tokens": 16384,
+          "total_tokens": 33553,
+          "requests": 2,
+          "calls": [
+            {
+              "attempt": 1,
+              "finish_reason": "length",
+              "input_tokens": 8571,
+              "output_tokens": 8192,
+              "usage_reported": true
+            },
+            {
+              "attempt": 2,
+              "finish_reason": "length",
+              "input_tokens": 8598,
+              "output_tokens": 8192,
+              "usage_reported": true
+            }
+          ]
+        },
+        {
+          "case_id": "re3ss_orders_f3_2",
+          "opaque_id": "case_56",
+          "suite": "RE3",
+          "over_budget": false,
+          "est_input_tokens": 8217,
+          "input_tokens": 16979,
+          "output_tokens": 16384,
+          "total_tokens": 33363,
+          "requests": 2,
+          "calls": [
+            {
+              "attempt": 1,
+              "finish_reason": "length",
+              "input_tokens": 8476,
+              "output_tokens": 8192,
+              "usage_reported": true
+            },
+            {
+              "attempt": 2,
+              "finish_reason": "length",
+              "input_tokens": 8503,
+              "output_tokens": 8192,
+              "usage_reported": true
+            }
+          ]
+        },
+        {
+          "case_id": "re3ss_orders_f3_3",
+          "opaque_id": "case_57",
+          "suite": "RE3",
+          "over_budget": false,
+          "est_input_tokens": 8352,
+          "input_tokens": 17261,
+          "output_tokens": 14729,
+          "total_tokens": 31990,
+          "requests": 2,
+          "calls": [
+            {
+              "attempt": 1,
+              "finish_reason": "length",
+              "input_tokens": 8617,
+              "output_tokens": 8192,
+              "usage_reported": true
+            },
+            {
+              "attempt": 2,
+              "finish_reason": "tool_calls",
+              "input_tokens": 8644,
+              "output_tokens": 6537,
+              "usage_reported": true
+            }
+          ]
+        },
+        {
+          "case_id": "re3ss_orders_f4_1",
+          "opaque_id": "case_58",
+          "suite": "RE3",
+          "over_budget": false,
+          "est_input_tokens": 8283,
+          "input_tokens": 17183,
+          "output_tokens": 16384,
+          "total_tokens": 33567,
+          "requests": 2,
+          "calls": [
+            {
+              "attempt": 1,
+              "finish_reason": "length",
+              "input_tokens": 8578,
+              "output_tokens": 8192,
+              "usage_reported": true
+            },
+            {
+              "attempt": 2,
+              "finish_reason": "length",
+              "input_tokens": 8605,
+              "output_tokens": 8192,
+              "usage_reported": true
+            }
+          ]
+        },
+        {
+          "case_id": "re3ss_orders_f4_2",
+          "opaque_id": "case_59",
+          "suite": "RE3",
+          "over_budget": false,
+          "est_input_tokens": 8301,
+          "input_tokens": 17209,
+          "output_tokens": 16384,
+          "total_tokens": 33593,
+          "requests": 2,
+          "calls": [
+            {
+              "attempt": 1,
+              "finish_reason": "length",
+              "input_tokens": 8591,
+              "output_tokens": 8192,
+              "usage_reported": true
+            },
+            {
+              "attempt": 2,
+              "finish_reason": "length",
+              "input_tokens": 8618,
+              "output_tokens": 8192,
+              "usage_reported": true
+            }
+          ]
+        },
+        {
+          "case_id": "re3ss_orders_f4_3",
+          "opaque_id": "case_60",
+          "suite": "RE3",
+          "over_budget": false,
+          "est_input_tokens": 8398,
+          "input_tokens": 17473,
+          "output_tokens": 16384,
+          "total_tokens": 33857,
+          "requests": 2,
+          "calls": [
+            {
+              "attempt": 1,
+              "finish_reason": "length",
+              "input_tokens": 8723,
+              "output_tokens": 8192,
+              "usage_reported": true
+            },
+            {
+              "attempt": 2,
+              "finish_reason": "length",
+              "input_tokens": 8750,
+              "output_tokens": 8192,
+              "usage_reported": true
+            }
+          ]
+        },
+        {
+          "case_id": "re3tt_ts-auth-service_f1_1",
+          "opaque_id": "case_61",
+          "suite": "RE3",
+          "over_budget": true,
+          "est_input_tokens": 32270,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "total_tokens": 0,
+          "requests": 0,
+          "calls": []
+        },
+        {
+          "case_id": "re3tt_ts-auth-service_f1_2",
+          "opaque_id": "case_62",
+          "suite": "RE3",
+          "over_budget": true,
+          "est_input_tokens": 34751,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "total_tokens": 0,
+          "requests": 0,
+          "calls": []
+        },
+        {
+          "case_id": "re3tt_ts-auth-service_f1_3",
+          "opaque_id": "case_63",
+          "suite": "RE3",
+          "over_budget": true,
+          "est_input_tokens": 32425,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "total_tokens": 0,
+          "requests": 0,
+          "calls": []
+        },
+        {
+          "case_id": "re3tt_ts-auth-service_f1_4",
+          "opaque_id": "case_64",
+          "suite": "RE3",
+          "over_budget": false,
+          "est_input_tokens": 29667,
+          "input_tokens": 62094,
+          "output_tokens": 8784,
+          "total_tokens": 70878,
+          "requests": 2,
+          "calls": [
+            {
+              "attempt": 1,
+              "finish_reason": "tool_calls",
+              "input_tokens": 30016,
+              "output_tokens": 6675,
+              "usage_reported": true
+            },
+            {
+              "attempt": 2,
+              "finish_reason": "tool_calls",
+              "input_tokens": 32078,
+              "output_tokens": 2109,
+              "usage_reported": true
+            }
+          ]
+        },
+        {
+          "case_id": "re3tt_ts-auth-service_f2_1",
+          "opaque_id": "case_65",
+          "suite": "RE3",
+          "over_budget": true,
+          "est_input_tokens": 33475,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "total_tokens": 0,
+          "requests": 0,
+          "calls": []
+        },
+        {
+          "case_id": "re3tt_ts-auth-service_f2_2",
+          "opaque_id": "case_66",
+          "suite": "RE3",
+          "over_budget": true,
+          "est_input_tokens": 31931,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "total_tokens": 0,
+          "requests": 0,
+          "calls": []
+        },
+        {
+          "case_id": "re3tt_ts-auth-service_f2_3",
+          "opaque_id": "case_67",
+          "suite": "RE3",
+          "over_budget": true,
+          "est_input_tokens": 33007,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "total_tokens": 0,
+          "requests": 0,
+          "calls": []
+        },
+        {
+          "case_id": "re3tt_ts-auth-service_f2_4",
+          "opaque_id": "case_68",
+          "suite": "RE3",
+          "over_budget": false,
+          "est_input_tokens": 27854,
+          "input_tokens": 56039,
+          "output_tokens": 12496,
+          "total_tokens": 68535,
+          "requests": 2,
+          "calls": [
+            {
+              "attempt": 1,
+              "finish_reason": "length",
+              "input_tokens": 28006,
+              "output_tokens": 8192,
+              "usage_reported": true
+            },
+            {
+              "attempt": 2,
+              "finish_reason": "tool_calls",
+              "input_tokens": 28033,
+              "output_tokens": 4304,
+              "usage_reported": true
+            }
+          ]
+        },
+        {
+          "case_id": "re3tt_ts-auth-service_f3_1",
+          "opaque_id": "case_69",
+          "suite": "RE3",
+          "over_budget": true,
+          "est_input_tokens": 33057,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "total_tokens": 0,
+          "requests": 0,
+          "calls": []
+        },
+        {
+          "case_id": "re3tt_ts-auth-service_f3_2",
+          "opaque_id": "case_70",
+          "suite": "RE3",
+          "over_budget": true,
+          "est_input_tokens": 33044,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "total_tokens": 0,
+          "requests": 0,
+          "calls": []
+        },
+        {
+          "case_id": "re3tt_ts-auth-service_f3_3",
+          "opaque_id": "case_71",
+          "suite": "RE3",
+          "over_budget": true,
+          "est_input_tokens": 33616,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "total_tokens": 0,
+          "requests": 0,
+          "calls": []
+        },
+        {
+          "case_id": "re3tt_ts-auth-service_f3_4",
+          "opaque_id": "case_72",
+          "suite": "RE3",
+          "over_budget": false,
+          "est_input_tokens": 29420,
+          "input_tokens": 58711,
+          "output_tokens": 13952,
+          "total_tokens": 72663,
+          "requests": 2,
+          "calls": [
+            {
+              "attempt": 1,
+              "finish_reason": "length",
+              "input_tokens": 29342,
+              "output_tokens": 8192,
+              "usage_reported": true
+            },
+            {
+              "attempt": 2,
+              "finish_reason": "tool_calls",
+              "input_tokens": 29369,
+              "output_tokens": 5760,
+              "usage_reported": true
+            }
+          ]
+        },
+        {
+          "case_id": "re3tt_ts-auth-service_f4_1",
+          "opaque_id": "case_73",
+          "suite": "RE3",
+          "over_budget": true,
+          "est_input_tokens": 32817,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "total_tokens": 0,
+          "requests": 0,
+          "calls": []
+        },
+        {
+          "case_id": "re3tt_ts-auth-service_f4_2",
+          "opaque_id": "case_74",
+          "suite": "RE3",
+          "over_budget": true,
+          "est_input_tokens": 34156,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "total_tokens": 0,
+          "requests": 0,
+          "calls": []
+        },
+        {
+          "case_id": "re3tt_ts-auth-service_f4_3",
+          "opaque_id": "case_75",
+          "suite": "RE3",
+          "over_budget": true,
+          "est_input_tokens": 32741,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "total_tokens": 0,
+          "requests": 0,
+          "calls": []
+        },
+        {
+          "case_id": "re3tt_ts-route-service_f1_1",
+          "opaque_id": "case_76",
+          "suite": "RE3",
+          "over_budget": true,
+          "est_input_tokens": 33661,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "total_tokens": 0,
+          "requests": 0,
+          "calls": []
+        },
+        {
+          "case_id": "re3tt_ts-route-service_f1_2",
+          "opaque_id": "case_77",
+          "suite": "RE3",
+          "over_budget": true,
+          "est_input_tokens": 33587,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "total_tokens": 0,
+          "requests": 0,
+          "calls": []
+        },
+        {
+          "case_id": "re3tt_ts-route-service_f1_3",
+          "opaque_id": "case_78",
+          "suite": "RE3",
+          "over_budget": true,
+          "est_input_tokens": 34698,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "total_tokens": 0,
+          "requests": 0,
+          "calls": []
+        },
+        {
+          "case_id": "re3tt_ts-route-service_f2_1",
+          "opaque_id": "case_79",
+          "suite": "RE3",
+          "over_budget": true,
+          "est_input_tokens": 35237,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "total_tokens": 0,
+          "requests": 0,
+          "calls": []
+        },
+        {
+          "case_id": "re3tt_ts-route-service_f2_2",
+          "opaque_id": "case_80",
+          "suite": "RE3",
+          "over_budget": true,
+          "est_input_tokens": 34079,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "total_tokens": 0,
+          "requests": 0,
+          "calls": []
+        },
+        {
+          "case_id": "re3tt_ts-route-service_f2_3",
+          "opaque_id": "case_81",
+          "suite": "RE3",
+          "over_budget": true,
+          "est_input_tokens": 35330,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "total_tokens": 0,
+          "requests": 0,
+          "calls": []
+        },
+        {
+          "case_id": "re3tt_ts-route-service_f3_1",
+          "opaque_id": "case_82",
+          "suite": "RE3",
+          "over_budget": true,
+          "est_input_tokens": 33834,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "total_tokens": 0,
+          "requests": 0,
+          "calls": []
+        },
+        {
+          "case_id": "re3tt_ts-route-service_f3_2",
+          "opaque_id": "case_83",
+          "suite": "RE3",
+          "over_budget": true,
+          "est_input_tokens": 33110,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "total_tokens": 0,
+          "requests": 0,
+          "calls": []
+        },
+        {
+          "case_id": "re3tt_ts-route-service_f3_3",
+          "opaque_id": "case_84",
+          "suite": "RE3",
+          "over_budget": true,
+          "est_input_tokens": 34066,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "total_tokens": 0,
+          "requests": 0,
+          "calls": []
+        },
+        {
+          "case_id": "re3tt_ts-route-service_f3_4",
+          "opaque_id": "case_85",
+          "suite": "RE3",
+          "over_budget": true,
+          "est_input_tokens": 32548,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "total_tokens": 0,
+          "requests": 0,
+          "calls": []
+        },
+        {
+          "case_id": "re3tt_ts-route-service_f3_5",
+          "opaque_id": "case_86",
+          "suite": "RE3",
+          "over_budget": true,
+          "est_input_tokens": 35283,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "total_tokens": 0,
+          "requests": 0,
+          "calls": []
+        },
+        {
+          "case_id": "re3tt_ts-route-service_f3_6",
+          "opaque_id": "case_87",
+          "suite": "RE3",
+          "over_budget": true,
+          "est_input_tokens": 34260,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "total_tokens": 0,
+          "requests": 0,
+          "calls": []
+        },
+        {
+          "case_id": "re3tt_ts-route-service_f4_1",
+          "opaque_id": "case_88",
+          "suite": "RE3",
+          "over_budget": true,
+          "est_input_tokens": 34561,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "total_tokens": 0,
+          "requests": 0,
+          "calls": []
+        },
+        {
+          "case_id": "re3tt_ts-route-service_f4_2",
+          "opaque_id": "case_89",
+          "suite": "RE3",
+          "over_budget": true,
+          "est_input_tokens": 34655,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "total_tokens": 0,
+          "requests": 0,
+          "calls": []
+        },
+        {
+          "case_id": "re3tt_ts-route-service_f4_3",
+          "opaque_id": "case_90",
+          "suite": "RE3",
+          "over_budget": true,
+          "est_input_tokens": 33910,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "total_tokens": 0,
+          "requests": 0,
+          "calls": []
+        }
+      ]
     }
   },
   "total_all_runs": {
-    "input_tokens": 786410,
-    "output_tokens": 523715,
-    "total_tokens": 1310125,
-    "requests": 167
+    "input_tokens": 1856255,
+    "output_tokens": 1184582,
+    "total_tokens": 3040837,
+    "requests": 283
   },
   "invalid_runs": {
     "dev13_v1": "agent input leaked ground truth via case_id; tokens were spent, results invalid",
