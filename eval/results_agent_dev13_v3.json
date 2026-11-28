@@ -1,0 +1,2284 @@
+{
+  "summary": {
+    "set": "dev13",
+    "mode": "tools",
+    "model": "deepseek-v4.1-flash",
+    "prompt_version": "house_v1",
+    "max_output_tokens": 8192,
+    "groups": {
+      "dev10": {
+        "n_cases": 10,
+        "agent_valid_answers": 10,
+        "agent": {
+          "top1": 1.0,
+          "top3": 1.0
+        },
+        "frozen_rule": {
+          "top1": 1.0,
+          "top3": 1.0
+        },
+        "obvious_suspect": {
+          "rejected": 4,
+          "rejected_correctly": 4,
+          "accepted": 6,
+          "accepted_correctly": 6
+        },
+        "consistency": {
+          "rejected_attempts": 7,
+          "cases_with_rejection": 7,
+          "fixed_by_retry": 7
+        },
+        "truncations": 2,
+        "failures": {}
+      },
+      "dev_misses": {
+        "n_cases": 3,
+        "agent_valid_answers": 2,
+        "agent": {
+          "top1": 0.6666666666666666,
+          "top3": 0.6666666666666666
+        },
+        "frozen_rule": {
+          "top1": 0.0,
+          "top3": 1.0
+        },
+        "obvious_suspect": {
+          "rejected": 0,
+          "rejected_correctly": 0,
+          "accepted": 2,
+          "accepted_correctly": 2
+        },
+        "consistency": {
+          "rejected_attempts": 1,
+          "cases_with_rejection": 1,
+          "fixed_by_retry": 1
+        },
+        "truncations": 3,
+        "failures": {
+          "re2ob_checkoutservice_delay_2": "truncated again after the length retry (finish_reason=length)"
+        }
+      }
+    },
+    "all": {
+      "n_cases": 13,
+      "agent_valid_answers": 12,
+      "agent": {
+        "top1": 0.9230769230769231,
+        "top3": 0.9230769230769231
+      },
+      "frozen_rule": {
+        "top1": 0.7692307692307693,
+        "top3": 1.0
+      },
+      "obvious_suspect": {
+        "rejected": 4,
+        "rejected_correctly": 4,
+        "accepted": 8,
+        "accepted_correctly": 8
+      },
+      "consistency": {
+        "rejected_attempts": 8,
+        "cases_with_rejection": 8,
+        "fixed_by_retry": 8
+      },
+      "truncations": 5,
+      "failures": {
+        "re2ob_checkoutservice_delay_2": "truncated again after the length retry (finish_reason=length)"
+      }
+    }
+  },
+  "cases": [
+    {
+      "case_id": "re2ob_checkoutservice_cpu_1",
+      "opaque_id": "case_01",
+      "group": "dev10",
+      "system": "ob",
+      "fault": "cpu",
+      "ground_truth_service": "checkoutservice",
+      "obvious_suspect": "currencyservice",
+      "agent_ok": true,
+      "failure": null,
+      "agent_prediction": "checkoutservice",
+      "agent_fault_type": "cpu",
+      "agent_confidence": 0.85,
+      "agent_rank": 1,
+      "obvious_suspect_verdict": "rejected",
+      "obvious_suspect_is_gt": false,
+      "rule_prediction": "checkoutservice",
+      "rule_rank": 1,
+      "consistency_rejections": 0,
+      "truncations": 0,
+      "attempts": [
+        {
+          "attempt": 1,
+          "finish_reason": "tool_calls",
+          "errors": [],
+          "dropped": []
+        }
+      ],
+      "answer": {
+        "root_service": "checkoutservice",
+        "fault_type": "cpu",
+        "confidence": 0.85,
+        "obvious_suspect": {
+          "service": "currencyservice",
+          "verdict": "rejected",
+          "reason": "currencyservice has the highest mean CPU (18.15, rank 1) but that CPU was already high before the incident and did not move: cpu 18.12 -> 18.18 (rel_change 0.0036), mem +0.14%, socket +1.2%, latency-50 -3.0%, latency-90 -3.7%, error 0.0, workload -0.6%, and both log templates are flat (7417->7414, 19969->19954). High-but-unchanged CPU is not evidence of a fault.",
+          "evidence": [
+            "c.currencyservice",
+            "m.currencyservice.cpu",
+            "m.currencyservice.mem",
+            "m.currencyservice.socket",
+            "m.currencyservice.latency-50",
+            "m.currencyservice.latency-90",
+            "m.currencyservice.error",
+            "m.currencyservice.workload",
+            "l.currencyservice.1",
+            "l.currencyservice.2"
+          ]
+        },
+        "hypotheses": [
+          {
+            "service": "checkoutservice",
+            "claim": "CPU resource fault: checkoutservice CPU explodes from a very low pre-incident baseline (0.4289 -> 18.29, rel_change 41.65), the largest self-deviation of any candidate, with correlated rises in mem (+38.5%) and socket (+21.8%) on the same service.",
+            "supporting": [
+              "m.checkoutservice.cpu",
+              "m.checkoutservice.mem",
+              "m.checkoutservice.socket",
+              "c.checkoutservice"
+            ],
+            "refuting": [
+              "m.checkoutservice.latency-90",
+              "m.checkoutservice.latency-50",
+              "l.checkoutservice.1"
+            ],
+            "verdict": "kept"
+          },
+          {
+            "service": "currencyservice",
+            "claim": "CPU fault on currencyservice because it holds the highest mean CPU in the window (18.15, rank 1).",
+            "supporting": [
+              "c.currencyservice"
+            ],
+            "refuting": [
+              "m.currencyservice.cpu",
+              "m.currencyservice.mem",
+              "m.currencyservice.socket",
+              "m.currencyservice.latency-50",
+              "m.currencyservice.latency-90",
+              "m.currencyservice.error",
+              "m.currencyservice.workload",
+              "l.currencyservice.1",
+              "l.currencyservice.2"
+            ],
+            "verdict": "rejected"
+          },
+          {
+            "service": "recommendationservice",
+            "claim": "Fault on recommendationservice, suggested by a rise in ListRecommendations log volume (e.g. 11 -> 96, 53 -> 75).",
+            "supporting": [
+              "l.recommendationservice.1",
+              "l.recommendationservice.2",
+              "l.recommendationservice.3",
+              "l.recommendationservice.4",
+              "l.recommendationservice.5"
+            ],
+            "refuting": [
+              "m.recommendationservice.cpu",
+              "m.recommendationservice.mem",
+              "m.recommendationservice.socket",
+              "m.recommendationservice.latency-50",
+              "m.recommendationservice.latency-90",
+              "m.recommendationservice.workload",
+              "m.recommendationservice.diskio"
+            ],
+            "verdict": "rejected"
+          },
+          {
+            "service": "emailservice",
+            "claim": "Fault on emailservice affecting order confirmation email sending.",
+            "supporting": [
+              "l.emailservice.1"
+            ],
+            "refuting": [
+              "m.emailservice.cpu",
+              "m.emailservice.mem",
+              "m.emailservice.socket",
+              "m.emailservice.diskio",
+              "m.emailservice.latency-50",
+              "m.emailservice.latency-90",
+              "m.emailservice.workload"
+            ],
+            "verdict": "rejected"
+          },
+          {
+            "service": "productcatalogservice",
+            "claim": "Fault on productcatalogservice (catalog lookups used by checkout).",
+            "supporting": [
+              "c.productcatalogservice"
+            ],
+            "refuting": [
+              "m.productcatalogservice.cpu",
+              "m.productcatalogservice.mem",
+              "m.productcatalogservice.socket",
+              "m.productcatalogservice.latency-50",
+              "m.productcatalogservice.latency-90",
+              "m.productcatalogservice.error",
+              "m.productcatalogservice.workload"
+            ],
+            "verdict": "rejected"
+          }
+        ],
+        "evidence_chain": [
+          {
+            "evidence_id": "c.currencyservice",
+            "observation": "Obvious suspect currencyservice ranks 1 in mean CPU (18.15), but this is a whole-window average, not a change."
+          },
+          {
+            "evidence_id": "m.currencyservice.cpu",
+            "observation": "currencyservice CPU is flat across the incident: 18.12 -> 18.18 (rel_change 0.0036), so its high CPU predates the incident."
+          },
+          {
+            "evidence_id": "m.currencyservice.latency-90",
+            "observation": "currencyservice latency-90 actually falls slightly (0.1044 -> 0.1006), and error stays 0.0 \u2014 no fault signature on the suspect."
+          },
+          {
+            "evidence_id": "m.checkoutservice.cpu",
+            "observation": "checkoutservice CPU jumps from 0.4289 to 18.29 (rel_change 41.65), by far the largest self-relative deviation of any candidate."
+          },
+          {
+            "evidence_id": "m.checkoutservice.mem",
+            "observation": "checkoutservice memory rises 11.72M -> 16.24M (+38.5%), consistent with a resource-stressed service."
+          },
+          {
+            "evidence_id": "m.checkoutservice.socket",
+            "observation": "checkoutservice socket count rises 9.0 -> 10.96 (+21.8%), a secondary resource effect on the same service."
+          },
+          {
+            "evidence_id": "c.checkoutservice",
+            "observation": "checkoutservice mean CPU over the window is 9.366 (rank 2), consistent with a spike confined to the post-incident period."
+          },
+          {
+            "evidence_id": "m.checkoutservice.latency-90",
+            "observation": "checkoutservice latency-90 is unchanged (-0.6%), so the fault is resource-level rather than a network delay/loss signature."
+          },
+          {
+            "evidence_id": "l.checkoutservice.1",
+            "observation": "checkoutservice PlaceOrder log volume is flat (333 -> 336), ruling out a traffic-driven explanation for the CPU jump."
+          },
+          {
+            "evidence_id": "m.recommendationservice.cpu",
+            "observation": "recommendationservice CPU, mem, socket and latency are all flat, so its log-volume rise is not a resource fault."
+          }
+        ],
+        "ranking": [
+          "checkoutservice",
+          "currencyservice",
+          "recommendationservice",
+          "emailservice",
+          "productcatalogservice"
+        ]
+      }
+    },
+    {
+      "case_id": "re2ss_carts_mem_2",
+      "opaque_id": "case_02",
+      "group": "dev10",
+      "system": "ss",
+      "fault": "mem",
+      "ground_truth_service": "carts",
+      "obvious_suspect": "carts",
+      "agent_ok": true,
+      "failure": null,
+      "agent_prediction": "carts",
+      "agent_fault_type": "cpu",
+      "agent_confidence": 0.72,
+      "agent_rank": 1,
+      "obvious_suspect_verdict": "accepted",
+      "obvious_suspect_is_gt": true,
+      "rule_prediction": "carts",
+      "rule_rank": 1,
+      "consistency_rejections": 1,
+      "truncations": 1,
+      "attempts": [
+        {
+          "attempt": 1,
+          "finish_reason": "length",
+          "errors": [
+            "truncated: finish_reason=length"
+          ],
+          "dropped": []
+        },
+        {
+          "attempt": 2,
+          "finish_reason": "tool_calls",
+          "errors": [
+            "consistency: service 'carts' appears 2 times in hypotheses; use one hypothesis per service"
+          ],
+          "dropped": []
+        },
+        {
+          "attempt": 3,
+          "finish_reason": "tool_calls",
+          "errors": [],
+          "dropped": []
+        }
+      ],
+      "answer": {
+        "root_service": "carts",
+        "fault_type": "cpu",
+        "confidence": 0.72,
+        "obvious_suspect": {
+          "service": "carts",
+          "verdict": "accepted",
+          "reason": "carts has the highest mean CPU (rank 1), but that alone is not evidence; what confirms it is its own baseline shift: cpu 1.267 -> 73.9 (rel_change 57.3) at the incident start with workload essentially flat (+1.8%), plus p90 latency +31.9%. No other candidate deviates anywhere near this much from its own baseline.",
+          "evidence": [
+            "c.carts",
+            "m.carts.cpu",
+            "m.carts.workload",
+            "m.carts.latency-90",
+            "m.carts.mem"
+          ]
+        },
+        "hypotheses": [
+          {
+            "service": "carts",
+            "claim": "CPU saturation on carts: its own cpu metric jumps 57x from baseline (1.267 -> 73.9) with unchanged workload (8.04 -> 8.19), and its latency degrades (p50 +20.5%, p90 +31.9%) while error stays 0; mem also rises 5.84x but far less than cpu.",
+            "supporting": [
+              "m.carts.cpu",
+              "m.carts.workload",
+              "m.carts.latency-90",
+              "m.carts.latency-50",
+              "c.carts"
+            ],
+            "refuting": [
+              "m.carts.error",
+              "m.carts.diskio"
+            ],
+            "verdict": "kept"
+          },
+          {
+            "service": "orders",
+            "claim": "Delay fault on orders: p50 latency +34.7%.",
+            "supporting": [
+              "m.orders.latency-50"
+            ],
+            "refuting": [
+              "m.orders.cpu",
+              "m.orders.error",
+              "m.orders.workload",
+              "m.orders.socket",
+              "m.orders.latency-90"
+            ],
+            "verdict": "rejected"
+          },
+          {
+            "service": "catalogue",
+            "claim": "Fault on catalogue: all metrics flat.",
+            "supporting": [],
+            "refuting": [
+              "m.catalogue.cpu",
+              "m.catalogue.mem",
+              "m.catalogue.latency-90",
+              "m.catalogue.workload",
+              "m.catalogue.socket"
+            ],
+            "verdict": "rejected"
+          },
+          {
+            "service": "payment",
+            "claim": "Fault on payment: latency and cpu essentially unchanged.",
+            "supporting": [],
+            "refuting": [
+              "m.payment.cpu",
+              "m.payment.latency-90",
+              "m.payment.mem",
+              "m.payment.workload"
+            ],
+            "verdict": "rejected"
+          },
+          {
+            "service": "user",
+            "claim": "Fault on user: cpu, mem, latency all flat.",
+            "supporting": [],
+            "refuting": [
+              "m.user.cpu",
+              "m.user.mem",
+              "m.user.latency-90",
+              "m.user.workload",
+              "m.user.error"
+            ],
+            "verdict": "rejected"
+          }
+        ],
+        "evidence_chain": [
+          {
+            "evidence_id": "c.carts",
+            "observation": "carts has the highest mean CPU over the window (37.61, rank 1), making it the obvious suspect to test first."
+          },
+          {
+            "evidence_id": "m.carts.cpu",
+            "observation": "carts cpu rises from 1.267 to 73.9 (rel_change 57.3) - a genuine change at the incident start, not a pre-existing high level."
+          },
+          {
+            "evidence_id": "m.carts.workload",
+            "observation": "carts workload is essentially flat (8.037 -> 8.185, +1.8%), so the CPU spike is not explained by more traffic."
+          },
+          {
+            "evidence_id": "m.carts.mem",
+            "observation": "carts mem also rises 5.84x (217.7MB -> 1.488GB), but far less than the 57x CPU change, so CPU is the dominant resource deviation."
+          },
+          {
+            "evidence_id": "m.carts.latency-90",
+            "observation": "carts p90 latency degrades +31.9% (0.0411 -> 0.0542) with p50 +20.5%, consistent with CPU saturation of the service itself."
+          },
+          {
+            "evidence_id": "m.carts.error",
+            "observation": "carts error rate stays 0.0, arguing against a loss/error-type fault and pointing to a resource fault."
+          },
+          {
+            "evidence_id": "m.orders.latency-50",
+            "observation": "orders p50 latency rises +34.7% while its own cpu falls (-36.3%) and errors stay 0 - a downstream effect of the slow carts dependency, not a fault of its own."
+          },
+          {
+            "evidence_id": "m.catalogue.cpu",
+            "observation": "catalogue cpu (+3.4%), mem (+1.5%) and latency (+1.3%) are flat, excluding it as a source."
+          },
+          {
+            "evidence_id": "m.payment.cpu",
+            "observation": "payment cpu (+1.0%) and latency (-0.1%) are flat, excluding it as a source."
+          }
+        ],
+        "ranking": [
+          "carts",
+          "orders",
+          "catalogue",
+          "payment",
+          "user"
+        ]
+      }
+    },
+    {
+      "case_id": "re2tt_ts-auth-service_disk_3",
+      "opaque_id": "case_03",
+      "group": "dev10",
+      "system": "tt",
+      "fault": "disk",
+      "ground_truth_service": "ts-auth-service",
+      "obvious_suspect": "ts-auth-service",
+      "agent_ok": true,
+      "failure": null,
+      "agent_prediction": "ts-auth-service",
+      "agent_fault_type": "disk",
+      "agent_confidence": 0.72,
+      "agent_rank": 1,
+      "obvious_suspect_verdict": "accepted",
+      "obvious_suspect_is_gt": true,
+      "rule_prediction": "ts-auth-service",
+      "rule_rank": 1,
+      "consistency_rejections": 1,
+      "truncations": 0,
+      "attempts": [
+        {
+          "attempt": 1,
+          "finish_reason": "tool_calls",
+          "errors": [
+            "consistency: service 'ts-auth-service' appears 3 times in hypotheses; use one hypothesis per service"
+          ],
+          "dropped": []
+        },
+        {
+          "attempt": 2,
+          "finish_reason": "tool_calls",
+          "errors": [],
+          "dropped": []
+        }
+      ],
+      "answer": {
+        "root_service": "ts-auth-service",
+        "fault_type": "disk",
+        "confidence": 0.72,
+        "obvious_suspect": {
+          "service": "ts-auth-service",
+          "verdict": "accepted",
+          "reason": "Highest mean CPU (rank 1, 25.22) and CPU was already elevated pre-incident (15.22), so CPU alone is not the fault. But its own metrics show the strongest and most fault-consistent deviations of any candidate: diskio explodes from 407300 to 1.094e10 (rel_change 26850), latency-50 +3.05, latency-90 +2.21, mem +1.76, cpu +1.31, while workload is flat (-0.08). The change is real, not just a high baseline, and far exceeds every other candidate.",
+          "evidence": [
+            "c.ts-auth-service",
+            "m.ts-auth-service.diskio",
+            "m.ts-auth-service.latency-50",
+            "m.ts-auth-service.latency-90",
+            "m.ts-auth-service.cpu",
+            "m.ts-auth-service.mem",
+            "m.ts-auth-service.workload"
+          ]
+        },
+        "hypotheses": [
+          {
+            "service": "ts-auth-service",
+            "claim": "Disk I/O fault: diskio jumps ~26850x (407300 -> 1.094e10) while workload is flat, and the resulting I/O saturation explains the latency (latency-50 +3.05, latency-90 +2.21) plus secondary CPU (+1.31) and mem (+1.76) increases.",
+            "supporting": [
+              "m.ts-auth-service.diskio",
+              "m.ts-auth-service.latency-50",
+              "m.ts-auth-service.latency-90",
+              "m.ts-auth-service.cpu",
+              "m.ts-auth-service.mem",
+              "m.ts-auth-service.workload"
+            ],
+            "refuting": [],
+            "verdict": "kept"
+          },
+          {
+            "service": "ts-train-service",
+            "claim": "Train service disk fault: diskio rises 51550 -> 101400 (+0.97).",
+            "supporting": [
+              "m.ts-train-service.diskio"
+            ],
+            "refuting": [
+              "m.ts-train-service.latency-50",
+              "m.ts-train-service.latency-90",
+              "m.ts-train-service.cpu",
+              "m.ts-train-service.mem",
+              "m.ts-train-service.socket"
+            ],
+            "verdict": "rejected"
+          },
+          {
+            "service": "ts-order-service",
+            "claim": "Order service fault: new INFO log templates appear (0 -> 21 lines) after the incident start.",
+            "supporting": [
+              "l.ts-order-service.1",
+              "l.ts-order-service.2",
+              "l.ts-order-service.3"
+            ],
+            "refuting": [
+              "m.ts-order-service.latency-50",
+              "m.ts-order-service.latency-90",
+              "m.ts-order-service.cpu",
+              "m.ts-order-service.mem",
+              "m.ts-order-service.socket",
+              "m.ts-order-service.diskio"
+            ],
+            "verdict": "rejected"
+          },
+          {
+            "service": "ts-travel-service",
+            "claim": "Travel service fault: caller-side latency or error increase.",
+            "supporting": [
+              "m.ts-travel-service.latency-90"
+            ],
+            "refuting": [
+              "m.ts-travel-service.latency-50",
+              "m.ts-travel-service.error",
+              "m.ts-travel-service.cpu",
+              "m.ts-travel-service.mem",
+              "m.ts-travel-service.socket",
+              "m.ts-travel-service.diskio",
+              "m.ts-travel-service.workload"
+            ],
+            "verdict": "rejected"
+          },
+          {
+            "service": "ts-route-service",
+            "claim": "Route service fault: resource or latency degradation.",
+            "supporting": [
+              "c.ts-route-service"
+            ],
+            "refuting": [
+              "m.ts-route-service.latency-50",
+              "m.ts-route-service.latency-90",
+              "m.ts-route-service.cpu",
+              "m.ts-route-service.mem",
+              "m.ts-route-service.socket",
+              "m.ts-route-service.diskio",
+              "m.ts-route-service.workload"
+            ],
+            "verdict": "rejected"
+          }
+        ],
+        "evidence_chain": [
+          {
+            "evidence_id": "c.ts-auth-service",
+            "observation": "ts-auth-service has the highest mean CPU over the window (25.22, rank 1), making it the obvious suspect to test first."
+          },
+          {
+            "evidence_id": "m.ts-auth-service.diskio",
+            "observation": "diskio explodes from 407300 to 1.094e10 (rel_change 26850) \u2014 by far the largest deviation of any metric on any service, the signature of a disk I/O fault."
+          },
+          {
+            "evidence_id": "m.ts-auth-service.workload",
+            "observation": "workload is flat (2.825 -> 2.594, -0.08), ruling out a load-driven explanation for the resource spikes."
+          },
+          {
+            "evidence_id": "m.ts-auth-service.latency-50",
+            "observation": "latency-50 rises 0.2371 -> 0.9594 (+3.05), consistent with I/O saturation slowing request handling."
+          },
+          {
+            "evidence_id": "m.ts-auth-service.latency-90",
+            "observation": "latency-90 rises 0.6609 -> 2.12 (+2.21), confirming the tail latency impact of the disk stress."
+          },
+          {
+            "evidence_id": "m.ts-auth-service.cpu",
+            "observation": "cpu rises 15.22 -> 35.21 (+1.31); a secondary effect of I/O wait rather than the primary fault."
+          },
+          {
+            "evidence_id": "m.ts-auth-service.mem",
+            "observation": "mem rises 244.7M -> 674.1M (+1.76), a smaller relative change than diskio and plausibly secondary."
+          },
+          {
+            "evidence_id": "m.ts-order-service.cpu",
+            "observation": "Downstream order-service metrics (cpu -0.35, latency ~flat) show no fault, confirming the anomaly is localized to ts-auth-service."
+          }
+        ],
+        "ranking": [
+          "ts-auth-service",
+          "ts-train-service",
+          "ts-order-service",
+          "ts-travel-service",
+          "ts-route-service"
+        ]
+      }
+    },
+    {
+      "case_id": "re2ob_currencyservice_loss_1",
+      "opaque_id": "case_04",
+      "group": "dev10",
+      "system": "ob",
+      "fault": "loss",
+      "ground_truth_service": "currencyservice",
+      "obvious_suspect": "currencyservice",
+      "agent_ok": true,
+      "failure": null,
+      "agent_prediction": "currencyservice",
+      "agent_fault_type": "delay",
+      "agent_confidence": 0.6,
+      "agent_rank": 1,
+      "obvious_suspect_verdict": "accepted",
+      "obvious_suspect_is_gt": true,
+      "rule_prediction": "currencyservice",
+      "rule_rank": 1,
+      "consistency_rejections": 1,
+      "truncations": 1,
+      "attempts": [
+        {
+          "attempt": 1,
+          "finish_reason": "length",
+          "errors": [
+            "truncated: finish_reason=length"
+          ],
+          "dropped": []
+        },
+        {
+          "attempt": 2,
+          "finish_reason": "tool_calls",
+          "errors": [
+            "consistency: service 'currencyservice' appears 2 times in hypotheses; use one hypothesis per service"
+          ],
+          "dropped": []
+        },
+        {
+          "attempt": 3,
+          "finish_reason": "tool_calls",
+          "errors": [],
+          "dropped": []
+        }
+      ],
+      "answer": {
+        "confidence": 0.6,
+        "evidence_chain": [
+          {
+            "evidence_id": "c.currencyservice",
+            "observation": "currencyservice has the highest mean CPU (14.25, rank 1), making it the obvious suspect."
+          },
+          {
+            "evidence_id": "m.currencyservice.cpu",
+            "observation": "Its CPU actually fell 17.9->10.2 (-43%), so the high CPU is pre-existing and not the fault."
+          },
+          {
+            "evidence_id": "m.currencyservice.latency-90",
+            "observation": "latency-90 jumps 0.094s->4.468s (+46.5x), the largest deviation of any candidate."
+          },
+          {
+            "evidence_id": "m.currencyservice.latency-50",
+            "observation": "latency-50 jumps 0.057s->1.365s (+23x), confirming a broad latency shift, not a tail-only effect."
+          },
+          {
+            "evidence_id": "m.currencyservice.error",
+            "observation": "Error rate stays 0.0 before and after, so this is pure added latency, not a failure fault."
+          },
+          {
+            "evidence_id": "m.checkoutservice.latency-90",
+            "observation": "Caller checkoutservice latency-90 rises 0.543s->3.496s (+5.4x), consistent with waiting on currencyservice."
+          },
+          {
+            "evidence_id": "m.currencyservice.socket",
+            "observation": "Socket count rises 3->24.47, consistent with connections piling up while responses are delayed (side effect, not the primary fault)."
+          },
+          {
+            "evidence_id": "m.currencyservice.workload",
+            "observation": "Workload drops -76% as delayed requests reduce throughput, matching a delay-induced slowdown."
+          }
+        ],
+        "fault_type": "delay",
+        "hypotheses": [
+          {
+            "claim": "A delay fault on currencyservice inflates its own response latency massively (latency-90 0.094s->4.47s, latency-50 0.057s->1.37s) with no errors, and propagates as latency to its caller checkoutservice.",
+            "refuting": [
+              "m.currencyservice.cpu",
+              "m.currencyservice.workload"
+            ],
+            "service": "currencyservice",
+            "supporting": [
+              "m.currencyservice.latency-90",
+              "m.currencyservice.latency-50",
+              "m.currencyservice.error",
+              "m.checkoutservice.latency-90",
+              "m.checkoutservice.latency-50"
+            ],
+            "verdict": "kept"
+          },
+          {
+            "claim": "checkoutservice is the faulty service, showing its own latency blow-up (latency-90 +5.4x).",
+            "refuting": [
+              "m.checkoutservice.cpu",
+              "m.checkoutservice.workload",
+              "l.checkoutservice.2",
+              "l.checkoutservice.3"
+            ],
+            "service": "checkoutservice",
+            "supporting": [
+              "m.checkoutservice.latency-90",
+              "m.checkoutservice.latency-50"
+            ],
+            "verdict": "rejected"
+          },
+          {
+            "claim": "recommendationservice has a delay fault, latency-90 rising 4.56x.",
+            "refuting": [
+              "m.recommendationservice.latency-50",
+              "m.recommendationservice.cpu",
+              "m.recommendationservice.workload"
+            ],
+            "service": "recommendationservice",
+            "supporting": [
+              "m.recommendationservice.latency-90"
+            ],
+            "verdict": "rejected"
+          },
+          {
+            "claim": "productcatalogservice has a resource fault, latency-50 rising 31%.",
+            "refuting": [
+              "m.productcatalogservice.cpu",
+              "m.productcatalogservice.latency-90",
+              "m.productcatalogservice.mem"
+            ],
+            "service": "productcatalogservice",
+            "supporting": [
+              "m.productcatalogservice.latency-50"
+            ],
+            "verdict": "rejected"
+          },
+          {
+            "claim": "emailservice is faulty, with degraded latency or resource use.",
+            "refuting": [
+              "m.emailservice.latency-50",
+              "m.emailservice.latency-90",
+              "m.emailservice.cpu",
+              "m.emailservice.mem",
+              "m.emailservice.socket"
+            ],
+            "service": "emailservice",
+            "supporting": [
+              "m.emailservice.workload"
+            ],
+            "verdict": "rejected"
+          }
+        ],
+        "obvious_suspect": {
+          "evidence": [
+            "c.currencyservice",
+            "m.currencyservice.cpu",
+            "m.currencyservice.latency-90",
+            "m.currencyservice.latency-50",
+            "m.currencyservice.error"
+          ],
+          "reason": "It has the highest mean CPU (14.25, rank 1), but that CPU was already high before the incident and actually fell (17.9->10.2, -43%), so CPU is not the fault signal. Its own evidence nonetheless shows the strongest, most fault-consistent deviation of any candidate: latency-90 +46x and latency-50 +23x with zero errors, plus latency increases in its caller checkoutservice. So the service is the root cause, for a delay reason rather than CPU.",
+          "service": "currencyservice",
+          "verdict": "accepted"
+        },
+        "ranking": [
+          "currencyservice",
+          "checkoutservice",
+          "recommendationservice",
+          "productcatalogservice",
+          "emailservice"
+        ],
+        "root_service": "currencyservice"
+      }
+    },
+    {
+      "case_id": "re2ss_catalogue_delay_2",
+      "opaque_id": "case_05",
+      "group": "dev10",
+      "system": "ss",
+      "fault": "delay",
+      "ground_truth_service": "catalogue",
+      "obvious_suspect": "orders",
+      "agent_ok": true,
+      "failure": null,
+      "agent_prediction": "catalogue",
+      "agent_fault_type": "delay",
+      "agent_confidence": 0.86,
+      "agent_rank": 1,
+      "obvious_suspect_verdict": "rejected",
+      "obvious_suspect_is_gt": false,
+      "rule_prediction": "catalogue",
+      "rule_rank": 1,
+      "consistency_rejections": 1,
+      "truncations": 0,
+      "attempts": [
+        {
+          "attempt": 1,
+          "finish_reason": "tool_calls",
+          "errors": [
+            "consistency: service 'catalogue' appears 2 times in hypotheses; use one hypothesis per service"
+          ],
+          "dropped": []
+        },
+        {
+          "attempt": 2,
+          "finish_reason": "tool_calls",
+          "errors": [],
+          "dropped": []
+        }
+      ],
+      "answer": {
+        "confidence": 0.86,
+        "evidence_chain": [
+          {
+            "evidence_id": "c.orders",
+            "observation": "orders is the obvious suspect with the highest mean CPU (1.37, rank 1), so it must be tested first."
+          },
+          {
+            "evidence_id": "m.orders.cpu",
+            "observation": "orders' CPU actually falls after the incident start (1.683 -> 1.056, -37.2%), so its high mean CPU is pre-existing, not a fault."
+          },
+          {
+            "evidence_id": "m.orders.latency-90",
+            "observation": "orders' latency-90 is unchanged (0.04767 -> 0.04763), confirming orders is not degraded; obvious suspect rejected."
+          },
+          {
+            "evidence_id": "m.catalogue.latency-50",
+            "observation": "catalogue's latency-50 jumps from 0.0031s to 0.5504s (+176.8x), by far the largest deviation from its own baseline of any metric."
+          },
+          {
+            "evidence_id": "m.catalogue.latency-90",
+            "observation": "catalogue's latency-90 jumps from 0.0064s to 1.333s (+205.7x), confirming a sustained latency fault in catalogue itself."
+          },
+          {
+            "evidence_id": "m.catalogue.workload",
+            "observation": "catalogue's workload is flat (4.026 -> 3.913, -2.8%), so the latency rise is not caused by extra traffic."
+          },
+          {
+            "evidence_id": "m.catalogue.cpu",
+            "observation": "catalogue's CPU drops sharply (0.796 -> 0.2272, -71.5%), ruling out a CPU resource fault and matching a delay injection where the service waits rather than computes."
+          },
+          {
+            "evidence_id": "m.catalogue.socket",
+            "observation": "catalogue's socket count rises modestly (7.0 -> 11.53), consistent with connections piling up behind the delay rather than a socket fault itself."
+          },
+          {
+            "evidence_id": "m.carts.latency-90",
+            "observation": "carts' latency-90 is flat (0.0416 -> 0.04184), and all other candidates' metrics are flat, so no other service deviates from its own baseline."
+          }
+        ],
+        "fault_type": "delay",
+        "hypotheses": [
+          {
+            "claim": "catalogue is the faulty service: its own response latency explodes at the incident boundary (latency-50 0.0031s -> 0.5504s, +176.8x; latency-90 0.0064s -> 1.333s, +205.7x) while its workload is flat and its CPU drops, the signature of injected delay rather than resource saturation.",
+            "refuting": [
+              "m.catalogue.socket"
+            ],
+            "service": "catalogue",
+            "supporting": [
+              "m.catalogue.latency-50",
+              "m.catalogue.latency-90",
+              "m.catalogue.workload",
+              "m.catalogue.cpu"
+            ],
+            "verdict": "kept"
+          },
+          {
+            "claim": "orders is the root cause via CPU saturation, being the top mean-CPU candidate.",
+            "refuting": [
+              "m.orders.cpu",
+              "m.orders.latency-50",
+              "m.orders.latency-90",
+              "m.orders.workload",
+              "l.orders.1"
+            ],
+            "service": "orders",
+            "supporting": [
+              "c.orders"
+            ],
+            "verdict": "rejected"
+          },
+          {
+            "claim": "carts is the root cause (second-highest mean CPU) with a resource or network fault.",
+            "refuting": [
+              "m.carts.cpu",
+              "m.carts.latency-50",
+              "m.carts.latency-90",
+              "m.carts.mem",
+              "m.carts.socket",
+              "m.carts.workload"
+            ],
+            "service": "carts",
+            "supporting": [
+              "c.carts"
+            ],
+            "verdict": "rejected"
+          },
+          {
+            "claim": "user is the root cause, showing a rise in Register log volume (14 -> 25) and slightly higher latency.",
+            "refuting": [
+              "m.user.latency-50",
+              "m.user.cpu",
+              "m.user.workload",
+              "m.user.socket",
+              "l.user.2"
+            ],
+            "service": "user",
+            "supporting": [
+              "l.user.1",
+              "m.user.latency-90"
+            ],
+            "verdict": "rejected"
+          },
+          {
+            "claim": "payment is the root cause, degrading the checkout path it serves.",
+            "refuting": [
+              "m.payment.latency-50",
+              "m.payment.latency-90",
+              "m.payment.cpu",
+              "m.payment.mem",
+              "m.payment.socket",
+              "m.payment.workload",
+              "l.payment.1"
+            ],
+            "service": "payment",
+            "supporting": [],
+            "verdict": "rejected"
+          }
+        ],
+        "obvious_suspect": {
+          "evidence": [
+            "c.orders",
+            "m.orders.cpu",
+            "m.orders.latency-50",
+            "m.orders.latency-90",
+            "m.orders.workload",
+            "l.orders.1"
+          ],
+          "reason": "orders has the highest mean CPU over the window (1.37, rank 1), but that CPU was already high before the incident and actually fell afterwards (1.683 -> 1.056, rel_change -0.3724). Its latency is unchanged (latency-50 +0.08%, latency-90 -0.08%), workload is flat (-2.95%) and its logs are steady (728 -> 709). High pre-existing CPU with no degradation at the incident boundary is not evidence of a fault.",
+          "service": "orders",
+          "verdict": "rejected"
+        },
+        "ranking": [
+          "catalogue",
+          "orders",
+          "carts",
+          "user",
+          "payment"
+        ],
+        "root_service": "catalogue"
+      }
+    },
+    {
+      "case_id": "re2tt_ts-order-service_socket_3",
+      "opaque_id": "case_06",
+      "group": "dev10",
+      "system": "tt",
+      "fault": "socket",
+      "ground_truth_service": "ts-order-service",
+      "obvious_suspect": "ts-order-service",
+      "agent_ok": true,
+      "failure": null,
+      "agent_prediction": "ts-order-service",
+      "agent_fault_type": "cpu",
+      "agent_confidence": 0.86,
+      "agent_rank": 1,
+      "obvious_suspect_verdict": "accepted",
+      "obvious_suspect_is_gt": true,
+      "rule_prediction": "ts-order-service",
+      "rule_rank": 1,
+      "consistency_rejections": 1,
+      "truncations": 0,
+      "attempts": [
+        {
+          "attempt": 1,
+          "finish_reason": "tool_calls",
+          "errors": [
+            "consistency: service 'ts-order-service' appears 2 times in hypotheses; use one hypothesis per service"
+          ],
+          "dropped": []
+        },
+        {
+          "attempt": 2,
+          "finish_reason": "tool_calls",
+          "errors": [],
+          "dropped": []
+        }
+      ],
+      "answer": {
+        "confidence": 0.86,
+        "evidence_chain": [
+          {
+            "evidence_id": "c.ts-order-service",
+            "observation": "ts-order-service has the highest mean CPU (19.45, rank 1), making it the obvious suspect to test first."
+          },
+          {
+            "evidence_id": "m.ts-order-service.cpu",
+            "observation": "Its CPU was only 2.236 before the incident and 36.64 after (+15.39x), so the high mean is driven by the post-incident spike, not a pre-existing baseline."
+          },
+          {
+            "evidence_id": "m.ts-order-service.latency-50",
+            "observation": "Median latency rises 5.79x (0.00936 -> 0.06352), consistent with a CPU-bound service slowing down."
+          },
+          {
+            "evidence_id": "m.ts-order-service.latency-90",
+            "observation": "Tail latency rises 6.53x (0.038 -> 0.2863), the same pattern at the 90th percentile."
+          },
+          {
+            "evidence_id": "m.ts-order-service.socket",
+            "observation": "Socket count rises 1.27x (11.94 -> 27.14) while workload actually falls (-0.08), pointing to slower per-request processing rather than more traffic."
+          },
+          {
+            "evidence_id": "m.ts-order-service.diskio",
+            "observation": "Disk IO collapses by 97% (1817000 -> 52400), the signature of a process starved of CPU rather than IO-bound."
+          },
+          {
+            "evidence_id": "l.ts-order-service.1",
+            "observation": "New order-processing log templates appear only after the incident (0 -> 34 lines), confirming activity concentrated in the fault window."
+          },
+          {
+            "evidence_id": "m.ts-travel-service.latency-90",
+            "observation": "ts-travel-service latency-90 rises only 17.9% with flat CPU/workload, a much weaker downstream ripple than the order-service deviation."
+          },
+          {
+            "evidence_id": "m.ts-auth-service.cpu",
+            "observation": "ts-auth-service CPU is flat (-1.4%) with flat latency, mem, socket and diskio, ruling it out as a source."
+          }
+        ],
+        "fault_type": "cpu",
+        "hypotheses": [
+          {
+            "claim": "CPU saturation on ts-order-service: its own CPU metric jumps 15.39x (2.236 -> 36.64) from baseline, dragging latency-50/90 up 5.8x/6.5x and socket up 1.27x, while diskio collapses (-0.97) as the process becomes CPU-bound.",
+            "refuting": [],
+            "service": "ts-order-service",
+            "supporting": [
+              "m.ts-order-service.cpu",
+              "m.ts-order-service.latency-50",
+              "m.ts-order-service.latency-90",
+              "m.ts-order-service.socket",
+              "m.ts-order-service.diskio",
+              "c.ts-order-service"
+            ],
+            "verdict": "kept"
+          },
+          {
+            "claim": "Delay fault on ts-travel-service: latency-90 rises 17.9% and one log template disappears (11 -> 0), which could indicate injected delay.",
+            "refuting": [
+              "m.ts-travel-service.latency-50",
+              "m.ts-travel-service.cpu",
+              "m.ts-travel-service.workload",
+              "m.ts-travel-service.socket",
+              "m.ts-travel-service.diskio"
+            ],
+            "service": "ts-travel-service",
+            "supporting": [
+              "m.ts-travel-service.latency-90",
+              "l.ts-travel-service.5"
+            ],
+            "verdict": "rejected"
+          },
+          {
+            "claim": "Resource fault on ts-auth-service: it holds the second-highest mean CPU (13.89).",
+            "refuting": [
+              "m.ts-auth-service.cpu",
+              "m.ts-auth-service.mem",
+              "m.ts-auth-service.socket",
+              "m.ts-auth-service.diskio",
+              "m.ts-auth-service.latency-50",
+              "m.ts-auth-service.latency-90",
+              "m.ts-auth-service.workload"
+            ],
+            "service": "ts-auth-service",
+            "supporting": [
+              "c.ts-auth-service"
+            ],
+            "verdict": "rejected"
+          },
+          {
+            "claim": "Network or resource fault on ts-route-service: it sits in the travel/order call path and could propagate latency.",
+            "refuting": [
+              "m.ts-route-service.cpu",
+              "m.ts-route-service.latency-50",
+              "m.ts-route-service.latency-90",
+              "m.ts-route-service.socket",
+              "m.ts-route-service.diskio",
+              "m.ts-route-service.mem",
+              "m.ts-route-service.workload"
+            ],
+            "service": "ts-route-service",
+            "supporting": [
+              "c.ts-route-service"
+            ],
+            "verdict": "rejected"
+          },
+          {
+            "claim": "Resource fault on ts-train-service: it is a candidate in the travel call path and could be the hidden source.",
+            "refuting": [
+              "m.ts-train-service.cpu",
+              "m.ts-train-service.latency-50",
+              "m.ts-train-service.latency-90",
+              "m.ts-train-service.socket",
+              "m.ts-train-service.mem",
+              "m.ts-train-service.diskio",
+              "m.ts-train-service.workload"
+            ],
+            "service": "ts-train-service",
+            "supporting": [
+              "c.ts-train-service"
+            ],
+            "verdict": "rejected"
+          }
+        ],
+        "obvious_suspect": {
+          "evidence": [
+            "c.ts-order-service",
+            "m.ts-order-service.cpu",
+            "m.ts-order-service.latency-50",
+            "m.ts-order-service.latency-90",
+            "m.ts-order-service.socket",
+            "l.ts-order-service.1"
+          ],
+          "reason": "Its rank-1 mean CPU (19.45) is not pre-existing: CPU was 2.236 before and 36.64 after, a 15.39x rise from its own baseline, the largest and most fault-consistent deviation of any candidate. Latency-50/90 (+5.79x/+6.53x) and socket (+1.27x) rise with it, and new order-processing log templates appear only after the incident. No other candidate shows a comparable change.",
+          "service": "ts-order-service",
+          "verdict": "accepted"
+        },
+        "ranking": [
+          "ts-order-service",
+          "ts-travel-service",
+          "ts-auth-service",
+          "ts-route-service",
+          "ts-train-service"
+        ],
+        "root_service": "ts-order-service"
+      }
+    },
+    {
+      "case_id": "re2ob_emailservice_mem_2",
+      "opaque_id": "case_07",
+      "group": "dev10",
+      "system": "ob",
+      "fault": "mem",
+      "ground_truth_service": "emailservice",
+      "obvious_suspect": "currencyservice",
+      "agent_ok": true,
+      "failure": null,
+      "agent_prediction": "emailservice",
+      "agent_fault_type": "mem",
+      "agent_confidence": 0.6,
+      "agent_rank": 1,
+      "obvious_suspect_verdict": "rejected",
+      "obvious_suspect_is_gt": false,
+      "rule_prediction": "emailservice",
+      "rule_rank": 1,
+      "consistency_rejections": 1,
+      "truncations": 0,
+      "attempts": [
+        {
+          "attempt": 1,
+          "finish_reason": "tool_calls",
+          "errors": [
+            "consistency: service 'emailservice' appears 2 times in hypotheses; use one hypothesis per service"
+          ],
+          "dropped": []
+        },
+        {
+          "attempt": 2,
+          "finish_reason": "tool_calls",
+          "errors": [],
+          "dropped": []
+        }
+      ],
+      "answer": {
+        "confidence": 0.6,
+        "evidence_chain": [
+          {
+            "evidence_id": "c.currencyservice",
+            "observation": "currencyservice has the highest mean CPU (30.18, rank 1) and is the obvious suspect."
+          },
+          {
+            "evidence_id": "m.currencyservice.cpu",
+            "observation": "currencyservice CPU rel_change is only 0.0068, so its high CPU is baseline, not a fault; obvious suspect rejected."
+          },
+          {
+            "evidence_id": "m.emailservice.mem",
+            "observation": "emailservice memory jumps from ~44MB to ~170MB (rel 2.861, +~126MB), a clean ~128MB allocation typical of a memory fault."
+          },
+          {
+            "evidence_id": "m.emailservice.cpu",
+            "observation": "emailservice CPU rises from 0.31 to 18.49 (rel 59.5) but stays far from saturation, consistent with a secondary effect of memory stress rather than a CPU fault."
+          },
+          {
+            "evidence_id": "m.emailservice.latency-90",
+            "observation": "emailservice p90 latency explodes from 0.0047s to 1.708s (rel 363x), showing the service itself is severely degraded."
+          },
+          {
+            "evidence_id": "m.checkoutservice.latency-90",
+            "observation": "checkoutservice p90 latency rises 7.6x (0.213s to 1.822s) as a downstream caller of emailservice, a smaller relative change than emailservice's own."
+          },
+          {
+            "evidence_id": "l.emailservice.1",
+            "observation": "emailservice request log count stays roughly flat (328 to 337), confirming it is the affected dependency in the checkout email flow rather than a traffic surge."
+          }
+        ],
+        "fault_type": "mem",
+        "hypotheses": [
+          {
+            "claim": "emailservice suffered a memory fault: memory tripled from ~44MB to ~170MB (+~126MB, consistent with a ~128MB allocation), CPU rose secondarily, and its own latency exploded.",
+            "refuting": [
+              "m.emailservice.socket",
+              "m.emailservice.diskio"
+            ],
+            "service": "emailservice",
+            "supporting": [
+              "m.emailservice.mem",
+              "m.emailservice.cpu",
+              "m.emailservice.latency-90",
+              "m.emailservice.latency-50"
+            ],
+            "verdict": "kept"
+          },
+          {
+            "claim": "checkoutservice latency rose sharply (p90 7.6x), suggesting a delay fault at checkoutservice itself.",
+            "refuting": [
+              "m.checkoutservice.cpu",
+              "m.checkoutservice.mem",
+              "m.checkoutservice.socket",
+              "l.checkoutservice.1",
+              "l.checkoutservice.2",
+              "m.emailservice.mem"
+            ],
+            "service": "checkoutservice",
+            "supporting": [
+              "m.checkoutservice.latency-90",
+              "m.checkoutservice.latency-50"
+            ],
+            "verdict": "rejected"
+          },
+          {
+            "claim": "currencyservice has the highest mean CPU (rank 1), suggesting a CPU fault.",
+            "refuting": [
+              "m.currencyservice.cpu",
+              "m.currencyservice.latency-90",
+              "m.currencyservice.mem"
+            ],
+            "service": "currencyservice",
+            "supporting": [
+              "c.currencyservice"
+            ],
+            "verdict": "rejected"
+          },
+          {
+            "claim": "productcatalogservice could be the faulty service.",
+            "refuting": [
+              "m.productcatalogservice.cpu",
+              "m.productcatalogservice.latency-90",
+              "m.productcatalogservice.error",
+              "m.productcatalogservice.mem"
+            ],
+            "service": "productcatalogservice",
+            "supporting": [],
+            "verdict": "rejected"
+          },
+          {
+            "claim": "recommendationservice could be the faulty service, given a rise in some of its log templates.",
+            "refuting": [
+              "m.recommendationservice.cpu",
+              "m.recommendationservice.latency-90",
+              "m.recommendationservice.mem",
+              "m.recommendationservice.workload"
+            ],
+            "service": "recommendationservice",
+            "supporting": [
+              "l.recommendationservice.4"
+            ],
+            "verdict": "rejected"
+          }
+        ],
+        "obvious_suspect": {
+          "evidence": [
+            "c.currencyservice",
+            "m.currencyservice.cpu",
+            "m.currencyservice.latency-90",
+            "m.currencyservice.mem"
+          ],
+          "reason": "currencyservice has the highest mean CPU (30.18, rank 1), but its own metrics are essentially unchanged across the incident: cpu rel_change 0.0068, latency-90 rel_change 0.089, mem rel_change -0.0035. High CPU that was already high before the incident is not evidence of a fault.",
+          "service": "currencyservice",
+          "verdict": "rejected"
+        },
+        "ranking": [
+          "emailservice",
+          "checkoutservice",
+          "currencyservice",
+          "productcatalogservice",
+          "recommendationservice"
+        ],
+        "root_service": "emailservice"
+      }
+    },
+    {
+      "case_id": "re2ss_orders_disk_3",
+      "opaque_id": "case_08",
+      "group": "dev10",
+      "system": "ss",
+      "fault": "disk",
+      "ground_truth_service": "orders",
+      "obvious_suspect": "orders",
+      "agent_ok": true,
+      "failure": null,
+      "agent_prediction": "orders",
+      "agent_fault_type": "disk",
+      "agent_confidence": 0.75,
+      "agent_rank": 1,
+      "obvious_suspect_verdict": "accepted",
+      "obvious_suspect_is_gt": true,
+      "rule_prediction": "orders",
+      "rule_rank": 1,
+      "consistency_rejections": 1,
+      "truncations": 0,
+      "attempts": [
+        {
+          "attempt": 1,
+          "finish_reason": "tool_calls",
+          "errors": [
+            "consistency: service 'orders' appears 3 times in hypotheses; use one hypothesis per service"
+          ],
+          "dropped": []
+        },
+        {
+          "attempt": 2,
+          "finish_reason": "tool_calls",
+          "errors": [],
+          "dropped": []
+        }
+      ],
+      "answer": {
+        "root_service": "orders",
+        "fault_type": "disk",
+        "confidence": 0.75,
+        "obvious_suspect": {
+          "service": "orders",
+          "verdict": "accepted",
+          "reason": "Orders has the highest mean CPU (rank 1), but its CPU was not already high before the incident: it rose 4.7x (2.555 -> 14.6). Its own evidence also shows the largest and most fault-consistent deviations of any candidate (diskio 16300 -> ~1.5e10, mem 1.95x), far exceeding the small latency wobbles in carts/payment, so the obvious suspect is genuinely the deviating service.",
+          "evidence": [
+            "c.orders",
+            "m.orders.cpu",
+            "m.orders.mem",
+            "m.orders.diskio"
+          ]
+        },
+        "hypotheses": [
+          {
+            "service": "orders",
+            "claim": "Disk fault on orders: diskio explodes from 16300 to ~1.5e10 (rel_change ~921500x), with secondary CPU (4.7x) and memory (1.95x, page-cache) growth, while request latency and error rate stay flat.",
+            "supporting": [
+              "m.orders.diskio",
+              "m.orders.cpu",
+              "m.orders.mem",
+              "c.orders"
+            ],
+            "refuting": [
+              "m.orders.latency-50",
+              "m.orders.error"
+            ],
+            "verdict": "kept"
+          },
+          {
+            "service": "carts",
+            "claim": "Network delay on carts: latency-90 +22% and latency-50 +11%.",
+            "supporting": [
+              "m.carts.latency-90",
+              "m.carts.latency-50"
+            ],
+            "refuting": [
+              "m.carts.cpu",
+              "m.carts.mem",
+              "m.carts.socket",
+              "m.carts.workload",
+              "l.carts.5"
+            ],
+            "verdict": "rejected"
+          },
+          {
+            "service": "payment",
+            "claim": "Delay on payment: latency-50 +11%.",
+            "supporting": [
+              "m.payment.latency-50"
+            ],
+            "refuting": [
+              "m.payment.latency-90",
+              "m.payment.cpu",
+              "m.payment.mem",
+              "m.payment.socket"
+            ],
+            "verdict": "rejected"
+          },
+          {
+            "service": "user",
+            "claim": "Fault on user: latency, CPU, mem, socket and error all essentially unchanged.",
+            "supporting": [
+              "m.user.workload"
+            ],
+            "refuting": [
+              "m.user.latency-50",
+              "m.user.latency-90",
+              "m.user.cpu",
+              "m.user.mem",
+              "m.user.error"
+            ],
+            "verdict": "rejected"
+          },
+          {
+            "service": "catalogue",
+            "claim": "Fault on catalogue: all metrics flat (latency rel_change <0.4%, CPU -0.7%, socket unchanged).",
+            "supporting": [
+              "m.catalogue.workload"
+            ],
+            "refuting": [
+              "m.catalogue.latency-50",
+              "m.catalogue.latency-90",
+              "m.catalogue.cpu",
+              "m.catalogue.mem"
+            ],
+            "verdict": "rejected"
+          }
+        ],
+        "evidence_chain": [
+          {
+            "evidence_id": "c.orders",
+            "observation": "Orders has the highest mean CPU over the window (8.579, rank 1), making it the obvious suspect to test first."
+          },
+          {
+            "evidence_id": "m.orders.cpu",
+            "observation": "Orders CPU rises 4.7x (2.555 -> 14.6), so the high CPU is a real post-incident change, not a pre-existing baseline."
+          },
+          {
+            "evidence_id": "m.orders.mem",
+            "observation": "Orders memory rises 1.95x (326.7M -> 963.4M), consistent with page-cache growth from heavy disk writes."
+          },
+          {
+            "evidence_id": "m.orders.diskio",
+            "observation": "Orders diskio jumps from 16300 to ~1.5e10 (rel_change ~921500x) - by far the largest deviation of any metric on any service, the signature of a disk fault."
+          },
+          {
+            "evidence_id": "m.orders.latency-50",
+            "observation": "Orders latency-50 is flat (-0.1%) and latency-90 only +4.7%, arguing against a delay/loss fault."
+          },
+          {
+            "evidence_id": "m.orders.error",
+            "observation": "Orders error rate stays at 0.0, ruling out loss/error-driven faults."
+          },
+          {
+            "evidence_id": "m.carts.latency-90",
+            "observation": "Carts latency-90 rises only 22% with flat CPU/mem/socket, a minor dependent effect far smaller than orders' own deviation."
+          },
+          {
+            "evidence_id": "l.carts.5",
+            "observation": "Carts' zipkin UnknownHostException dropped-span warnings are a pre-existing logging pattern (22 -> 32), not the incident driver."
+          }
+        ],
+        "ranking": [
+          "orders",
+          "carts",
+          "payment",
+          "user",
+          "catalogue"
+        ]
+      }
+    },
+    {
+      "case_id": "re2tt_ts-route-service_cpu_1",
+      "opaque_id": "case_09",
+      "group": "dev10",
+      "system": "tt",
+      "fault": "cpu",
+      "ground_truth_service": "ts-route-service",
+      "obvious_suspect": "ts-route-service",
+      "agent_ok": true,
+      "failure": null,
+      "agent_prediction": "ts-route-service",
+      "agent_fault_type": "cpu",
+      "agent_confidence": 0.86,
+      "agent_rank": 1,
+      "obvious_suspect_verdict": "accepted",
+      "obvious_suspect_is_gt": true,
+      "rule_prediction": "ts-route-service",
+      "rule_rank": 1,
+      "consistency_rejections": 0,
+      "truncations": 0,
+      "attempts": [
+        {
+          "attempt": 1,
+          "finish_reason": "tool_calls",
+          "errors": [],
+          "dropped": []
+        }
+      ],
+      "answer": {
+        "root_service": "ts-route-service",
+        "fault_type": "cpu",
+        "confidence": 0.86,
+        "obvious_suspect": {
+          "service": "ts-route-service",
+          "verdict": "accepted",
+          "reason": "Its high mean CPU (rank 1) is not a pre-existing condition: CPU rose from 4.425 to 37.35 (+744%) at the incident start, the largest self-relative change of any candidate, and it is accompanied by a matching latency blow-up (latency-90 +899%, latency-50 +385%) while workload actually fell (-9.2%), so the CPU rise is not load-driven. This is a fault-consistent resource change in the service itself, not merely a high absolute value.",
+          "evidence": [
+            "c.ts-route-service",
+            "m.ts-route-service.cpu",
+            "m.ts-route-service.latency-90",
+            "m.ts-route-service.latency-50",
+            "m.ts-route-service.workload"
+          ]
+        },
+        "hypotheses": [
+          {
+            "service": "ts-route-service",
+            "claim": "CPU fault in ts-route-service: its own CPU jumps 4.425 -> 37.35 (+744%) from its pre-incident baseline while workload drops 9.2%, and its own latency degrades sharply (latency-90 +899%, latency-50 +385%), i.e. a resource fault in the service itself that propagates latency to callers.",
+            "supporting": [
+              "c.ts-route-service",
+              "m.ts-route-service.cpu",
+              "m.ts-route-service.latency-90",
+              "m.ts-route-service.latency-50"
+            ],
+            "refuting": [
+              "m.ts-route-service.workload",
+              "m.ts-route-service.mem",
+              "m.ts-route-service.diskio"
+            ],
+            "verdict": "kept"
+          },
+          {
+            "service": "ts-travel-service",
+            "claim": "Delay/latency fault originating in ts-travel-service: latency-50 +111%, latency-90 +80% and a new non-zero error rate.",
+            "supporting": [
+              "m.ts-travel-service.latency-50",
+              "m.ts-travel-service.latency-90",
+              "m.ts-travel-service.error"
+            ],
+            "refuting": [
+              "m.ts-travel-service.cpu",
+              "m.ts-travel-service.workload",
+              "m.ts-route-service.cpu"
+            ],
+            "verdict": "rejected"
+          },
+          {
+            "service": "ts-auth-service",
+            "claim": "Latency/socket fault in ts-auth-service: latency-90 +36.6% and socket +16.9%.",
+            "supporting": [
+              "m.ts-auth-service.latency-90",
+              "m.ts-auth-service.socket"
+            ],
+            "refuting": [
+              "m.ts-auth-service.cpu",
+              "m.ts-auth-service.workload",
+              "m.ts-auth-service.mem"
+            ],
+            "verdict": "rejected"
+          },
+          {
+            "service": "ts-order-service",
+            "claim": "Fault in ts-order-service evidenced by new 'Left ticket info' log templates appearing after the incident (0 -> 23/19/17/15/15).",
+            "supporting": [
+              "l.ts-order-service.1",
+              "l.ts-order-service.2",
+              "l.ts-order-service.3"
+            ],
+            "refuting": [
+              "m.ts-order-service.latency-90",
+              "m.ts-order-service.cpu",
+              "m.ts-order-service.workload"
+            ],
+            "verdict": "rejected"
+          },
+          {
+            "service": "ts-train-service",
+            "claim": "CPU fault in ts-train-service: CPU +13.6% after the incident.",
+            "supporting": [
+              "m.ts-train-service.cpu"
+            ],
+            "refuting": [
+              "m.ts-train-service.latency-90",
+              "m.ts-train-service.latency-50",
+              "m.ts-train-service.workload"
+            ],
+            "verdict": "rejected"
+          }
+        ],
+        "evidence_chain": [
+          {
+            "evidence_id": "c.ts-route-service",
+            "observation": "ts-route-service has the highest mean CPU over the window (20.9, rank 1) - the obvious suspect to test first."
+          },
+          {
+            "evidence_id": "m.ts-route-service.cpu",
+            "observation": "Its CPU was only 4.425 before the incident and 37.35 after (+744%), so the high mean is a genuine change at the incident start, not a pre-existing level."
+          },
+          {
+            "evidence_id": "m.ts-route-service.workload",
+            "observation": "Workload fell 9.2% (33.27 -> 30.21), so the CPU surge is not explained by increased request load - it is a resource fault in the service itself."
+          },
+          {
+            "evidence_id": "m.ts-route-service.latency-90",
+            "observation": "Its own p90 latency rose 8.985x (0.008175 -> 0.08163), the strongest self-relative latency change of any candidate, consistent with CPU saturation."
+          },
+          {
+            "evidence_id": "m.ts-route-service.latency-50",
+            "observation": "Median latency also rose 3.851x (0.003687 -> 0.01789), confirming a broad latency shift rather than a tail-only artifact."
+          },
+          {
+            "evidence_id": "m.ts-route-service.mem",
+            "observation": "Memory changed only +2.75% and diskio fell 18.5%, ruling out mem/disk as the resource under stress."
+          },
+          {
+            "evidence_id": "m.ts-travel-service.latency-90",
+            "observation": "ts-travel-service p90 latency rose 80.4% and p50 111% - a dependent service degrading, but far less relative to its own baseline than ts-route-service."
+          },
+          {
+            "evidence_id": "m.ts-travel-service.error",
+            "observation": "ts-travel-service is the only candidate with a new error rate (0 -> 0.002778), the caller-side symptom expected from a slow downstream."
+          },
+          {
+            "evidence_id": "m.ts-travel-service.cpu",
+            "observation": "ts-travel-service CPU actually fell 10.7%, so it is not itself resource-saturated - it is a victim, not the cause."
+          },
+          {
+            "evidence_id": "m.ts-auth-service.latency-90",
+            "observation": "ts-auth-service p90 latency rose only 36.6% with CPU flat (-3.1%), a minor secondary effect."
+          },
+          {
+            "evidence_id": "m.ts-order-service.latency-90",
+            "observation": "ts-order-service p90 latency fell 31.1% and CPU rose only 6.6%, so its new log templates are not accompanied by degradation."
+          },
+          {
+            "evidence_id": "m.ts-train-service.cpu",
+            "observation": "ts-train-service CPU rose only 13.6% with latency essentially unchanged (+0.9% p90), too weak to be the root cause."
+          }
+        ],
+        "ranking": [
+          "ts-route-service",
+          "ts-travel-service",
+          "ts-auth-service",
+          "ts-train-service",
+          "ts-order-service"
+        ]
+      }
+    },
+    {
+      "case_id": "re2ob_productcatalogservice_delay_2",
+      "opaque_id": "case_10",
+      "group": "dev10",
+      "system": "ob",
+      "fault": "delay",
+      "ground_truth_service": "productcatalogservice",
+      "obvious_suspect": "currencyservice",
+      "agent_ok": true,
+      "failure": null,
+      "agent_prediction": "productcatalogservice",
+      "agent_fault_type": "delay",
+      "agent_confidence": 0.82,
+      "agent_rank": 1,
+      "obvious_suspect_verdict": "rejected",
+      "obvious_suspect_is_gt": false,
+      "rule_prediction": "productcatalogservice",
+      "rule_rank": 1,
+      "consistency_rejections": 0,
+      "truncations": 0,
+      "attempts": [
+        {
+          "attempt": 1,
+          "finish_reason": "tool_calls",
+          "errors": [],
+          "dropped": []
+        }
+      ],
+      "answer": {
+        "root_service": "productcatalogservice",
+        "fault_type": "delay",
+        "confidence": 0.82,
+        "obvious_suspect": {
+          "service": "currencyservice",
+          "verdict": "rejected",
+          "reason": "currencyservice has the highest mean CPU (28.5, rank 1), but that CPU was already high before the incident and actually fell afterwards (29.92 -> 27.08, -9.5%). Its latency also improved (latency-90 -73.6%) and its workload dropped 23%. High-but-pre-existing CPU with no degradation of its own metrics is not evidence of a fault.",
+          "evidence": [
+            "c.currencyservice",
+            "m.currencyservice.cpu",
+            "m.currencyservice.latency-90",
+            "m.currencyservice.workload"
+          ]
+        },
+        "hypotheses": [
+          {
+            "service": "productcatalogservice",
+            "claim": "A network delay fault on productcatalogservice inflates its own response time: latency-50 rises 26.5x (0.001765 -> 0.04854) and latency-90 rises 47.5x (0.004368 -> 0.2119), while none of its resource metrics increase (cpu -8.9%, mem +1.4%, socket unchanged), which is the signature of delay rather than a resource fault. As a leaf service it has no downstream dependency that could explain the latency, so the deviation originates here.",
+            "supporting": [
+              "m.productcatalogservice.latency-50",
+              "m.productcatalogservice.latency-90",
+              "m.productcatalogservice.cpu",
+              "m.productcatalogservice.mem",
+              "m.productcatalogservice.socket"
+            ],
+            "refuting": [],
+            "verdict": "kept"
+          },
+          {
+            "service": "recommendationservice",
+            "claim": "recommendationservice latency also rises sharply (latency-50 +22.3x, latency-90 +23.2x) and its request log volume grows, which could suggest it is the delayed service. But it calls productcatalogservice, its relative latency increase is smaller than productcatalogservice's, and its own cpu/mem/socket are flat or lower, so the increase is best explained as propagation from its downstream.",
+            "supporting": [
+              "m.recommendationservice.latency-50",
+              "m.recommendationservice.latency-90",
+              "l.recommendationservice.2",
+              "l.recommendationservice.4"
+            ],
+            "refuting": [
+              "m.productcatalogservice.latency-90",
+              "m.recommendationservice.cpu",
+              "m.recommendationservice.mem",
+              "m.recommendationservice.socket"
+            ],
+            "verdict": "rejected"
+          },
+          {
+            "service": "checkoutservice",
+            "claim": "checkoutservice latency degrades (latency-50 +3.38x, latency-90 +4.16x), but this is the smallest relative change among the affected services and its cpu, mem, socket and diskio are all flat or lower, consistent with being a caller of the delayed productcatalogservice rather than the source.",
+            "supporting": [
+              "m.checkoutservice.latency-50",
+              "m.checkoutservice.latency-90"
+            ],
+            "refuting": [
+              "m.checkoutservice.cpu",
+              "m.checkoutservice.mem",
+              "m.checkoutservice.socket",
+              "m.checkoutservice.diskio",
+              "m.productcatalogservice.latency-90"
+            ],
+            "verdict": "rejected"
+          },
+          {
+            "service": "currencyservice",
+            "claim": "currencyservice could be a CPU fault given its rank-1 mean CPU, but its CPU, latency and workload all decrease after the incident start, so there is no fault-consistent change in its own metrics.",
+            "supporting": [
+              "c.currencyservice"
+            ],
+            "refuting": [
+              "m.currencyservice.cpu",
+              "m.currencyservice.latency-50",
+              "m.currencyservice.latency-90",
+              "m.currencyservice.workload"
+            ],
+            "verdict": "rejected"
+          },
+          {
+            "service": "emailservice",
+            "claim": "emailservice shows no deviation at all: latency-50/90 change by less than 0.2%, cpu and mem are flat, socket and diskio unchanged, and its log volume simply tracks the reduced order volume.",
+            "supporting": [],
+            "refuting": [
+              "m.emailservice.latency-50",
+              "m.emailservice.latency-90",
+              "m.emailservice.cpu",
+              "m.emailservice.mem",
+              "m.emailservice.socket",
+              "l.emailservice.1"
+            ],
+            "verdict": "rejected"
+          }
+        ],
+        "evidence_chain": [
+          {
+            "evidence_id": "c.currencyservice",
+            "observation": "currencyservice has the highest mean CPU over the window (28.5, rank 1) - the obvious suspect."
+          },
+          {
+            "evidence_id": "m.currencyservice.cpu",
+            "observation": "But its CPU falls from 29.92 to 27.08 (-9.5%) after the incident start, so the high CPU is pre-existing baseline, not a fault."
+          },
+          {
+            "evidence_id": "m.currencyservice.latency-90",
+            "observation": "currencyservice latency-90 actually improves (-73.6%), confirming it is not the degraded service."
+          },
+          {
+            "evidence_id": "m.productcatalogservice.latency-50",
+            "observation": "productcatalogservice latency-50 jumps 26.5x (0.001765 -> 0.04854), the largest relative deviation of any metric in the incident."
+          },
+          {
+            "evidence_id": "m.productcatalogservice.latency-90",
+            "observation": "productcatalogservice latency-90 jumps 47.5x (0.004368 -> 0.2119), a tail-latency blow-up typical of injected delay."
+          },
+          {
+            "evidence_id": "m.productcatalogservice.cpu",
+            "observation": "productcatalogservice CPU decreases (-8.9%) and mem/socket are flat, ruling out cpu/mem/socket resource faults and pointing to delay."
+          },
+          {
+            "evidence_id": "m.recommendationservice.latency-50",
+            "observation": "recommendationservice, a caller of productcatalogservice, shows a 22.3x latency-50 increase - propagation, smaller than the downstream's own change."
+          },
+          {
+            "evidence_id": "m.checkoutservice.latency-90",
+            "observation": "checkoutservice latency-90 rises 4.16x with flat resources - further downstream propagation, weakest relative change."
+          },
+          {
+            "evidence_id": "l.recommendationservice.2",
+            "observation": "recommendationservice request log lines rise from 1 to 11 after the incident, consistent with repeated/slow ListRecommendations calls against the delayed catalog."
+          }
+        ],
+        "ranking": [
+          "productcatalogservice",
+          "recommendationservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice"
+        ]
+      }
+    },
+    {
+      "case_id": "re2ob_checkoutservice_delay_2",
+      "opaque_id": "case_11",
+      "group": "dev_misses",
+      "system": "ob",
+      "fault": "delay",
+      "ground_truth_service": "checkoutservice",
+      "obvious_suspect": "currencyservice",
+      "agent_ok": false,
+      "failure": "truncated again after the length retry (finish_reason=length)",
+      "agent_prediction": null,
+      "agent_fault_type": null,
+      "agent_confidence": null,
+      "agent_rank": null,
+      "obvious_suspect_verdict": null,
+      "obvious_suspect_is_gt": false,
+      "rule_prediction": "emailservice",
+      "rule_rank": 2,
+      "consistency_rejections": 0,
+      "truncations": 2,
+      "attempts": [
+        {
+          "attempt": 1,
+          "finish_reason": "length",
+          "errors": [
+            "truncated: finish_reason=length"
+          ],
+          "dropped": []
+        },
+        {
+          "attempt": 2,
+          "finish_reason": "length",
+          "errors": [
+            "truncated: finish_reason=length"
+          ],
+          "dropped": []
+        }
+      ],
+      "answer": null
+    },
+    {
+      "case_id": "re2tt_ts-auth-service_loss_1",
+      "opaque_id": "case_12",
+      "group": "dev_misses",
+      "system": "tt",
+      "fault": "loss",
+      "ground_truth_service": "ts-auth-service",
+      "obvious_suspect": "ts-auth-service",
+      "agent_ok": true,
+      "failure": null,
+      "agent_prediction": "ts-auth-service",
+      "agent_fault_type": "disk",
+      "agent_confidence": 0.62,
+      "agent_rank": 1,
+      "obvious_suspect_verdict": "accepted",
+      "obvious_suspect_is_gt": true,
+      "rule_prediction": "ts-order-service",
+      "rule_rank": 2,
+      "consistency_rejections": 1,
+      "truncations": 0,
+      "attempts": [
+        {
+          "attempt": 1,
+          "finish_reason": "tool_calls",
+          "errors": [
+            "consistency: service 'ts-auth-service' appears 2 times in hypotheses; use one hypothesis per service"
+          ],
+          "dropped": []
+        },
+        {
+          "attempt": 2,
+          "finish_reason": "tool_calls",
+          "errors": [],
+          "dropped": []
+        }
+      ],
+      "answer": {
+        "confidence": 0.62,
+        "evidence_chain": [
+          {
+            "evidence_id": "c.ts-auth-service",
+            "observation": "ts-auth-service has the highest mean CPU (14.42, rank 1) - this is what makes it the obvious suspect."
+          },
+          {
+            "evidence_id": "m.ts-auth-service.cpu",
+            "observation": "But its CPU barely moves (14.11 -> 14.73, +4.4%), so the high CPU is a pre-existing level, not the fault."
+          },
+          {
+            "evidence_id": "m.ts-auth-service.workload",
+            "observation": "Workload is flat (2.751 -> 2.741, -0.4%), ruling out a load-driven explanation for any change."
+          },
+          {
+            "evidence_id": "m.ts-auth-service.diskio",
+            "observation": "diskio jumps 60060 -> 147900 (+146%), the largest relative change of any evidence item and a direct match for a disk resource fault."
+          },
+          {
+            "evidence_id": "m.ts-auth-service.latency-50",
+            "observation": "Its own p50 latency rises 0.2421 -> 0.3037 s (+25.4%), consistent with I/O contention."
+          },
+          {
+            "evidence_id": "m.ts-auth-service.latency-90",
+            "observation": "p90 rises 0.7208 -> 0.8335 s (+15.6%); the absolute shift is larger at the tail (+113 ms) than at the median (+62 ms), the signature of resource contention rather than a fixed network delay."
+          },
+          {
+            "evidence_id": "m.ts-auth-service.mem",
+            "observation": "mem (+0.7%) and socket (+4.7%, see m.ts-auth-service.socket) stay flat, so mem/socket faults are not supported."
+          },
+          {
+            "evidence_id": "m.ts-order-service.latency-50",
+            "observation": "A caller of auth shows no latency change (0.008808 -> 0.00879, -0.2%), arguing against a network delay on ts-auth-service."
+          },
+          {
+            "evidence_id": "m.ts-travel-service.latency-90",
+            "observation": "The strongest caller-side change is only +4.7% (0.1555 -> 0.1629), far weaker than auth's own deviation, so callers are not the source."
+          },
+          {
+            "evidence_id": "l.ts-order-service.1",
+            "observation": "New 'Left ticket info is:' log templates appear in ts-order-service (0 -> 19 lines) with no matching metric change, i.e. a downstream symptom, not the root."
+          }
+        ],
+        "fault_type": "disk",
+        "hypotheses": [
+          {
+            "claim": "Disk I/O fault on ts-auth-service: diskio more than doubles (60060 -> 147900, +146%) while cpu, mem, socket and workload stay flat, and the resulting I/O contention inflates its own latency (p50 +25.4%, p90 +15.6%). A network delay is the alternative reading of the latency rise, but no caller shows a matching latency or error increase.",
+            "refuting": [
+              "m.ts-order-service.latency-50",
+              "m.ts-order-service.latency-90",
+              "m.ts-travel-service.latency-50",
+              "m.ts-route-service.latency-50",
+              "m.ts-train-service.latency-50"
+            ],
+            "service": "ts-auth-service",
+            "supporting": [
+              "m.ts-auth-service.diskio",
+              "m.ts-auth-service.latency-50",
+              "m.ts-auth-service.latency-90",
+              "m.ts-auth-service.cpu",
+              "m.ts-auth-service.mem",
+              "m.ts-auth-service.socket",
+              "m.ts-auth-service.workload"
+            ],
+            "verdict": "kept"
+          },
+          {
+            "claim": "Behaviour change in ts-order-service: five 'Left ticket info is:' log templates appear after the incident start (0 -> 13-19 lines each).",
+            "refuting": [
+              "m.ts-order-service.latency-50",
+              "m.ts-order-service.latency-90",
+              "m.ts-order-service.cpu",
+              "m.ts-order-service.diskio",
+              "m.ts-order-service.error",
+              "m.ts-order-service.workload"
+            ],
+            "service": "ts-order-service",
+            "supporting": [
+              "l.ts-order-service.1",
+              "l.ts-order-service.2",
+              "l.ts-order-service.3",
+              "l.ts-order-service.4",
+              "l.ts-order-service.5"
+            ],
+            "verdict": "rejected"
+          },
+          {
+            "claim": "Latency degradation in ts-travel-service (p90 +4.7%).",
+            "refuting": [
+              "m.ts-travel-service.latency-50",
+              "m.ts-travel-service.cpu",
+              "m.ts-travel-service.mem",
+              "m.ts-travel-service.socket",
+              "m.ts-travel-service.diskio",
+              "l.ts-travel-service.1",
+              "l.ts-travel-service.2"
+            ],
+            "service": "ts-travel-service",
+            "supporting": [
+              "m.ts-travel-service.latency-90"
+            ],
+            "verdict": "rejected"
+          },
+          {
+            "claim": "Resource fault in ts-route-service (second-highest mean CPU, 4.751).",
+            "refuting": [
+              "m.ts-route-service.cpu",
+              "m.ts-route-service.latency-50",
+              "m.ts-route-service.latency-90",
+              "m.ts-route-service.mem",
+              "m.ts-route-service.socket",
+              "m.ts-route-service.diskio",
+              "m.ts-route-service.workload"
+            ],
+            "service": "ts-route-service",
+            "supporting": [
+              "c.ts-route-service"
+            ],
+            "verdict": "rejected"
+          },
+          {
+            "claim": "Resource fault in ts-train-service (mean CPU 3.146, rank 3).",
+            "refuting": [
+              "m.ts-train-service.cpu",
+              "m.ts-train-service.latency-50",
+              "m.ts-train-service.latency-90",
+              "m.ts-train-service.mem",
+              "m.ts-train-service.socket",
+              "m.ts-train-service.diskio",
+              "m.ts-train-service.workload"
+            ],
+            "service": "ts-train-service",
+            "supporting": [
+              "c.ts-train-service"
+            ],
+            "verdict": "rejected"
+          }
+        ],
+        "obvious_suspect": {
+          "evidence": [
+            "c.ts-auth-service",
+            "m.ts-auth-service.cpu",
+            "m.ts-auth-service.workload",
+            "m.ts-auth-service.diskio",
+            "m.ts-auth-service.latency-50",
+            "m.ts-auth-service.latency-90"
+          ],
+          "reason": "Its rank-1 mean CPU (14.42) is a pre-existing level, not a change: cpu goes 14.11 -> 14.73 (+4.4%) and workload is flat (-0.4%), so CPU itself is not the fault. However the same service carries the only strong, fault-consistent deviation in the whole incident: diskio 60060 -> 147900 (+146%, the largest relative change of any evidence item) together with latency-50 +25.4% and latency-90 +15.6%. No other candidate deviates materially from its own baseline (all |rel_change| < 5% except order-service's new log templates, which have no metric counterpart), so the suspect is accepted on its non-CPU evidence.",
+          "service": "ts-auth-service",
+          "verdict": "accepted"
+        },
+        "ranking": [
+          "ts-auth-service",
+          "ts-order-service",
+          "ts-travel-service",
+          "ts-route-service",
+          "ts-train-service"
+        ],
+        "root_service": "ts-auth-service"
+      }
+    },
+    {
+      "case_id": "re2tt_ts-order-service_mem_2",
+      "opaque_id": "case_13",
+      "group": "dev_misses",
+      "system": "tt",
+      "fault": "mem",
+      "ground_truth_service": "ts-order-service",
+      "obvious_suspect": "ts-order-service",
+      "agent_ok": true,
+      "failure": null,
+      "agent_prediction": "ts-order-service",
+      "agent_fault_type": "cpu",
+      "agent_confidence": 0.72,
+      "agent_rank": 1,
+      "obvious_suspect_verdict": "accepted",
+      "obvious_suspect_is_gt": true,
+      "rule_prediction": "ts-train-service",
+      "rule_rank": 2,
+      "consistency_rejections": 0,
+      "truncations": 1,
+      "attempts": [
+        {
+          "attempt": 1,
+          "finish_reason": "length",
+          "errors": [
+            "truncated: finish_reason=length"
+          ],
+          "dropped": []
+        },
+        {
+          "attempt": 2,
+          "finish_reason": "tool_calls",
+          "errors": [],
+          "dropped": []
+        }
+      ],
+      "answer": {
+        "root_service": "ts-order-service",
+        "fault_type": "cpu",
+        "confidence": 0.72,
+        "obvious_suspect": {
+          "service": "ts-order-service",
+          "verdict": "accepted",
+          "reason": "Its high mean CPU is not pre-existing: CPU goes 5.552 -> 37.46 (rel_change 5.75) at the incident start, and the same service shows the largest fault-consistent deviations of any candidate (latency-90 +485%, mem +233%, diskio +1605%, socket +30%), plus a brand-new log template. No other candidate deviates as strongly from its own baseline.",
+          "evidence": [
+            "c.ts-order-service",
+            "m.ts-order-service.cpu",
+            "m.ts-order-service.latency-90",
+            "m.ts-order-service.latency-50",
+            "m.ts-order-service.mem",
+            "m.ts-order-service.diskio",
+            "l.ts-order-service.5"
+          ]
+        },
+        "hypotheses": [
+          {
+            "service": "ts-order-service",
+            "claim": "CPU saturation on ts-order-service: CPU rises 5.75x from its own baseline, with matching latency blow-up (p90 +485%, p50 +267%) and secondary mem/diskio growth from queued work.",
+            "supporting": [
+              "m.ts-order-service.cpu",
+              "m.ts-order-service.latency-90",
+              "m.ts-order-service.latency-50",
+              "m.ts-order-service.mem",
+              "m.ts-order-service.diskio",
+              "l.ts-order-service.5",
+              "c.ts-order-service"
+            ],
+            "refuting": [
+              "m.ts-order-service.workload"
+            ],
+            "verdict": "kept"
+          },
+          {
+            "service": "ts-train-service",
+            "claim": "Disk fault on ts-train-service, since diskio rises 19.9x (55k -> 1.15M).",
+            "supporting": [
+              "m.ts-train-service.diskio"
+            ],
+            "refuting": [
+              "m.ts-train-service.latency-90",
+              "m.ts-train-service.latency-50",
+              "m.ts-train-service.cpu",
+              "m.ts-train-service.mem",
+              "m.ts-train-service.socket"
+            ],
+            "verdict": "rejected"
+          },
+          {
+            "service": "ts-travel-service",
+            "claim": "Delay/latency fault on ts-travel-service, as a caller of the order path.",
+            "supporting": [
+              "m.ts-travel-service.workload",
+              "l.ts-travel-service.1"
+            ],
+            "refuting": [
+              "m.ts-travel-service.latency-90",
+              "m.ts-travel-service.latency-50",
+              "m.ts-travel-service.cpu",
+              "m.ts-travel-service.diskio"
+            ],
+            "verdict": "rejected"
+          },
+          {
+            "service": "ts-auth-service",
+            "claim": "Auth service resource or latency fault.",
+            "supporting": [
+              "m.ts-auth-service.mem"
+            ],
+            "refuting": [
+              "m.ts-auth-service.cpu",
+              "m.ts-auth-service.latency-90",
+              "m.ts-auth-service.latency-50",
+              "m.ts-auth-service.socket",
+              "m.ts-auth-service.workload",
+              "l.ts-auth-service.1"
+            ],
+            "verdict": "rejected"
+          },
+          {
+            "service": "ts-route-service",
+            "claim": "Route service fault causing downstream slowdown.",
+            "supporting": [
+              "m.ts-route-service.workload"
+            ],
+            "refuting": [
+              "m.ts-route-service.cpu",
+              "m.ts-route-service.latency-90",
+              "m.ts-route-service.latency-50",
+              "m.ts-route-service.diskio",
+              "m.ts-route-service.socket"
+            ],
+            "verdict": "rejected"
+          }
+        ],
+        "evidence_chain": [
+          {
+            "evidence_id": "c.ts-order-service",
+            "observation": "ts-order-service has the highest mean CPU in the window (21.52, rank 1), making it the obvious suspect to test."
+          },
+          {
+            "evidence_id": "m.ts-order-service.cpu",
+            "observation": "Its CPU was low before (5.552) and jumps to 37.46 after the incident start (rel_change 5.75), so the high CPU is incident-aligned, not pre-existing."
+          },
+          {
+            "evidence_id": "m.ts-order-service.latency-90",
+            "observation": "p90 latency rises 0.0375 -> 0.2195 (rel_change 4.85), the strongest latency degradation of any candidate, consistent with CPU saturation on the same service."
+          },
+          {
+            "evidence_id": "m.ts-order-service.latency-50",
+            "observation": "p50 latency also rises 0.0101 -> 0.0371 (rel_change 2.67), confirming a broad slowdown of this service itself."
+          },
+          {
+            "evidence_id": "m.ts-order-service.mem",
+            "observation": "Memory grows 262.5M -> 874.4M (rel_change 2.33), a secondary effect of queued/in-flight work under CPU pressure."
+          },
+          {
+            "evidence_id": "m.ts-order-service.diskio",
+            "observation": "Disk I/O grows 1.53M -> 26.1M (rel_change 16.05), consistent with heavier logging/queueing on the saturated service."
+          },
+          {
+            "evidence_id": "l.ts-order-service.5",
+            "observation": "A new log template ('Left ticket info is: ...') appears 0 -> 23 lines after the incident, showing changed execution behavior on this service."
+          },
+          {
+            "evidence_id": "m.ts-train-service.diskio",
+            "observation": "ts-train-service diskio rises 19.9x, but its CPU (-51%) and p90 latency (-38%) fall, so this is not a fault with user-visible impact."
+          },
+          {
+            "evidence_id": "m.ts-travel-service.latency-90",
+            "observation": "ts-travel-service p90 latency falls 0.345 -> 0.225 (-34.7%), refuting a delay fault there."
+          },
+          {
+            "evidence_id": "m.ts-auth-service.cpu",
+            "observation": "ts-auth-service CPU (-5.9%), latency and socket are flat, so it shows no fault signature."
+          },
+          {
+            "evidence_id": "m.ts-route-service.cpu",
+            "observation": "ts-route-service CPU drops 55% and latency falls ~32%, refuting a resource fault there."
+          }
+        ],
+        "ranking": [
+          "ts-order-service",
+          "ts-travel-service",
+          "ts-train-service",
+          "ts-route-service",
+          "ts-auth-service"
+        ]
+      }
+    }
+  ]
+}
