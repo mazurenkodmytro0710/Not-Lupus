@@ -5,3 +5,8 @@ drain3
 openai
 python-dotenv
 jsonschema
+numpy
+fastapi
+uvicorn
+httpx
+huggingface_hub
