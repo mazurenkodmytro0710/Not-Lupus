@@ -9,7 +9,7 @@ does not support. TelIT Hackathon 2026, Challenge #2 "Dr. House". Data: RCAEval 
 ![Simple view: one incident as a plain-English story](docs/img/simple-investigation.jpeg)
 
 The UI has two modes: **Simple** (default, for non-technical viewers) and **Expert** (all evidence ids,
-graph, tables). Demo flow: docs/DEMO_CHECKLIST.md.
+graph, tables). Demo flow: docs/DEMO_CHECKLIST.md. Project summary for judges: docs/DEVPOST.md.
 
 ## Results (from `eval/results/*.json`, produced by `eval/run_all.py`)
 
