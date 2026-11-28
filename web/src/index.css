@@ -135,3 +135,6 @@ text.tl-root { font-weight: 700; }
 .bar-row { display: grid; grid-template-columns: 200px 1fr 70px; gap: 8px; align-items: center; font-size: 12px; }
 .bar { background: var(--panel2); height: 8px; border-radius: 4px; overflow: hidden; }
 .bar div { height: 100%; background: var(--amber); }
+.tile-aux { opacity: 0.75; border-style: dashed; }
+.row-severe td { border-top: 1px dashed #5a3434; }
+.row-fooled td { color: var(--muted); font-size: 11.5px; }

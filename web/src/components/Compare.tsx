@@ -31,7 +31,7 @@ export function Compare({ c, mode }: { c: CaseInfo; mode: string }) {
       <section className={`panel cmp ${verdict(inv.diagnosis.root_cause)}`}>
         <h3>Not Lupus</h3>
         <p className="muted">Tests the obvious suspect, cross-examines alternatives with metrics, logs and traces.</p>
-        <div className="cmp-answer">{inv.diagnosis.root_cause} <span className="small muted">({inv.diagnosis.fault_type}, confidence {Math.round(inv.diagnosis.confidence * 100)}%)</span></div>
+        <div className="cmp-answer">{inv.diagnosis.root_cause} <span className="small muted">(confidence {Math.round(inv.diagnosis.confidence * 100)}%; likely fault {inv.diagnosis.fault_type}, auxiliary)</span></div>
         <ol className="narrative">{inv.explanation.slice(0, 5).map((s, i) => <li key={i}>{s.text}</li>)}</ol>
       </section>
       <div className="cmp-truth">

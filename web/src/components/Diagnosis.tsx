@@ -22,7 +22,7 @@ export function Diagnosis({ inv, caseId }: { inv: Investigation; caseId: string 
         <div>
           <div className="muted small">ROOT CAUSE</div>
           <div className="dx-root">{d.root_cause}</div>
-          <div className="dx-fault">fault type: <b>{d.fault_type}</b> <span className="muted">— {d.fault_reason}</span></div>
+          <div className="dx-fault">likely fault type <span className="tag tag-amber" title="Auxiliary signal: the fault-type rule was fitted on 30 dev cases and is right only 67–69 % of the time on the 239 holdout cases. The root-cause service does not depend on it.">AUXILIARY · 67–69 % on holdout</span>: <b>{d.fault_type}</b> <span className="muted">— {d.fault_reason}</span></div>
         </div>
         <div className="dx-conf">
           <div className="muted small">CONFIDENCE (deterministic)</div>
@@ -37,7 +37,7 @@ export function Diagnosis({ inv, caseId }: { inv: Investigation; caseId: string 
             <span className="chain-op">{i < chain.length - 1 ? '+' : '→'}</span>
           </span>
         ))}
-        <span className="chain-box chain-cause"><b>{d.root_cause}</b><span>{d.fault_type}</span></span>
+        <span className="chain-box chain-cause"><b>{d.root_cause}</b><span className="muted">root-cause service</span></span>
       </div>
       <ol className="narrative">
         {inv.explanation.map((s, i) => <li key={i}>{s.text} <Chips ids={s.evidence} /></li>)}

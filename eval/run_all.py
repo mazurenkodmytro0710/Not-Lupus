@@ -3,6 +3,7 @@
   python eval/run_all.py --split dev              # dev-30 (tuning allowed here only)
   python eval/run_all.py --split dev --ab         # A/B of every engine layer combination on dev
   python eval/run_all.py --split holdout          # 239 holdout cases (run once, at the end)
+  python eval/run_all.py --split re3              # RE3, 90 out-of-distribution cases (code-level faults)
 
 Methods (same features, same candidates):
   cpu       naive baseline: highest mean CPU (src/baseline.py logic)
@@ -40,7 +41,9 @@ from src.engine.features import DATA, case_features  # noqa: E402
 from src.engine.investigate import DEFAULT_LAYERS, rank_case  # noqa: E402
 from src.engine.rank import Layers  # noqa: E402
 
-SPLITS = {"dev": ROOT / "eval" / "cases_30.json", "holdout": ROOT / "eval" / "cases_holdout.json"}
+SPLITS = {"dev": ROOT / "eval" / "cases_30.json", "holdout": ROOT / "eval" / "cases_holdout.json",
+          "re3": ROOT / "eval" / "cases_re3.json"}  # re3: out-of-distribution, frozen engine, no tuning
+RE2_FAULTS = {"cpu", "mem", "disk", "socket", "delay", "loss"}
 OUT = ROOT / "eval" / "results"
 MODES = ("all", "restricted")
 METHODS = ("cpu", "nsigma", "baro", "evidence", "notlupus")
@@ -125,7 +128,9 @@ def evaluate(cases: list[dict], feats: dict, root_causes: set[str], layers: Laye
                        "n_candidates": len(order)}
                 if k == "notlupus":
                     ftype = infer_fault_type(order[0], f["pack"][order[0]])[0]
-                    row |= {"fault_pred": ftype, "fault_ok": ftype == c["fault"],
+                    row |= {"fault_pred": ftype,
+                            "fault_ok": (ftype == c["fault"]) if c["fault"] in RE2_FAULTS else None,
+                            "gt_in_candidates": gt in cands,
                             "obvious": orders["cpu"][0], "layer_log": r["log"]}
                 rows[(mode, k)].append(row)
     return rows
@@ -147,8 +152,10 @@ def report(rows: dict, layers: Layers) -> dict:
     for mode in MODES:
         res["modes"][mode] = {k: summarize(rows[(mode, k)]) for k in METHODS}
         nl = rows[(mode, "notlupus")]
-        res["modes"][mode]["fault_type_accuracy"] = sum(r["fault_ok"] for r in nl) / len(nl)
+        scored = [r for r in nl if r["fault_ok"] is not None]
+        res["modes"][mode]["fault_type_accuracy"] = sum(r["fault_ok"] for r in scored) / len(scored) if scored else None
         res["modes"][mode]["anti_bias"] = anti_bias(nl)
+        res["modes"][mode]["gt_not_in_candidates"] = sum(not r["gt_in_candidates"] for r in nl)
     return res
 
 
@@ -162,8 +169,9 @@ def print_table(res: dict, title: str) -> None:
             pf = " ".join(f"{f}:{v['top1']:.0%}" for f, v in s["per_fault"].items())
             ps = " ".join(f"{f}:{v['top1']:.0%}" for f, v in s["per_system"].items())
             print(f"{mode:<11}{k:<10}{o['top1']:>7.1%}{o['top3']:>7.1%}{o['mrr']:>7.3f}   {pf} | {ps}")
-        print(f"{'':<11}fault-type accuracy (notlupus): {block['fault_type_accuracy']:.1%}   "
-              f"anti-bias: {block['anti_bias']}")
+        fta = block["fault_type_accuracy"]
+        print(f"{'':<11}fault-type accuracy (notlupus): {'n/a' if fta is None else f'{fta:.1%}'}   "
+              f"true service not a candidate: {block['gt_not_in_candidates']}   anti-bias: {block['anti_bias']}")
 
 
 def run_ab(split: str, cases: list[dict], feats: dict, root_causes: set[str], bases: dict) -> None:

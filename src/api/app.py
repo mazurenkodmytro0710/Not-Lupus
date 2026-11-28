@@ -35,7 +35,7 @@ from src.loader import load_case
 ROOT = Path(__file__).resolve().parents[2]
 EVAL = ROOT / "eval"
 DEMO = EVAL / "demo_cases.json"
-RESULT_FILES = ("dev", "holdout", "dev_ab", "noise_dev", "noise_holdout")
+RESULT_FILES = ("dev", "holdout", "re3", "dev_ab", "noise_dev", "noise_holdout")
 SYSTEM_NAMES = {"ob": "Online Boutique", "ss": "Sock Shop", "tt": "Train Ticket"}
 
 app = FastAPI(title="Not Lupus API", version="1.0")

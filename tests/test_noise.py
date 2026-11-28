@@ -63,3 +63,30 @@ def test_red_herring_adds_cpu_burst_and_error_logs_on_decoy_only():
     assert (c["metrics"]["a_cpu"] == _case()["metrics"]["a_cpu"]).all()
     fake = c["logs"][c["logs"]["container_name"] == "b"]
     assert len(fake) == noise.HERRING_LOG_LINES and fake["message"].str.contains("ERROR").all()
+
+
+def test_severe_level_is_harsher_than_mild_everywhere():
+    m, s = noise.MILD, noise.SEVERE
+    assert s.missing_share > m.missing_share and s.noise_sigma > m.noise_sigma
+    assert s.outlier_share > m.outlier_share and s.delay_s > m.delay_s and s.jitter_s > m.jitter_s
+    assert s.herring_lines > m.herring_lines and s.herring_s > m.herring_s
+
+
+DEV_CASE = "re2ob_checkoutservice_delay_2"
+
+
+@pytest.mark.skipif(not __import__("pathlib").Path(f"data/{DEV_CASE}").exists(), reason="RE2 data not downloaded")
+def test_fast_metric_rebuild_equals_full_features_on_unchanged_metrics():
+    from src.engine import refeature
+    from src.engine.features import case_features, compute_features
+    from src.loader import load_case
+    from src.engine.traces import load_traces
+    cached = case_features(DEV_CASE)
+    case = load_case(f"data/{DEV_CASE}")
+    case.pop("ground_truth", None)
+    fast = refeature.with_metrics(cached, case["metrics"])
+    assert fast["pack"] == cached["pack"] and fast["cpu"] == cached["cpu"] and fast["onsets"] == cached["onsets"]
+    full = compute_features({**case, "logs": None}, None)
+    lost = refeature.without_sources(cached)
+    assert all(lost["pack"][s] == full["pack"][s] for s in full["services"]) and lost["edges"] == []
+    assert load_traces(f"data/{DEV_CASE}") is not None
