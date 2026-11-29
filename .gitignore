@@ -17,3 +17,7 @@ web/dist/
 
 # Local logs
 *.log
+
+# Test coverage report
+.coverage
+htmlcov/
