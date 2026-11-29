@@ -186,7 +186,7 @@ The corruptions are symmetric (zero-mean) unless marked as false leads. "Severe"
 | `python tasks.py data` | download RE2 (about 2.8 GB) into `data/` |
 | `python tasks.py demo` | build the UI and serve UI + API at http://127.0.0.1:8000 |
 | `python tasks.py dev` | API on :8000 and Vite dev server on :5173 with hot reload |
-| `python tasks.py test` | pytest (101 tests) |
+| `python tasks.py test` | pytest (86 tests) |
 | `python tasks.py eval` | dev-30 accuracy (`eval/run_all.py --split dev`) |
 | `python tasks.py eval-holdout` | 239 holdout cases (`--split holdout`) |
 | `python eval/run_all.py --split re3` | RE3 evaluation (needs the RE3 download above) |
@@ -252,7 +252,7 @@ web/               React + TypeScript + Vite + React Flow UI (Simple and Expert 
 eval/run_all.py    evaluation harness               eval/noise.py   robustness harness
 eval/results/      committed result files (JSON)    eval/FROZEN_*.md  freeze hashes
 scripts/           dataset download, demo export, baseline check against RCAEval
-tests/             pytest suite (101 tests)
+tests/             pytest suite (86 tests)
 docs/              pitch, Devpost text, demo checklist, build log
 ```
 
